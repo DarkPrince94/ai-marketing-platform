@@ -895,3 +895,13 @@ The final GitHub Actions status for commit `62ab4149d6708821ec16e37d2baa515d44ce
 **Tenant-sensitive job review**
 - Workspace verification jobs carry a workspace ID and scope their post/account selection. Workspace library adoption is keyed to a Workspace model. Global scheduler scans due posts across tenants intentionally, then works on each post ID; this is not by itself a cross-tenant leak.
 - This is a focused sample, not a complete audit of all jobs, controller routes or database-level cross-workspace constraints. Further checks remain open.
+
+
+### Additional tenant ownership review — post and media workflows
+
+- `PostCompositionValidator` resolves social accounts only where `workspace_id` matches the active workspace; label IDs are validated with the same workspace constraint; media IDs are resolved through a workspace-filtered query.
+- `CreateChannelPost` repeats the account lookup with both account ID and workspace ID, then creates the post through the workspace's posts relationship. This is good defence in depth.
+- The Media model's saving hook requires exactly one owner and verifies the owner's workspace matches the media row. The workspace media resolver will not return another tenant's media.
+- Legacy media-library adoption scans for references from posts/ideas in other workspaces before deleting rows, then locks and rechecks the library before deletion.
+- Remote media import jobs carry workspace/user IDs, reload both when the worker executes, recheck that the user still has permission to create posts in that workspace, and refuse to store when access has been revoked. This is a useful execution-time authorisation pattern.
+- These are positive findings for reviewed paths, not a complete proof of all schema constraints, relationships, admin operations or jobs. Continue audit before final candidate verdict.
