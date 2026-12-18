@@ -629,3 +629,14 @@ Initial documentation files were created on the default branch and fetched back 
 - **Logging caveat remains:** `TokenRedactor` handles common access-token/Bearer patterns, but the social connection controller still logs exception messages in a generic failure path. Provider-specific callback branches elsewhere in the controller need a complete line-by-line logging review; do not assume every exception string is token-safe.
 - **Good practice added:** GP-034 records expiring, workspace-bound, single-use signed upload capabilities.
 - **Next:** finish tenant-sensitive query/job audit; inspect API route middleware and controller request authorisation comprehensively; confirm exact Passport/League dependency versions and test PKCE downgrade, wrong verifier, code replay/expiry, refresh replay/race, and client revocation. No source changes were made to TryPost; no install, migrations, runtime tests, credentials, payment or publishing.
+
+
+## 2026-12-19 — TryPost upstream CI final result for inspected snapshot
+
+- **Status:** Upstream GitHub Actions runs for commit `62ab4149d6708821ec16e37d2baa515d44cec679` completed after the earlier in-progress check.
+- Linter: passed.
+- Backend: PostgreSQL 1/2 and 2/2 passed; MySQL 1/2 and 2/2 passed.
+- Browser: shards 1/3 and 3/3 passed; shard 2/3 failed. The failed shard reports 520 passed and 1 failed.
+- Failure: `CalendarDragAndDropTest` — “an older move answered after a newer one keeps both cards where they were dropped”. The first card was expected at `calendar-slot-2026-12-23-13` but was observed at `calendar-slot-2026-12-23-10` after the newer response was released first. This is a real UI concurrency/reconciliation failure in the upstream suite; its root cause is not established by the log alone.
+- Overall Tests workflow: **failed** because the browser aggregate failed. Do not describe TryPost's full CI as green. Backend test matrix and lint were green.
+- No local tests were run by us. This evidence is upstream CI only.
