@@ -363,3 +363,17 @@ Initial documentation files were created on the default branch and fetched back 
 - **No paid services, billing, social credentials, account connections, publishing, or founder Mac changes were used.
 - **Research document updated:** `docs/PRELIMINARY_MARKET_RESEARCH.md`, commit `780ed5ce5e256b98155b8a7719855e6c8c7769f01a7144e910bf0dccdee1e833`.
 - **Next:** Inspect Postmill organisation data model, auth/RBAC, tenant-scoped channel credentials and publishing workflow at source level; continue looking for an approved local source-transfer route. Compare findings against our independent requirements.
+
+
+
+### 2026-12-18 — Postmill tenant/RBAC/credential/publishing source review
+
+- **Status:** Static source inspection recorded. No code execution, dependency install, automated test, runtime, penetration test, or social-account connection.
+- **Tenant model:** Prisma schema has first-class Organization records, UserOrganization membership/role links, and organisation-linked integrations/posts/files/analytics/AI settings/campaigns/audit logs. Social Integration uniqueness includes `organizationId`. Per-tenant channel-config repository list and ID lookups filter by organisation ID.
+- **RBAC:** `OrgRbacGuard` resolves permissions for current user+org, rejects non-members and insufficient permissions, and records non-fatal `rbac.denied` audit events. Unit-test source covers membership, allow/deny, manage permission, audit and request caching; tests not executed. Guard comments explicitly describe separate bypasses for non-cookie public API credentials and the Inngest handler; review their independent authorization/signature checks separately.
+- **Credentials:** Channel config endpoints require `channels:manage`; selected non-secret setup fields are displayed while descriptor-secret values are withheld. A controller spec checks this behavior. Service source indicates writable config encryption, masked ordinary reads, organisation-scoped repository queries, audit events for changes and cache invalidation. No cryptographic/key-management audit performed.
+- **Publishing:** Background worker reads post by post ID + org ID, checks queue state, waits for scheduled time and uses atomic org-scoped QUEUE→PUBLISHING claim. PostActivity slim-post helper removes token, refreshToken and customInstanceDetails from Inngest state.
+- **Approval gap:** Campaign draft promotion checks `approvalStatus === 'approved'`. This does not demonstrate universal post-level approval. Ordinary `PostsController.createPost` has a create permission path; all ways posts enter QUEUE or trigger immediate publishing still need tracing. Postmill is **not yet demonstrated to meet** our hardlock that every individual post must have explicit client approval before publishing.
+- **Research doc:** Updated `docs/PRELIMINARY_MARKET_RESEARCH.md`, commit `c78d48f0a322478b3bbbee60ffd151d86e2a3437ff21c6619609db035b7bdf68`.
+- **Next:** Trace all queue/postNow entry points, OAuth/token storage and audit coverage; define negative tests for cross-tenant access and unapproved publication.
+- **Constraints unchanged:** No paid services/billing, real social credentials, publishing, or changes to founder's Mac. Local runtime testing remains blocked by environment/source-transfer and runtime requirements.
