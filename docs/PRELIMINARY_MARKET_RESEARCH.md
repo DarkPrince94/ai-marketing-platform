@@ -905,3 +905,16 @@ The final GitHub Actions status for commit `62ab4149d6708821ec16e37d2baa515d44ce
 - Legacy media-library adoption scans for references from posts/ideas in other workspaces before deleting rows, then locks and rechecks the library before deletion.
 - Remote media import jobs carry workspace/user IDs, reload both when the worker executes, recheck that the user still has permission to create posts in that workspace, and refuse to store when access has been revoked. This is a useful execution-time authorisation pattern.
 - These are positive findings for reviewed paths, not a complete proof of all schema constraints, relationships, admin operations or jobs. Continue audit before final candidate verdict.
+
+
+### OAuth dependency audit — exact locked versions
+
+At TryPost snapshot `62ab4149d6708821ec16e37d2baa515d44cec679`, composer.lock pins Passport `v13.7.5`, League OAuth2 Server `9.4.0`, and Laravel MCP `v1.1.0`.
+
+- **PKCE:** Laravel MCP dynamic client registration calls Passport's authorization-code client creation with `confidential: false`. League AuthCodeGrant requires a code challenge for public clients. Passport's upstream tests cover absent and malformed challenges, and the League source validates the verifier. This corrects the earlier tentative concern that PKCE might be absent entirely.
+- **Important limitation:** League supports both S256 and plain challenge methods. The dependency requires PKCE for public clients but does not enforce S256 exclusively. Require S256-only in our own implementation.
+- **Authorization codes:** Passport configures a 10-minute code lifetime. League checks expiry/revocation and revokes a code after a successful exchange, so ordinary sequential reuse is rejected. The base repository performs a separate revocation read and update; simultaneous code exchange has no atomic consume guarantee or identified concurrency test.
+- **Refresh tokens:** Passport's default is to revoke refresh tokens after use. League revokes the old access/refresh token before issuing replacements, and Passport tests sequential reuse rejection. Concurrent refresh replay/race safety remains unverified because the repository checks revocation and later updates it without an atomic consume.
+- **Client revocation:** Passport resolves OAuth clients through its active-client lookup, so revoked clients are excluded. TryPost additionally checks active grants, token workspace binding and current membership.
+- **Workspace binding:** TryPost's custom repositories still bind authorization codes and access/refresh tokens to an explicitly selected workspace. This is separate from, and complementary to, PKCE.
+- **Decision:** dependency-level PKCE is confirmed for public MCP clients; S256-only enforcement and concurrent replay/race safety remain open. Do not claim the OAuth stack is fully security-verified. No local installation or runtime tests performed.
