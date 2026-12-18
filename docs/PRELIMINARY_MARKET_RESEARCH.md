@@ -646,3 +646,15 @@ A deeper source trace now confirms a concrete approval gap, rather than merely a
 5. Resolve Postiz's Node engine vs Volta mismatch and obtain a legitimate source checkout for local tests.
 6. Resolve Postmill's runtime mismatch and obtain a legitimate source checkout for local tests.
 7. Review AGPL obligations for the intended hosted/commercial operating model with qualified legal advice before distribution or launch.
+
+
+### 16.3 Postiz publishing-path audit — approval gap confirmed in inspected entry paths (19 December 2026)
+
+- Dashboard `POST /posts/` validates provider content, maps the request and calls `PostsService.createPost(org.id, body, 'WEB')`.
+- Public API `POST /public/v1/posts` similarly validates/maps and calls `PostsService.createPost(org.id, body, creationMethod)`.
+- `PostsService.createPost` loops through requested posts and calls `PostsRepository.createOrUpdatePost` with the requested type (`draft`, `schedule`, `now`, or `update`). For every non-update, it starts the workflow using the persisted post state.
+- `PostsRepository.createOrUpdatePost` writes `DRAFT` only when type is `draft`; all other create/schedule/now types are persisted as `QUEUE`. No individual approval check or immutable approval/version binding appears in these inspected methods.
+- Prisma `Post` model contains state, content, publish date and organization/integration relations. It has no dedicated post-approval status/version field. `approvedSubmitForOrder` exists but relates to order/submission functionality and is not individual content approval.
+- **Conclusion:** Postiz fails our hardlock in the inspected normal dashboard and public API create paths. A complete route-to-worker audit remains outstanding, but these direct entry paths are already sufficient to reject the current implementation unchanged.
+- Do not claim the final Temporal/provider activity was fully audited yet. The immediate queue-creation path is source-confirmed; final worker recheck, retry/recovery, date-change and bulk routes remain on the audit list.
+- This finding strengthens the preliminary comparison: both candidates fail the universal post-approval requirement unchanged, Postmill across more previously enumerated paths, Postiz at least through normal dashboard and public API creation.
