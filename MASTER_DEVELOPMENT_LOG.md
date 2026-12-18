@@ -534,3 +534,16 @@ Initial documentation files were created on the default branch and fetched back 
 - **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `32b612148ecacc77a6bc42e120f1cef9e28a9f85881a158d49eb3033a59ae113`.
 - **Good Practices Register:** Added GP-031 (incremental provider adapter abstraction), commit `0fdad956a1dd63d056fa0d6d8e8285c26f9c7f4e13ac6b9de5e734d8b9625f3a`.
 - **Next:** fetch all three project documents from main and verify the newest entries; then determine whether remaining candidate research offers a better compliant, zero-cost starting point or whether we should prepare a lean custom architecture proposal for founder review. No install, code changes to application, credentials, billing or publishing.
+
+
+## 2026-12-19 — Mixpost Lite candidate review
+
+- **Status:** Static source review only; no installation, runtime, tenant-isolation or publish test.
+- **Snapshot:** `inovector/mixpost` commit `41f3dcc4b7d6a2141db7b1112efde33d2d19df2f`.
+- **Free Lite edition:** Facebook Pages, X, Mastodon, Bluesky and Pixelfed; calendar, media, tags and basic analytics.
+- **Paid Pro boundary:** Instagram, LinkedIn, TikTok, YouTube, Pinterest, Threads, Google Business, team workspaces, approvals, comments, advanced analytics, API, webhooks and MCP are Pro features; commercial licence required. Cloud is paid.
+- **Hardlock fit:** Lite does not provide Instagram or team workspaces; inspected Lite Post model/schedule controller has no individual approval state/version gate. `postNow` invokes PublishPost immediately. Thus Lite does not meet our first-client channel needs, multi-client/team needs or approval hardlock. Pro is disallowed by zero-payment requirement.
+- **Architecture:** Laravel/PHP package, Composer requires PHP ^8.3, Illuminate 12/13, Horizon and other packages; a separate PHP stack. Inspected core tables have no organisation/workspace tenant key, consistent with single-person Lite positioning but not a full tenant-isolation audit.
+- **Useful patterns only:** post versions, scheduler/queue separation and batch-per-account publishing. AGPL-3.0-or-later; legal review before reuse/hosting modifications.
+- **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `a60e1af838064ba14c90a3c83a64325b7ae50b26ca44a5e39548011da1534f9d`.
+- **Next:** review another genuinely open/self-hosted candidate only if it has meaningful evidence of free multi-client support and approval controls; otherwise move toward a lean custom core and reuse provider APIs rather than importing an entire scheduler.
