@@ -126,3 +126,12 @@ If there is no clear benefit or trigger, defer it.
 | GP-030 | Enforce critical approvals and permissions server-side, not only in AI prompts or UI | Prevents an agent, API client, alternate route or background job from bypassing a safety rule because one caller omitted the expected confirmation step. | Whenever an AI/tool/API can trigger a consequential side effect: centralise the invariant in shared service/domain logic; bind approval to the exact action and content version; invalidate on edits; recheck at the final side-effect boundary. | Do not duplicate approval logic in every controller or build a general workflow engine for simple actions. Put the rule at the narrowest shared domain boundary and final provider call. | Essential for publishing and other consequential actions | Adopted |
 
 - **2026-12-19:** GP-030 added after finding that Postiz's AI agent instructions ask for user confirmation, while its MCP tool directly invokes the post-creation service without a server-enforced individual approval record.
+
+
+## 13. Additional practice from provider-adapter research
+
+| ID | Practice | Purpose / use | Apply when | Avoid / defer when | Priority | Decision |
+|---|---|---|---|---|---|---|
+| GP-031 | Keep provider integrations narrow; abstract only after real repetition appears | Prevents building a large universal integration framework before the product has enough providers to justify it. | Start with the first required provider behind a small boundary for connect, validate, publish and status/result handling. When a second provider demonstrates shared needs, extract only the genuinely common contract and keep platform-specific rules in each adapter. | Do not copy an entire third-party integration layer or add a generic plugin framework just because a candidate platform has one. Do not build analytics/webhook/automation abstractions before those features are required. | Important architecture discipline | Adopted |
+
+- **2026-12-19:** GP-031 added after finding Postiz provider classes are tightly coupled to its internal DTOs, Prisma, NestJS, media helpers and Temporal workflow infrastructure.
