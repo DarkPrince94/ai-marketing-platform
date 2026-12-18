@@ -563,3 +563,16 @@ Initial documentation files were created on the default branch and fetched back 
 - **Preliminary decision:** Strongest candidate so far, but not adopt unchanged. Adapt approval to universal for AI/agent-created posts, disable recurrence or require per-occurrence approval, bind approval to exact content/version and destination, invalidate on all relevant edits, and recheck immediately before provider call. Defer comment/DM automation.
 - **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `638d00cfb73a3f76baf5a46efcb03a27f6bff599efad5e60c0182da14d7169c1`.
 - **Next:** inspect TryPost API/MCP permissions, OAuth/token scopes and revocation, credential encryption, tenant isolation, webhook signatures, SSRF, telemetry redaction, provider scopes, queue recovery and idempotency. No local install, tests, API calls, credentials, payments or publishing.
+
+
+## 2026-12-19 — TryPost tenant-bound tokens, credentials and webhook controls
+
+- **Status:** Static source/config review only; no token issuance/revocation, OAuth, webhook, SSRF or concurrency test run.
+- API/MCP tokens persist a workspace ID at issuance. LoadWorkspaceFromToken resolves tenant from token (not mutable current workspace), verifies expiry and continued membership, requires `manageTeam` for REST personal API keys and active OAuth + `mcp:use` for MCP. Individual tools then apply workspace policies.
+- Workspace API keys are revoked when a member is removed or loses team-management/admin access. MCP grants are revoked when user loses all workspace access; if member remains but loses admin, grant remains and tool policies restrict actions.
+- SocialAccount stores access/refresh tokens using Laravel encrypted casts and hides them from normal serialization. Webhook signing secrets are random, encrypted and hidden; outgoing webhook signatures use HMAC-SHA256. User-configured endpoints pass SafeHttpFetcher SSRF validation and webhook delivery disables redirects.
+- SafeHttpFetcher validates scheme/host, vets and pins global addresses, blocks private/reserved targets unless explicit operator opt-in, and supports redirect-hop validation. TokenRefreshClient centralizes common token redaction before logging provider response bodies; provider-specific formats and all log paths remain to be checked.
+- compose.prod.yaml bundles app, PostgreSQL, Redis, workers, scheduler and Reverb. Passport OAuth keys must be persisted in env for durable/multi-node deployment or container recreation invalidates tokens. APP_KEY and OAuth key backup/rotation procedures remain operational checks.
+- **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `ed76288d82a7765115f5150131d7d5123c6d6ad1e9179f60cc982026e192b9e0`.
+- **Good Practices Register:** Added GP-032 (bind API/OAuth tokens to explicit tenant), commit `898805e3d1feaf44e44f562bf760e4600b1474a6b153f64bcf4fa25f5441fe23`.
+- **Next:** audit TryPost OAuth creation/refresh/revocation, provider callback state and scopes, tenant query boundaries, and retry/idempotency. No application code modified; no installation, credentials, payment or publishing.
