@@ -291,3 +291,23 @@ Initial documentation files were created on the default branch and fetched back 
 ---
 
 **Rule:** This log must be updated as work happens. A plan is not an execution record; a successful API response is not proof of end-to-end product correctness; and a feature is not “verified” until its defined test has passed.
+
+
+### 2026-12-18 — Detailed open-source technical audit
+
+- **Status:** Repository/documentation audit completed and recorded in `docs/PRELIMINARY_MARKET_RESEARCH.md`. GitHub returned a successful update commit; no local application tests were run.
+- **Purpose:** Determine whether shortlisted open-source social operations and AI marketing projects can be legally, technically, and financially reused under the hard zero-cost constraint.
+- **Inspected:** Current GitHub repository metadata, READMEs, selected package/dependency manifests, licence files, deployment configuration, architecture documentation, and project roadmaps for Postiz, Postmill, Mixpost, Socioboard, Content Foundry, Multi-Agent Marketing Automation System, Loopmark Agent, MAMA, and TrendPulse.
+- **Main finding:** Postiz and Postmill are the two serious social-operations candidates. Both are AGPL-3.0, require our own platform developer apps/permissions, and need local proof-of-concept testing. Postmill is newer and heavier; Postiz has a much larger established repository/community.
+- **AI research candidates:** Multi-Agent Marketing Automation System is MIT-licensed and offers a useful research workflow prototype, but its offline demo uses mock/fixture data and live research depends on external services. Loopmark and MAMA are MIT-licensed but incomplete for our multi-tenant product. Content Foundry and TrendPulse have unresolved/missing licence evidence. Socioboard has a README MIT badge conflicting with its actual AGPL-3.0 licence file.
+- **Cost finding:** Open-source software does not remove model inference, social API approval, hosting, storage, backup, or maintenance costs. Local prototypes may be possible without payment; a reliable hosted multi-client SaaS cannot yet be assumed to remain free.
+- **Compatibility finding:** Postiz declares Node 22.12.x; Postmill declares Node 24.x and pnpm 10.34.4. The inherited Node 26.13.1 setup is outside both declared ranges. No install was attempted.
+- **Decisions:** No product, codebase, licence, architecture, model provider, database, or hosting option is approved. No code has been copied. AGPL adoption is blocked pending founder acceptance and legal review.
+- **Next proposed step:** Check Mac disk space, Docker availability, and current tool versions; then run isolated local proof-of-concept tests for Postiz and Postmill without paid services. Test only after confirming environment prerequisites. Separately prototype the MIT research pipeline only if it can run without paid APIs and its external data sources are acceptable.
+
+
+### GitHub write record — technical audit update
+
+| Date | File | Action | Commit SHA | Verification |
+|---|---|---|---|---|
+| 2026-12-18 | `docs/PRELIMINARY_MARKET_RESEARCH.md` | Added detailed repository, licence, architecture, cost and reuse audit | `1f8ef83fa081bbf36c8dcd0e78a4416f504cfc6a9f88d6678fb0f30351bc5534` | GitHub update succeeded; fetch-back verification pending |
