@@ -414,3 +414,38 @@ After the failed local clone, the GitHub Actions runs associated with inspected 
 - **Code Quality Analysis** workflow: completed, conclusion **success**, run #1522.
 - This is useful upstream evidence that the maintainers' CI reported success for the exact inspected commit.
 - It is **not** our own test execution and does not establish successful local installation, complete feature correctness, security, Meta API eligibility, or suitability for our multi-tenant SaaS.
+
+
+
+## 14. Postmill source-level follow-up — 18 December 2026
+
+**Status: Source/documentation inspection only; no Postmill code was downloaded, installed, or executed.**
+
+### 14.1 Snapshot and repository evidence
+- Repository: https://github.com/postmill-ai/postmill-app
+- Current inspected default-branch tree SHA: `21505377e1fdb4560b26856d86c9ab19465953c4`.
+- GitHub repository metadata reports the project as public, active, TypeScript, and AGPL-3.0; the package manifest identifies version 1.6.0.
+- The recursive tree contains 6,437 entries. It exposes a substantial test suite, including focused tests for authentication, RBAC/permissions, per-tenant channel configuration, organisation credential sanitisation, file-upload security, post publishing/background jobs, analytics collection and related controllers. This is evidence of test coverage existing in the repository, not evidence that those tests pass or that the product is secure.
+
+### 14.2 Runtime and development setup
+- Root `package.json` specifies Node `>=24.0.0 <25.0.0`, package manager `pnpm@10.34.4`, and Volta Node `24.19.0`.
+- This is incompatible with the isolated test environment's Node 22.16.0 and the founder's previously reported Node 26.13.1. Do not force installation with either runtime.
+- The README's development path uses PostgreSQL and Redis through `docker/docker-compose.dev.yaml`, then `pnpm run dev:minimal` for backend and frontend.
+- The development Compose file's default profile starts only PostgreSQL 17 and Redis 7; Inngest and pgAdmin are optional profiles. This is lighter than the full production stack and corrects any assumption that every local Postmill test requires the full production deployment.
+- Root `postinstall` runs Prisma client generation. The root test script invokes Vitest across helpers, providers, NestJS libraries, backend, frontend, commands, SDK and extension; an integration-test script is also present.
+
+### 14.3 Product and licensing observations
+- README describes multi-organisation workspaces, per-organisation channel and AI-provider configuration, a multi-channel composer/calendar, analytics, engagement inbox, campaign workflow, and an AI agent. These are upstream product claims, not independently verified functionality.
+- README says outward actions pass through explicit confirmation cards. This is directionally relevant to our approval hardlock, but does not establish the exact post-level approval controls, audit trail, or permissions we require.
+- README states AI is bring-your-own-key across multiple providers. This avoids assuming included free inference; local models and external services still require separate verification.
+- Both README and root manifest declare AGPL-3.0, and the repository LICENSE is the full AGPL-3.0 text. Legal review remains required before adoption in a proprietary hosted SaaS.
+
+### 14.4 Current comparison and test blockers
+- Postmill's public repository tree and selected source/configuration files are accessible through the GitHub connection. The isolated execution environment still cannot resolve github.com, and the GitHub connector's text fetch does not provide a binary source archive. No unofficial mirror will be used.
+- Postmill is therefore not executable in the current test environment: Node 24.x, pnpm 10.34.4 and Docker are missing.
+- Postiz remains blocked separately by DNS, Node 22.24.0 exact requirement, pnpm 10.6.1 and Docker.
+- No install, build, automated test, runtime, OAuth, social publishing, analytics, security or tenant-isolation test has been performed on either project.
+
+**Provisional technical assessment (not an adoption decision):** Postmill has a more explicit organisation/tenant-oriented product surface and a visible test inventory that maps to several of our risk areas. Its Node 24 runtime and AGPL licence are constraints; source-level test presence does not replace independent verification. Continue the comparison, but keep our own business intelligence, strategy, approvals, audit and client-isolation requirements independently specified.
+
+**Next step:** inspect Postmill's organisation data model, auth/RBAC guards, per-tenant channel credentials and post-publishing workflow at source level; compare those exact paths against our requirements. In parallel, continue seeking a legitimate route to run source locally without changing the founder's Mac or enabling paid services.
