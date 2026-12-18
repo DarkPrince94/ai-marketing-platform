@@ -346,3 +346,61 @@ Primary repository and documentation sources:
 - Meta Instagram API overview (Facebook Login route): https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api
 
 **Important:** GitHub star/fork/commit counts and repository dates are point-in-time observations, not quality guarantees. Recheck before making an adoption decision.
+
+
+## 13. Postiz first proof-of-concept attempt — 18 December 2026
+
+**Status: Blocked before installation.** This is an initial source/setup inspection plus an attempted source checkout, not an application test.
+
+### 13.1 Source snapshot and checkout attempt
+
+- GitHub repository metadata was successfully read. Current default branch: `main`; inspected tree commit: `ed3eeb6df2054dbc9697b2a525967553b471f31b`.
+- The recursive Git tree was retrieved through the authenticated GitHub connection. Root README, root package manifest, licence, root Docker Compose, development Compose, workspace config, frontend/backend/orchestrator manifests, security policy, and selected startup/install scripts were inspected.
+- A shallow clone was attempted in the isolated Linux execution environment:
+  `git clone --depth 1 https://github.com/gitroomhq/postiz-app.git postiz`
+- **Actual result:** failed before download with `fatal: unable to access 'https://github.com/gitroomhq/postiz-app.git/': Could not resolve host: github.com`.
+- This is an environment DNS/network restriction, not evidence of a Postiz defect. No source checkout was created and no installation was run.
+
+### 13.2 Runtime compatibility correction
+
+The current root `package.json` at the inspected commit specifies:
+- Node engine: **exactly `22.24.0`** (not merely the previously noted `>=22.12.0 <23.0.0` range).
+- Package manager: **pnpm 10.6.1**.
+- The isolated test environment currently has Node **22.16.0**, npm **10.9.2**, Git **2.47.3**, Python **3.13.5**, no Docker command and no pnpm command.
+- Therefore, the isolated environment does not meet the exact Node engine requirement and cannot run the documented Docker-based stack as currently equipped. Do not force-install with an unsupported runtime.
+
+### 13.3 Setup and install-script observations
+
+- Postiz is a pnpm monorepo with root workspaces `apps/*` and `libraries/*`.
+- Root scripts start frontend, backend, orchestrator and extension in parallel. Root postinstall runs Prisma client generation.
+- The frontend package has a postinstall script that runs `fetch-gtm.mjs` and `fetch-pixels.mjs`. Source inspection shows these scripts can download Google Tag Manager and Facebook/X/LinkedIn advertising-pixel JavaScript when corresponding environment IDs are configured. With no IDs configured they skip those downloads. This is a relevant install-time network side effect to control in a future isolated test.
+- The standard root Compose configuration includes Postiz, PostgreSQL 17, Redis 7.2, Temporal, Temporal PostgreSQL, Elasticsearch, Temporal admin tools/UI, and optional Spotlight monitoring. This is a substantial local service footprint, not a small single-container app.
+- The development Compose file also provisions PostgreSQL, Redis, pgAdmin, RedisInsight, Elasticsearch and Temporal services.
+- Root manifest includes many integrations and SDKs (including AI/model, social, analytics, Stripe and cloud-provider packages). Presence of an SDK does not mean the related service is configured or free.
+- The root Compose example leaves social app credentials and OpenAI key blank, and includes Stripe environment variable names. No credentials were supplied, no billing was enabled, and no account was connected.
+- README describes self-hosted edition as AGPL-3.0 and says self-hosters supply their own social-platform developer apps/approvals and their own AI provider keys where needed. AGPL remains a legal gate for product adoption.
+
+### 13.4 What can and cannot be concluded
+
+**Verified by source inspection:**
+- Current root Node engine and pnpm version.
+- Multi-service Docker Compose requirements.
+- The postinstall/build script behaviour described above.
+- AGPL-3.0 declaration in README, root package and LICENSE.
+- The failed clone attempt and its DNS error.
+
+**Not tested / not verified:**
+- Dependency installation, build, automated tests, runtime startup, login, account connection, scheduling, publishing, analytics, tenant isolation, security, or resource consumption.
+- No tests were executed. No Postiz code was run. No live service was started.
+- GitHub's existing test report/workflow files, if present, are not a substitute for running tests on this snapshot.
+
+### 13.5 Next safe test path
+
+1. Obtain a source archive through an approved transfer route or retry the clone only when the execution environment has working network DNS. Do not use an unofficial mirror.
+2. Confirm a Node 22.24.0 runtime and pnpm 10.6.1 are available without changing the founder's Mac.
+3. Review the complete install scripts and dependency lifecycle scripts before installation; disable or isolate nonessential external tracking downloads.
+4. Obtain Docker or an equivalent isolated service environment before attempting the full documented stack.
+5. Run install, build and existing automated tests without social credentials or paid API keys.
+6. Only after local stability, test mock/local-only workflows; defer OAuth, publishing and analytics API tests until explicit account/app setup and permission.
+
+**Current decision:** Postiz remains a candidate, but its local proof of concept is **blocked by execution-environment DNS/network access, exact Node version mismatch, missing pnpm, and missing Docker**. No pass/fail judgement on application functionality is justified yet.
