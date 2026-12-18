@@ -918,3 +918,8 @@ At TryPost snapshot `62ab4149d6708821ec16e37d2baa515d44cec679`, composer.lock pi
 - **Client revocation:** Passport resolves OAuth clients through its active-client lookup, so revoked clients are excluded. TryPost additionally checks active grants, token workspace binding and current membership.
 - **Workspace binding:** TryPost's custom repositories still bind authorization codes and access/refresh tokens to an explicitly selected workspace. This is separate from, and complementary to, PKCE.
 - **Decision:** dependency-level PKCE is confirmed for public MCP clients; S256-only enforcement and concurrent replay/race safety remain open. Do not claim the OAuth stack is fully security-verified. No local installation or runtime tests performed.
+
+
+### Tenant relationship schema caveat
+
+The inspected TryPost schema gives `posts.workspace_id` a foreign key to `workspaces` and `posts.social_account_id` a separate foreign key to `social_accounts`; it does not enforce that both belong to the same workspace with a composite foreign key. Normal application writes check workspace ownership twice (PostCompositionValidator and CreateChannelPost), but raw SQL or future bypass code could still create a mismatched relationship. This is an architectural hardening opportunity, not a demonstrated exploit. Our platform should use composite tenant constraints where supported, plus application validation and integrity tests.
