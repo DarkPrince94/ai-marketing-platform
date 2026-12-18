@@ -522,3 +522,15 @@ Initial documentation files were created on the default branch and fetched back 
 - **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `59684309722921e147f4e93dd1af4225048dee97d6e456ff3eaa245c92c7a23d`.
 - **Good Practices Register:** Added GP-030 (server-side enforcement of critical approvals and permissions), commit `1075d0f18e6a6fd43dd93747f9da8419e8632ce522bbee8696098950042c3693`.
 - **Next:** inspect whether any Postiz components can be safely reused independently (provider adapters, validation schemas, media/SSRF safeguards) and compare their dependencies/licence/cost to implementing a small approval-safe core. Then complete record verification.
+
+
+## 2026-12-19 — Postiz provider adapter coupling and reuse assessment
+
+- **Status:** Static source/dependency inspection; no adapter extraction or provider API test performed.
+- Postiz `SocialProvider` interface covers auth, refresh, publishing, pending resolution, analytics, media and capability metadata. This is a useful conceptual boundary.
+- Concrete providers are tightly coupled to Postiz Prisma types, DTOs, NestJS decorators/services, media/upload helpers and shared abstract class; the abstract class itself imports Temporal-related helpers. Provider source files are large, not drop-in packages.
+- **Reuse decision:** reuse architectural patterns only for now; do not copy Postiz provider code into our project. Prefer official provider APIs/SDKs and implement only the first required connector. Both inspected candidates are AGPL-3.0; source copying/modified hosted service obligations need legal review.
+- **Avoid overengineering:** start with a narrow first-provider boundary; extract shared abstractions only after a second real provider demonstrates common needs. Do not import analytics, automation, webhook or general plugin infrastructure before required.
+- **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `32b612148ecacc77a6bc42e120f1cef9e28a9f85881a158d49eb3033a59ae113`.
+- **Good Practices Register:** Added GP-031 (incremental provider adapter abstraction), commit `0fdad956a1dd63d056fa0d6d8e8285c26f9c7f4e13ac6b9de5e734d8b9625f3a`.
+- **Next:** fetch all three project documents from main and verify the newest entries; then determine whether remaining candidate research offers a better compliant, zero-cost starting point or whether we should prepare a lean custom architecture proposal for founder review. No install, code changes to application, credentials, billing or publishing.
