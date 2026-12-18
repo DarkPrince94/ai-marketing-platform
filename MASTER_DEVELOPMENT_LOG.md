@@ -685,3 +685,12 @@ Initial documentation files were created on the default branch and fetched back 
 - Normal application write paths are guarded: PostCompositionValidator filters social accounts by workspace, and CreateChannelPost repeats the workspace+account lookup. This is good application-layer protection.
 - However, raw SQL, future code that bypasses those actions, or a faulty maintenance job could still create a cross-workspace post/account relationship because the two independent foreign keys only prove each row exists.
 - **Our design requirement:** enforce tenant consistency at the database boundary where supported (composite unique key + composite foreign key), and retain application validation. If a database engine cannot express the constraint cleanly, add explicit model/service validation and integrity-audit tests. No runtime exploit was demonstrated in TryPost.
+
+
+## 2026-12-19 — Additional TryPost analytics, repurpose and media jobs
+
+- **Static review sample:** CollectPublicationMetrics checks that the SocialAccount workspace matches the AnalyticsPublication workspace before collecting; CollectAccountDailySnapshot and FinalizeAccountDailySnapshot query by social-account ID and scope publication records using the account workspace.
+- PollRepurposeSource filters posts by both external platform post IDs and the account workspace. ProcessRepurposeItem resolves destinations through the repurpose workspace and creates posts through the shared CreateChannelPost action, preserving workspace account validation and shared approval handling.
+- ExportCanvaDesign and ImportRemoteMedia both reload workspace and user IDs in the worker and recheck the user's create-post permission before writing imported media. Wallet blocked-post digest scopes posts to workspaces owned by the account. These are positive execution-time tenant controls.
+- ResolveTikTokVideoId and YouTube cover jobs resolve through a Post's social-account relationship and check connection status; this sample did not prove every provider job has equivalent tenant integrity checks.
+- This expands the reviewed job sample but does not close the full audit. Continue with remaining API controllers, provider jobs and schema relationship constraints. No local runtime tests or source modifications.
