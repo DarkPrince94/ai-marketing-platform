@@ -248,3 +248,101 @@ No technology is approved. The Intel MacBook Pro with 16 GB RAM is a meaningful 
 ---
 
 **Decision rule:** No open-source project, commercial product, API, or technology listed here is approved for adoption. Founder approval is required after evidence-based evaluation.
+
+
+## 11. Detailed open-source technical audit — 18 December 2026
+
+**Audit status:** Repository metadata, current READMEs, selected manifests, licence files, deployment notes, and documented architecture inspected through GitHub. No repository has yet been cloned, installed, security-scanned, or run locally. All runtime behaviour and code-quality conclusions remain provisional until local tests.
+
+### 11.1 Social operations platforms
+
+| Project | Current evidence | Licence / reuse position | Preliminary decision |
+|---|---|---|---|
+| **Postiz** — https://github.com/gitroomhq/postiz-app | Large, active codebase; 44k+ GitHub stars and 8.5k+ forks at audit time; active commits on 18 Dec 2026. Next.js/React, NestJS, Prisma, PostgreSQL, Redis, Temporal; social publishing, scheduling, analytics, API/webhooks, agent/MCP integrations. Root package declares Node `>=22.12.0 <23.0.0`. Self-hosted deployments require our own social-platform developer apps and credentials. | AGPL-3.0. Commercial use is permitted by the licence, but network use of a modified covered work creates source-offer obligations. It is not suitable for a closed/proprietary modified SaaS unless obligations are accepted or a separate commercial licence is obtained. | **Top candidate for a local proof of concept**, conditional on AGPL acceptance/legal review, security audit, and Meta integration test. |
+| **Postmill** — https://github.com/postmill-ai/postmill-app | Active but much newer project; 378 stars and 65 forks at audit time, pushed 18 Dec 2026. README identifies it as having started as a Postiz fork. Next.js, NestJS, Prisma/PostgreSQL, Inngest, Redis; extensive calendar, channel, analytics, inbox, team/RBAC, media and AI surfaces. Root package declares Node `>=24.0.0 <25.0.0`; docs specify pnpm 10.34.4 and approximately 4 GB installed dependencies. | AGPL-3.0; same hosted-modification source obligations require legal review. Its AI surfaces are disabled until an organisation configures an AI provider. | **Top candidate for comparison and a local proof of concept**, but larger/newer and more demanding. Do not build on both Postiz and Postmill; Postmill already derives from Postiz. |
+| **Mixpost Lite** — https://github.com/inovector/mixpost | Mature Laravel/PHP application. Current Lite README lists Facebook Pages, X, Mastodon, Bluesky and Pixelfed, calendar, media library and basic analytics. Current Pro edition adds Instagram, LinkedIn, TikTok, YouTube, Pinterest, Threads, Google Business, approvals, AI assistant, advanced analytics, workspaces and API. Current composer manifest requires PHP `^8.3` and Laravel components 12/13. | Current branch is AGPL-3.0-or-later. Current README says older 2.x versions were MIT. Pro is commercially licensed and not permitted under the current no-payment constraint. | **Do not use as our MVP foundation** unless current free Lite support changes; Instagram and important agency/client features are Pro-only. Useful reference for a simpler scheduler. |
+| **Socioboard 6.0** — https://github.com/socioboard/socioboard | Small, early snapshot (2 stars, 2 forks, 10 commits; latest push 19 Mar 2026 at audit time). README advertises React/Vite, FastAPI, MySQL/SQLite, MongoDB, Redis, Docker, scheduling, CSV bulk posting, asset vault and analytics. Project status claims 20/20 tests, but these are described as mocked tests. Compose runs multiple databases/services. | **Licence conflict:** README badge says MIT, but the actual root LICENSE file and GitHub repository metadata identify AGPL-3.0. Treat as AGPL unless the owner resolves this in writing. | **Do not use as foundation.** Too little demonstrated project maturity, complex stack, claims need independent validation, and licence conflict is a serious blocker. |
+
+**Postiz vs Postmill:** These are the two serious operations candidates. Postiz has the much larger and longer-lived community. Postmill appears to offer a broader integrated feature set and more extensive AI/creative tooling, but is newer and has a heavier local development footprint. Neither has been run or security-audited by us yet.
+
+### 11.2 AI marketing and intelligence projects
+
+| Project | What source/docs establish | Licence and real costs | Preliminary decision |
+|---|---|---|---|
+| **Content Foundry** — https://github.com/HussainHaider/content-foundry | LangGraph pipeline with brand-brief input, Serper web research, Qdrant brand-voice RAG, four-week calendar, optional human calendar approval, parallel blog/social/email/ad writers, QA scoring/revision loop, and publishing to Notion/Buffer/Storyblok. Python `>=3.13`. | **No LICENSE file and GitHub licence metadata is null. Do not copy, modify, or incorporate its code without explicit permission/licence from the owner.** Dependencies include OpenAI, Anthropic, VoyageAI, Serper, Qdrant, Notion, Buffer and Storyblok; the documented workflow is not zero-cost to operate. | **Strong workflow reference only.** Its approval/QA/content architecture is relevant, but code reuse is blocked pending permission and its API stack conflicts with zero-cost operation. |
+| **Multi-Agent Marketing Automation System** — https://github.com/Mat-rixMJ/Multi-Agent-Marketing-Automation-System | Four-stage pipeline for competitor research/strategy, Meta Ads Library analysis and ad scoring, influencer discovery/outreach, and content repurposing/calendar. Includes a Streamlit dashboard, JSON Kanban/memory, PDF reports, tests and deterministic offline demo. README explicitly says demo outputs are templated/mock and live mode requires keys. | MIT licence verified. Live research uses Apify actors; LLM choices include OpenRouter, NVIDIA or local Ollama. Apify and hosted LLM use may cost money; the offline demo is not genuine live research. | **Best small-project candidate for selected research workflow experiments.** MIT permits commercial adaptation subject to notice retention. Not a full client platform and not a publishing/scheduling foundation. |
+| **Loopmark Agent** — https://github.com/loopmark-opensource/loopmark-agent | MIT Python/LangGraph assistant for business profile, single-site analysis, persona ideas, social/email content, complaints and lead funnel. Primarily CLI with JSON-file storage. Can post to X/LinkedIn or schedule through Buffer. README explicitly says no Meta Ads, LinkedIn Campaign Manager, Google Ads or social-follower analytics API. Hosted UI, credential vault, organisations/RBAC and post approvals are listed as planned work, not finished capabilities. | MIT licence verified. Requires an OpenAI API key; live social posting requires provider credentials and Buffer is an external service. | **Useful code/pattern reference only**, especially business profile and persona workflow. Not a ready SaaS foundation; missing multi-tenancy, approval system, UI and key analytics. |
+| **MAMA** — https://github.com/raghavared/mama | MIT project describing LangGraph agents, image/video content pipelines, review gates, FastAPI, PostgreSQL, Celery/Redis and dashboard. However, its roadmap still lists full multi-platform publishing, analytics ingestion and multi-tenant workspaces as future items. Repository history at audit time showed a single initial scaffold commit (17 Mar 2026). | MIT licence verified. Its dependency manifest requires Claude/Anthropic; OpenAI and Gemini are fallbacks, with external image/video/audio providers also described. Not zero-cost in real operation. | **Do not adopt as platform foundation.** Could study approval-flow concepts, but it is an early scaffold and key advertised capabilities remain roadmap items. |
+| **TrendPulse** — https://github.com/Ahmed-Adel-Hekal/TrendPulse | Small FastAPI/SQLite project describing trend and competitor analysis, content strategy and generation. README lists Gemini/OpenRouter for text, Gemini image generation, and Veo via AIML API for video. Last push observed 31 May 2026; 1 star at audit time. | README claims MIT, but the repository has no LICENSE file and GitHub licence metadata is null. Treat code reuse as **blocked** until an actual licence or written permission is supplied. Model/media APIs can incur charges. | **Reference only pending licence and maintenance verification.** Not a foundation. |
+
+### 11.3 Reuse decision by capability
+
+| Capability | Recommended approach | Reason |
+|---|---|---|
+| Client workspaces, business facts, brand profile, tenant isolation | **Build and own** | Core product IP and strict data/permission requirements. |
+| Marketing research, competitor analysis and strategy workflow | **Build and own**, using MIT project ideas selectively | Must be source-aware, auditable, client-specific and reliable; Multi-Agent repo may help prototype individual steps. |
+| Brand voice retrieval and content generation | **Build and own** | Content Foundry is a useful design reference, but code licence is missing and its services are paid. |
+| Content QA, revisions and approval workflow | **Build and own** | Our post-level approval rules are stricter and product-specific. Reuse workflow ideas only. |
+| Calendar, social connectors, scheduling and publishing | **Evaluate Postiz first; compare Postmill** | Both have real operations infrastructure; AGPL obligations and own API credentials are gating issues. |
+| Media library and design tools | **Evaluate existing platform capabilities before rebuilding** | Postmill appears strongest here, but AI media generation may require paid providers. |
+| Analytics ingestion | **Potentially reuse from Postiz/Postmill after endpoint-by-endpoint testing** | Platform permissions and API availability differ; never assume advertised coverage equals access for our app. |
+| Multi-client SaaS and permissions | **Do not assume any candidate meets our needs** | Verify tenant isolation in code and test cross-tenant access; otherwise implement our own layer. |
+| Autonomous publishing | **Defer** | Individual post approval is hardlocked; begin with approved/manual publishing or tightly controlled API publishing. |
+
+### 11.4 Licence implications
+
+- MIT projects (Multi-Agent Marketing Automation System, Loopmark, MAMA) can generally be used and modified commercially, provided the licence/copyright notice is retained and other third-party dependency licences are respected.
+- AGPL-3.0 projects (Postiz, Postmill, current Mixpost Lite, Socioboard) are not simply “free to use without conditions.” AGPL permits commercial use, but users interacting with a modified version over a network must be offered the corresponding source under the licence. This may conflict with a proprietary closed-source hosted product. Obtain legal advice before selecting an AGPL base.
+- Missing or contradictory licence files are blockers, not permission. Content Foundry and TrendPulse must not be copied into our product until licensing is clarified. Socioboard's README MIT badge conflicts with its actual AGPL LICENSE file; do not rely on the badge.
+- All projects also have third-party dependency and asset licences that require separate review.
+
+This is a technical screening, not legal advice or a complete dependency licence audit.
+
+### 11.5 Zero-cost and hardware reality
+
+1. **Local development can be free:** Postiz/Postmill and the Python research prototypes can be investigated on our own machine using local services and no paid deployment. This is not yet tested.
+2. **AI is not free merely because the application is open source:** Postmill requires an organisation AI provider; Content Foundry explicitly depends on commercial API services; Loopmark requires OpenAI; MAMA requires a model provider. A local Ollama route avoids API billing but may be slower and less capable.
+3. **The offline demo is not proof of live capability:** the Multi-Agent Marketing Automation System uses fixtures and templated responses in demo mode. Its live mode needs external services.
+4. **Social APIs are separate dependencies:** open-source code does not grant platform approval, account eligibility, API permissions, or guaranteed access. Postiz explicitly requires self-hosters to create their own platform apps and complete relevant approvals.
+5. **A local prototype is not a hosted SaaS:** serving clients remotely requires reliable hosting, database, storage, backups, security updates, monitoring and bandwidth. A zero-payment constraint is realistic for learning and local proof-of-concept work, but a dependable multi-client production service may not remain free.
+6. **Mac compatibility:** Postiz's documented Node engine is 22.12.x; Postmill requires Node 24.x and pnpm 10.34.4. The founder's reported Node 26.13.1 does not satisfy either declared engine range. The existing fnm tool may allow side-by-side Node versions. Postmill's documented dependency footprint (~4 GB) is significant on a 16 GB Intel Mac. Do not install either until Docker/local prerequisites and disk space are checked.
+
+### 11.6 Current recommendation
+
+**Proposed path — not yet approved:**
+
+- Keep our own product architecture, client data model, business intelligence, strategy, content, approval and audit systems independent.
+- Run a controlled local proof of concept with **Postiz first**, then **Postmill**, to compare installation, Facebook/Instagram connection, post scheduling, media, analytics, API access, resource use and tenant boundaries.
+- Do not merge the two codebases. Postmill began as a Postiz fork, and both are AGPL.
+- Use the MIT Multi-Agent project as a possible isolated research-pipeline prototype after reviewing its individual dependencies and live data source costs.
+- Treat Content Foundry, Loopmark, MAMA, TrendPulse and Socioboard as references rather than foundations at this stage.
+- Before any production adoption, complete security review, actual Meta app/API test, licence review, data isolation tests, backup/restore test, and cost model.
+
+### 11.7 What has NOT been done
+
+- No source repository has been cloned to the founder's Mac.
+- No dependencies have been installed.
+- No application has been started or tested end-to-end.
+- No code has been copied or incorporated into our repository.
+- No licence/legal opinion has been obtained.
+- No social account has been connected and no Meta developer app has been approved.
+- No product, stack, hosting provider, database, model provider, or architecture has been selected.
+
+The findings above are a **repository/documentation audit**, not proof that the code works as advertised.
+
+## 12. Sources checked during the 18 December 2026 audit
+
+Primary repository and documentation sources:
+- Postiz source, package manifest and licence: https://github.com/gitroomhq/postiz-app ; https://github.com/gitroomhq/postiz-app/blob/main/package.json ; https://github.com/gitroomhq/postiz-app/blob/main/LICENSE
+- Postiz self-hosting and architecture: https://github.com/gitroomhq/postiz-docs/blob/main/self-host/architecture.mdx ; https://github.com/gitroomhq/postiz-docs/blob/main/self-host/configuration/reference.mdx
+- Postmill source, package manifest, docs and operations guide: https://github.com/postmill-ai/postmill-app ; https://github.com/postmill-ai/postmill-app/blob/main/package.json ; https://docs.postmill.ai/developer-docs/local-development.html ; https://docs.postmill.ai/operations-guide/
+- Mixpost current README, manifest and licence: https://github.com/inovector/mixpost ; https://github.com/inovector/mixpost/blob/main/composer.json ; https://github.com/inovector/mixpost/blob/main/LICENSE.md
+- Socioboard source, README, project status, actual licence and Docker Compose: https://github.com/socioboard/socioboard
+- Content Foundry source and dependency manifests: https://github.com/HussainHaider/content-foundry
+- Multi-Agent Marketing Automation System source and MIT licence: https://github.com/Mat-rixMJ/Multi-Agent-Marketing-Automation-System
+- Loopmark source and MIT licence: https://github.com/loopmark-opensource/loopmark-agent
+- MAMA source, README, development plan and MIT licence: https://github.com/raghavared/mama
+- TrendPulse source and README: https://github.com/Ahmed-Adel-Hekal/TrendPulse
+- Meta Instagram API overview (Facebook Login route): https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api
+
+**Important:** GitHub star/fork/commit counts and repository dates are point-in-time observations, not quality guarantees. Recheck before making an adoption decision.
