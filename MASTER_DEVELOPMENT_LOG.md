@@ -576,3 +576,16 @@ Initial documentation files were created on the default branch and fetched back 
 - **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `ed76288d82a7765115f5150131d7d5123c6d6ad1e9179f60cc982026e192b9e0`.
 - **Good Practices Register:** Added GP-032 (bind API/OAuth tokens to explicit tenant), commit `898805e3d1feaf44e44f562bf760e4600b1474a6b153f64bcf4fa25f5441fe23`.
 - **Next:** audit TryPost OAuth creation/refresh/revocation, provider callback state and scopes, tenant query boundaries, and retry/idempotency. No application code modified; no installation, credentials, payment or publishing.
+
+
+## 2026-12-19 — TryPost OAuth state, provider scopes and API/MCP token lifecycle
+
+- **Status:** Static source/config review only; no OAuth callback, PKCE, token expiry, revocation, replay or provider test executed.
+- Social connection start requires authenticated user and `manageAccounts`; stores platform, workspace, reconnect target, requested scopes and return route in authenticated session. Callback uses normal Socialite stateful flow (no `stateless()` found), resolves the stored workspace and rechecks manageAccounts. User explicitly selects returned identities before transactional credential persistence. Pending identity selection expires after 15 minutes.
+- Requested scopes are feature/provider-specific via ChannelPermissions; callback refuses to save account if required publish scopes are missing. If provider reports no scopes, implementation falls back to requested list; treat as unknown/assumed grant for those providers, not verified grant evidence.
+- Passport consent is always shown so user explicitly selects workspace. AuthCodeRepository requires explicit workspace_id and validates membership; AccessTokenRepository binds access token to that workspace and refresh grant inherits it only while membership remains. Unknown grant types fail closed.
+- API keys are workspace-bound, optional expiry (empty means never), plaintext returned at creation, list/regenerate/revoke UI. REST middleware requires user retains workspace access and manageTeam; no arbitrary per-key fine-grained scope set found. For our own system use finite expiry and least privilege.
+- MCP OAuth grants require mcp:use; tool policies apply current workspace permissions. RevokeAccessTokens revokes associated refresh token records as well. Passport PKCE enforcement, auth-code single-use, refresh rotation/races and client revocation need dependency review/tests.
+- Callback logging caveat: Social OAuth logs exception messages; Facebook/YouTube branches also log raw response bodies or traces in some failures. TokenRefreshClient has a redactor but does not cover these paths automatically.
+- **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `632dd89a658c840b1552bb15523d5e6d1ec6a4711aaedf584ab4503f9d1ef596`.
+- **Next:** inspect API/MCP permission tests, social token refresh/revocation, webhook replay/response logs, and package/runtime/production setup. No install, live calls, credentials, payments or publishing.
