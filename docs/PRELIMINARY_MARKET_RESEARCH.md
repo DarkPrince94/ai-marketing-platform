@@ -708,3 +708,14 @@ A deeper source trace now confirms a concrete approval gap, rather than merely a
 - **Hardlock implication:** do not rely on the assistant's confirmation prompt, UI disabled state, route-specific checks or a role permission alone. The server must bind approval to the exact immutable post content/version, channel/account and intended publish action; any edit invalidates approval. Enforce the invariant at the shared queue transition and again immediately before the provider side effect, regardless of caller.
 - Postiz's own agent instructions also require user confirmation for settings/attachment changes and deletion; these are useful UX practices, but our platform must still enforce authorisation and confirmation server-side for consequential actions.
 - **Assessment:** confirms the need for a central server-side approval gate. Postiz is not compliant unchanged across dashboard, public API, AI/MCP, recurring workflow and provider publication paths.
+
+
+### 16.7 Provider adapter reuse and implementation cost — 19 December 2026
+
+- Postiz provider implementations are not small standalone connector packages. They import Postiz-specific Prisma types, DTOs, NestJS decorators/services, shared media/upload helpers, OAuth/state handling and (through the shared abstract class) Temporal-related code and internal utilities.
+- The shared `SocialProvider` interface covers authentication, refresh, publishing, pending-status resolution, analytics, media and provider capabilities. This is a useful architectural reference, but copying the interface or provider classes would pull in a significant part of the Postiz internal architecture.
+- Example provider files are substantial (Facebook and Instagram provider source each exceed 60 KB in this snapshot; LinkedIn/TikTok/YouTube implementations are also tens of KB). Their apparent breadth does not make them drop-in modules.
+- **Reuse decision:** reuse the concepts—one provider boundary, provider-specific validation/capabilities, OAuth lifecycle, pending-publication resolution and normalized result/error handling—but do not copy Postiz provider source into our project at this stage. Prefer official platform APIs/SDKs and independently implement only the first provider(s) we actually need.
+- Before copying any third-party source, assess the AGPL-3.0 obligations for the intended hosted/commercial service and obtain appropriate legal review. Open-source availability does not mean unrestricted commercial reuse.
+- **Avoid overengineering:** do not build a universal social adapter framework before we support at least two real providers. Start with a narrow interface justified by the first provider; extract common behaviour only after a second provider demonstrates the same need. Keep provider-specific rules in their own adapter.
+- This is a design assessment from source dependencies, not a tested extraction or compatibility proof.
