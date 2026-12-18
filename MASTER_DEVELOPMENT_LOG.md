@@ -471,3 +471,15 @@ Initial documentation files were created on the default branch and fetched back 
 - **Preliminary decision:** Do not adopt either unchanged. Postmill rejected as direct foundation unless approval redesign is undertaken and tested. Postiz remains research-only until full publish-path and approval audit. Consider a narrower custom platform reusing proven provider adapters/patterns without importing unnecessary infrastructure; not yet an approved architecture.
 - **Research document update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `e38cbaf28c074504748147e04c045cfc3280855c94b259e3d34e2ef5282f9594`.
 - **Next:** Complete Postiz publishing route-to-worker audit; then examine other candidates only if they materially improve approval compliance, provider access, or operational simplicity. Continue to preserve zero-cost and no-credentials/no-publishing hardlocks.
+
+
+## 2026-12-19 — Postiz dashboard and public API publish-queue paths reviewed
+
+- **Status:** Static source review; normal create paths confirmed. Final worker/retry/recovery audit remains outstanding.
+- **Dashboard:** `POST /posts/` validates and maps content, then calls `PostsService.createPost(org.id, body, 'WEB')`.
+- **Public API:** `POST /public/v1/posts` validates and maps content, then calls the same service with the selected creation method.
+- **Service/repository:** `PostsService.createPost` persists each post via `PostsRepository.createOrUpdatePost` and starts the workflow for non-update types. Repository writes `DRAFT` only for draft type; schedule/now paths become `QUEUE`. No individual approval/version check in the inspected methods.
+- **Schema:** Post model has no dedicated individual-post approval/version field. `approvedSubmitForOrder` is an order/submission field, not our content approval.
+- **Assessment:** Postiz fails our hardlock in at least normal dashboard and public API creation paths. Final worker recheck, retries, recovery, date changes and bulk operations still need tracing, but the confirmed paths already rule out unchanged adoption.
+- **Research doc update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `c98d27270d58f8ddf88fc24e0e84a97db5d346822a1d4b5deee5d97e704b8bc2`.
+- **Next:** Trace Postiz workflow/Temporal activity, date-change/retry/bulk/recovery paths, then close candidate comparison and assess whether any smaller open-source components merit reuse.
