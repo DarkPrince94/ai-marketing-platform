@@ -658,3 +658,14 @@ A deeper source trace now confirms a concrete approval gap, rather than merely a
 - **Conclusion:** Postiz fails our hardlock in the inspected normal dashboard and public API create paths. A complete route-to-worker audit remains outstanding, but these direct entry paths are already sufficient to reject the current implementation unchanged.
 - Do not claim the final Temporal/provider activity was fully audited yet. The immediate queue-creation path is source-confirmed; final worker recheck, retry/recovery, date-change and bulk routes remain on the audit list.
 - This finding strengthens the preliminary comparison: both candidates fail the universal post-approval requirement unchanged, Postmill across more previously enumerated paths, Postiz at least through normal dashboard and public API creation.
+
+
+### 16.4 Postiz workflow and recovery audit — no approval recheck found (19 December 2026)
+
+- `PostsService.startWorkflow` starts Temporal workflow `postWorkflowV113` for every non-draft state. It terminates an existing running workflow for the post before starting the replacement; this is workflow lifecycle control, not approval enforcement.
+- At workflow start, `postWorkflowV113` loads the post by organisation and ID and checks that the post exists and, unless `postNow`, that its state is `QUEUE`. It then waits until the scheduled publish time. The inspected workflow does not check a post-approval record or approved content version because no such field is present in the inspected Post model.
+- The workflow later loads the post group and calls the provider adapter's `post` / `postPending` activity. The provider activity decrypts the integration credentials and invokes the provider adapter. No individual approval/version check was found in the inspected workflow/activity path.
+- Recovery activity `searchForMissingThreeHoursPosts` reloads current state and restarts workflow for posts still in `QUEUE`; no approval check is present in this recovery path either.
+- Service also exposes `changePostStatus`, which writes `DRAFT` or `QUEUE` and starts workflow; `changeDate` can schedule a post and restart workflow. Neither inspected method checks individual approval.
+- **Conclusion strengthened:** Postiz's normal dashboard/API creation, workflow start, provider activity, and recovery paths provide no evidence of the required individual approval gate. It fails our hardlock unchanged. This is now a source-confirmed architectural mismatch, not merely an absent schema field.
+- **Remaining audit:** inspect every bulk/automation/repeat-post path and any hidden approval feature outside the normal post model. These cannot reverse the confirmed bypass in normal create paths, but they matter for a complete porting map.
