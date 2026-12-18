@@ -589,3 +589,17 @@ Initial documentation files were created on the default branch and fetched back 
 - Callback logging caveat: Social OAuth logs exception messages; Facebook/YouTube branches also log raw response bodies or traces in some failures. TokenRefreshClient has a redactor but does not cover these paths automatically.
 - **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `632dd89a658c840b1552bb15523d5e6d1ec6a4711aaedf584ab4503f9d1ef596`.
 - **Next:** inspect API/MCP permission tests, social token refresh/revocation, webhook replay/response logs, and package/runtime/production setup. No install, live calls, credentials, payments or publishing.
+
+
+## 2026-12-19 — TryPost publish retries, checkpoints and idempotency
+
+- **Status:** Static source review only; no duplicate-delivery, concurrency, provider-timeout, or recovery tests executed.
+- PublishToSocialPlatform is ShouldBeUnique keyed by post ID and uses WithoutOverlapping per post; worker checks publication state, retry wait, user/account blocks, connection, required scopes and media before provider call. One immediate retry after token refresh; rate-limit/provider-unavailable retries are bounded.
+- Provider checkpoints track uncertain/multi-step work (threads, media uploads, asynchronous provider processing). Retry preserves in-flight checkpoints, clears confirmed failed steps, and requires network reconciliation for uncertain Instagram comment, Pinterest pin and X create outcomes rather than blindly resending.
+- RetryFailedPost locks the post row, confirms it is still failed and error context unchanged, transactionally prepares retry/checkpoint/charge state, then dispatches provider job. User retry requires publishDirectly; admin retry is separately recorded.
+- FinalizePostPublication locks row and settles once, then schedules next recurrence. This is a strong settlement pattern; next recurrence still bypasses individual approval as documented.
+- Scheduler due query selects Scheduled posts only; test asserts PendingApproval posts are not dispatched. However worker and provider job do not independently recheck approval/version; recurrence proves the final boundary needs its own gate.
+- X retry path has wallet/billing logic. Do not enable under zero-cost hardlock until exact API charges are verified and paid path disabled; first client does not require X.
+- **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `987c0c2121ec694612d350739a88eead8e4921c5494b83fd3702b730f7be75c5`.
+- **Good Practices Register:** Added GP-033 (durable operation IDs, provider idempotency, checkpoints and uncertain-outcome reconciliation), commit `f76276866c173b63d32194fbfe3d32dcbdb75e0318379870056931862f8735e7`.
+- **Next:** finish TryPost environment/CI/provider support review, test whether its approval gaps can be hardened with a small set of changes, and compare against a narrow custom core. No code modified, no install, no credentials, payment or publishing.
