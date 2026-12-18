@@ -485,3 +485,25 @@ After the failed local clone, the GitHub Actions runs associated with inspected 
 Postmill shows meaningful architecture relevant to multi-client use: organisation-scoped records, per-organisation social credentials, RBAC, audit events, background publishing claims and token minimisation. However, none of this is runtime-verified; the static review is not a penetration test. Approval coverage is still unresolved and is a critical acceptance criterion.
 
 **Next:** trace every route/service that can transition a post into `QUEUE` or trigger `postNow`; inspect integration OAuth/token encryption and audit coverage; then design explicit negative tests for cross-tenant access and unapproved publication.
+
+
+### 15.6 Completed queue-entry trace — 18 December 2026
+A deeper source trace now confirms a concrete approval gap, rather than merely an unresolved question:
+
+- `PostsRepository.createOrUpdatePost` maps every non-draft create/schedule mode (`schedule` and `now`) directly to `state: QUEUE`. The only approval status automatically initialised in this method is `pending` for campaign-linked drafts created as drafts. Normal scheduled/immediate posts do not pass through an approval gate here.
+- `PostsService.createPost` calls this repository method and starts the publishing workflow for every non-update post. The service path contains no individual-approval check before this workflow start.
+- `PostsService.changePostStatus` blocks scheduling only when a post has a campaign ID and is not approved. The guard is conditional on campaign membership, so it does not protect ordinary non-campaign posts.
+- `PostsService.retryPost` accepts an errored post, changes it back to `QUEUE`, and starts the workflow without checking approval.
+- `PostsRepository.changeDate` can also set a non-draft post to `QUEUE`; its controller/service callers still need complete route-level tracing. This is another potential queue-entry path, not a claim that every caller is exploitable.
+- The publishing worker's atomic claim checks only post ID, organisation ID, `QUEUE` state and deletion status; it does not independently verify an approved decision. Recovery re-enqueues overdue `QUEUE` posts, and stale `PUBLISHING` recovery resets them to `QUEUE`. Recovery therefore relies on the queue having been gated correctly upstream.
+
+**Conclusion:** Postmill fails our hardlock as-is. A normal scheduled/immediate post and an errored-post retry can enter the publishing queue without an individual approval check in the inspected service/repository paths. The worker also has no final approval check. Do not treat campaign-draft approval as universal approval. A compliant adaptation would need a fail-closed approval invariant enforced at every queue transition and again immediately before provider publication, with immutable approval/version binding so edits invalidate approval.
+
+### 15.7 Social token storage — initial source review
+- The Prisma Integration model stores `token` and `refreshToken` fields; the integration repository encrypts both on create/reconnect and on token-bearing updates using `AuthService.fixedEncryption`. Reads pass through `decryptIntegrationTokens`.
+- The inspected AuthService uses AES-256-GCM with a fresh random 12-byte IV and 16-byte authentication tag, and prefixes stored ciphertext with `v2:`. It prefers `ENCRYPTION_KEY` (accepting 32-byte base64/hex or deriving/padding from a string) and otherwise derives a key from `JWT_SECRET`.
+- The token utility refuses non-`v2:` values; comments describe a boot-time legacy-secret re-encryption backfill. This is positive at-rest encryption evidence, but it also makes correct, stable secret-key backup/rotation and environment management essential.
+- Post publishing strips decrypted integration token, refresh token and custom instance details from the serialised Inngest post state, then re-reads decrypted integration data from the database inside the posting/refresh activity.
+- **Not yet established:** production secret-management practices, key rotation/restore drills, database/backup access controls, all log/error/telemetry paths, OAuth callback edge cases, provider-specific scopes, and full token revocation behaviour. This is not a cryptographic penetration test.
+
+**Updated assessment:** Postmill's architecture contains useful token-at-rest and workflow-state minimisation patterns, but the universal approval gap is a blocker for direct adoption. Runtime tests remain unexecuted.
