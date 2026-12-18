@@ -603,3 +603,16 @@ Initial documentation files were created on the default branch and fetched back 
 - **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `987c0c2121ec694612d350739a88eead8e4921c5494b83fd3702b730f7be75c5`.
 - **Good Practices Register:** Added GP-033 (durable operation IDs, provider idempotency, checkpoints and uncertain-outcome reconciliation), commit `f76276866c173b63d32194fbfe3d32dcbdb75e0318379870056931862f8735e7`.
 - **Next:** finish TryPost environment/CI/provider support review, test whether its approval gaps can be hardened with a small set of changes, and compare against a narrow custom core. No code modified, no install, no credentials, payment or publishing.
+
+
+## 2026-12-19 — TryPost runtime, upstream CI and zero-cost deployment review
+
+- **Status:** Static manifest/workflow/Compose review only; no local setup or tests.
+- Composer: PHP ^8.2, Laravel ^13.0; frontend Vite 8/Vue/TypeScript/Playwright. package.json does not pin Node engine or package manager; reproducible setup needs checking.
+- Runtime services: PostgreSQL or MySQL, Redis, Horizon queue workers, scheduler, Reverb. Production Compose bundles app, DB, Redis, workers, scheduler and WebSocket service. Lighter than Postiz Temporal+Elasticsearch stack but still multi-service.
+- Test scripts: `composer test` clears config, runs Pint and Laravel/Pest; `test:all` adds Browser suite. CI matrix covers PostgreSQL and MySQL (two shards each), browser tests (three shards) and quality/lint.
+- **Upstream CI status at check time:** quality passed; PostgreSQL shard 2/2 passed; remaining PostgreSQL/MySQL/browser shards still in progress. Full CI not yet concluded; no inference about local test status.
+- `SELF_HOSTED=true` skips subscription requirements; `WALLET_ENABLED=false` default; Stripe documented as hosted billing only. This avoids TryPost subscription cost but not public hosting/storage/backup/network/domain costs.
+- AI configurable via external providers; .env includes Ollama text-only. Local text inference may avoid API billing with suitable hardware, but does not cover complete image/audio generation. Provider API costs and app-review constraints remain separate; X must not be assumed free.
+- **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `08835595e8466a53e9ccad3632890ebb02f0b6249d1e58a3d13a62355bc5683a`.
+- **Next:** complete TryPost tenant query audit, OAuth PKCE/client lifecycle and callback redaction, then synthesize a candidate recommendation and minimum approval-hardening plan. No install, migration, tests, credentials, payment or publishing.
