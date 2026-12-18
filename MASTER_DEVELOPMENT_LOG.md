@@ -259,13 +259,13 @@ This is a proposal to validate and refine, not yet an approved implementation sc
 - Repository was empty before this initial documentation was created.
 - No application code, stack, database, or deployment has been approved or implemented in this repository.
 
-Initial documentation files are being established as the first repository milestone. Record the actual GitHub commit SHA and file URLs in the change history after GitHub confirms each write.
+Initial documentation files were created on the default branch and fetched back successfully. The two file-creation commits are recorded in the change history below.
 
 ## 14. Chronological change history
 
 ### 2026-12-18 — Initial project baseline
 
-- **Status:** Documentation baseline prepared; GitHub write confirmation to be recorded below.
+- **Status:** Created in GitHub and independently fetched back from the default branch; file content verified.
 - **Purpose:** Establish one shared source of truth for the standalone AI Marketing Platform and provide consistent context for ChatGPT and Claude.
 - **Scope recorded:** product vision, zero-cost constraint, workflow, client isolation, approvals, The SJ Academy pilot, social API caution, security requirements, candidate technology direction, and incremental development rules.
 - **Next:** add the preliminary market/open-source research report; then perform deeper technical, licence, API, and pricing verification before choosing what to reuse or build.
