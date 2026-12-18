@@ -346,3 +346,20 @@ Initial documentation files were created on the default branch and fetched back 
 
 - **Additional upstream evidence (same Postiz snapshot):** GitHub Actions associated with commit `ed3eeb6df2054dbc9697b2a525967553b471f31b` report Build run #4378 and Code Quality Analysis run #1522 both completed successfully. This is maintainer CI evidence only; it does not replace our own install/build/test execution.
 - **Research document CI update commit:** `df65d83b213668d51771c648ae174549bae00372d00ee29afc0464cc62e48da0`.
+
+
+
+### 2026-12-18 — Postmill source-level follow-up
+
+- **Status:** Source/documentation inspection recorded; no source archive downloaded, dependencies installed, code executed, or tests run.
+- **Purpose:** Continue the promised Postiz/Postmill comparison and identify whether either candidate has a legitimate, safe local test path.
+- **Postmill snapshot:** Public repository `postmill-ai/postmill-app`; inspected default-branch recursive tree SHA `21505377e1fdb4560b26856d86c9ab19465953c4`; package version 1.6.0; repository and package declare AGPL-3.0.
+- **Runtime:** Root manifest requires Node `>=24.0.0 <25.0.0`, pnpm 10.34.4, and Volta pins Node 24.19.0. This does not match the isolated environment's Node 22.16.0 or the founder's previously reported Node 26.13.1. No install attempted.
+- **Development stack correction:** README's minimal development route uses PostgreSQL and Redis. The dev Compose default profile starts PostgreSQL 17 and Redis 7; Inngest and pgAdmin are optional profiles. This is lighter than the full production deployment. Root postinstall runs Prisma generation; root test script covers helpers, providers, NestJS libraries, backend, frontend, commands, SDK and extension, with a separate integration-test script.
+- **Test inventory evidence:** Recursive tree contains 6,437 entries and many focused tests, including auth, RBAC/permissions, per-tenant channel config, credential sanitisation, file-upload security, post publishing/background jobs and analytics. This proves tests exist in source, not that they pass or that security is adequate.
+- **Product observations:** README claims organisation workspaces, per-organisation channel and AI-provider settings, calendar/composer, analytics, engagement inbox, campaigns and AI agent. It says outward actions use explicit confirmation cards and AI is bring-your-own-key. These claims are not independently runtime-verified and do not yet prove our exact approval/audit/tenant-isolation requirements.
+- **Source acquisition blocker:** GitHub connection can expose text files and repository trees, but the available fetch route does not provide a binary source archive. The isolated environment still cannot resolve github.com. No unofficial mirror used.
+- **Comparison:** Postmill's visible organisation-oriented product surface and test inventory are relevant to our risk areas; AGPL and Node 24.x remain constraints. Postiz remains blocked by DNS, exact Node 22.24.0, pnpm 10.6.1 and Docker. Neither candidate has been installed or tested locally.
+- **No paid services, billing, social credentials, account connections, publishing, or founder Mac changes were used.
+- **Research document updated:** `docs/PRELIMINARY_MARKET_RESEARCH.md`, commit `780ed5ce5e256b98155b8a7719855e6c8c7769f01a7144e910bf0dccdee1e833`.
+- **Next:** Inspect Postmill organisation data model, auth/RBAC, tenant-scoped channel credentials and publishing workflow at source level; continue looking for an approved local source-transfer route. Compare findings against our independent requirements.
