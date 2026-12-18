@@ -547,3 +547,19 @@ Initial documentation files were created on the default branch and fetched back 
 - **Useful patterns only:** post versions, scheduler/queue separation and batch-per-account publishing. AGPL-3.0-or-later; legal review before reuse/hosting modifications.
 - **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `a60e1af838064ba14c90a3c83a64325b7ae50b26ca44a5e39548011da1534f9d`.
 - **Next:** review another genuinely open/self-hosted candidate only if it has meaningful evidence of free multi-client support and approval controls; otherwise move toward a lean custom core and reuse provider APIs rather than importing an entire scheduler.
+
+
+## 2026-12-19 — TryPost candidate: approval architecture and first hardlock review
+
+- **Status:** Static source and repository-test inspection; no install or test execution.
+- **Snapshot:** `trypostit/trypost`, commit/tree `62ab4149d6708821ec16e37d2baa515d44cec679`; AGPL-3.0-only. PHP ^8.2, Laravel ^13.0, Horizon, Redis/Predis, Passport, Reverb, database and frontend tooling. Composer includes AI, Stripe/Cashier, PostHog and email dependencies; zero-cost feature/configuration review still required.
+- **Product fit:** README claims self-hosted full feature set without paid tiers: multi-workspace, approvals, REST API, MCP, analytics and Instagram/TikTok/LinkedIn/YouTube/Facebook/Threads/Pinterest and other providers. Much closer than Mixpost Lite; README claims are not independent verification of provider availability or zero external costs.
+- **Positive:** First-class workspace model and workspace-scoped posts/accounts. Shared PostApproval service gates web/API/MCP/repurpose writes for members configured as requiring approval. Explicit approve/reject actions, approver metadata, cache lock, shared actions and feature tests for web/API/MCP parity. Pending posts excluded by scheduler test. Tests exist but were not run.
+- **Gap 1:** Approval is member-configurable, not universal. `PostApproval::isRequired` only gates members with requires_approval; test explicitly says direct publisher is never gated.
+- **Gap 2:** Recurrence bypass is explicit. ScheduleNextOccurrence creates next copies directly as Scheduled via CreateChannelPost without approval gate. Test “occurrences of an approved series are scheduled without approval” asserts exactly this for an approval-required author.
+- **Gap 3:** No immutable approved-content hash/version found in approval migration/service; approval metadata records requester/approver and timestamps only. Requester edits return approved queued posts to pending, but content-version binding needs further proof and adaptation.
+- **Gap 4:** Scheduler claims Scheduled posts; PublishPost marks Publishing and dispatches provider job without final approval/version recheck. Normal pending posts are excluded, but final boundary lacks independent approval assertion. Treat as defence-in-depth gap; concurrency/alternate-entry tests needed.
+- **Gap 5:** RetryFailedPost can dispatch provider job for failed posts; inspect permissions, immutable approved content and provider idempotency before reuse.
+- **Preliminary decision:** Strongest candidate so far, but not adopt unchanged. Adapt approval to universal for AI/agent-created posts, disable recurrence or require per-occurrence approval, bind approval to exact content/version and destination, invalidate on all relevant edits, and recheck immediately before provider call. Defer comment/DM automation.
+- **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `638d00cfb73a3f76baf5a46efcb03a27f6bff599efad5e60c0182da14d7169c1`.
+- **Next:** inspect TryPost API/MCP permissions, OAuth/token scopes and revocation, credential encryption, tenant isolation, webhook signatures, SSRF, telemetry redaction, provider scopes, queue recovery and idempotency. No local install, tests, API calls, credentials, payments or publishing.
