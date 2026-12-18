@@ -611,3 +611,38 @@ A deeper source trace now confirms a concrete approval gap, rather than merely a
 **Evidence and limitations**
 - Sources inspected: `apps/backend/src/services/auth/public.auth.middleware.ts`, `apps/backend/src/public-api/public.api.module.ts`, `apps/backend/src/public-api/routes/v1/public.integrations.controller.ts`, `apps/backend/src/api/routes/no.auth.integrations.controller.ts`, `libraries/nestjs-libraries/src/integrations/integration.manager.ts`, and provider integration guidance.
 - Static source review only. No callback race reproduction, token exchange, provider API request, public API request, idempotency outage test, or live publishing test performed.
+
+
+## 16. Candidate comparison — Postmill vs Postiz (19 December 2026)
+
+**Comparison basis:** Postmill source snapshot `21505377e1fdb4560b26856d86c9ab19465953c4`; Postiz source snapshot `ed3eeb6df2054dbc9697b2a525967553b471f31b`. Static source inspection and repository documentation only. No local install, runtime, provider, tenant-isolation, or publish tests completed.
+
+| Requirement / dimension | Postmill | Postiz | Current assessment |
+|---|---|---|---|
+| Individual finished-post approval before publishing | Confirmed gaps: ordinary create/schedule/now, bulk, reschedule, retry and public API paths can queue without individual approval; worker claim/recovery do not enforce approval. | Inspected Post model has state default QUEUE and no dedicated individual-post approval/version field. A field `approvedSubmitForOrder` is for an order/submission flow, not evidence of our post approval requirement. Full route-by-route approval absence not yet proven. | Neither is acceptable unchanged; Postmill is a confirmed fail, Postiz remains unproven and must be treated as fail until a universal gate is demonstrated. |
+| Tenant model | Organisation is first-class; tenant IDs are present on posts, integrations, OAuth, analytics and other records; repository queries reviewed include org scoping. | Organisation is first-class; posts/integrations/media and related records carry organizationId; UserOrganization joins users/orgs with role. | Both have a useful tenant foundation; actual isolation requires cross-tenant tests, not just schema fields. |
+| Social credential handling | AES-256-GCM authenticated encryption for stored integration credentials in reviewed paths; OAuth client/API keys hash-stored where verification-only; secret fields withheld from normal config responses. | Integration repository encrypts access and refresh tokens through EncryptionService; controller strips tokens/refresh token/custom instance details from response. `.env.example` warns that losing the encryption key forces channels to be connected again and documents local/KMS provider options. | Both show positive patterns; key lifecycle, backup/restore, rotation and telemetry require deeper verification. |
+| OAuth/API controls | PKCE S256, short code expiry, hashed OAuth app secrets/tokens, API-key hashing/revocation, tenant-bound provider state. Potential non-atomic code/refresh/callback races remain. | Provider callback binds state to stored verifier/provider/organisation and requires browser confirmation for connect-link flows; state is one-hour-lived. Callback uses GET then DEL (not atomic consume); logs raw exception/error details in several paths. | Both need concurrency and redaction tests; Postmill's OAuth app/API controls are more deeply documented in this audit. |
+| Provider coverage / architecture | Large provider ecosystem with adapter interfaces, provider capability metadata, two-step account/page selection, token/API-key and some browser-extension modes. | Large provider ecosystem and adapters; OAuth, token and browser-extension modes also present; integrations support saved granted scopes and feature-driven reconnect suggestions. | Both offer reusable provider architecture. Coverage must be verified against our initial target platforms and current official API access. |
+| Operational footprint | Postgres + Redis for core development; Inngest optional in dev but required for the background workflow architecture; production signing configuration is critical. | Full development Compose includes app data Postgres, Redis, Temporal and Temporal's own Postgres + Elasticsearch, plus admin/UI tools. | Postiz has the heavier local orchestration footprint in inspected Compose. Do not adopt Temporal/Elasticsearch unless required workflows justify the cost. |
+| Runtime reproducibility | Earlier snapshot audit found Node >=24 <25 and pnpm 10.34.4; our available test runtimes do not match. | package.json engines says Node exactly 22.24.0 and packageManager pnpm 10.6.1, but Volta block says Node 20.17.0 — an internal version declaration conflict to resolve. | Neither is ready for local testing in the current environment; Postiz has a contradictory runtime pin. |
+| Licence | AGPL-3.0 | AGPL-3.0 | Both require careful review of network-use/source-distribution obligations before operating a modified hosted service. |
+| Installation/test evidence | No install/test performed; source-transfer and runtime mismatch block proof. | Clone attempt blocked by DNS/network before checkout; no install/test performed. Upstream CI success was observed for the inspected Postiz commit but is not our test evidence. | No winner can be selected on runtime reliability. |
+
+### 16.1 Preliminary decision
+
+- **Do not adopt either repository unchanged.** The post-approval hardlock is the gating requirement, not a minor feature request.
+- **Postmill:** reject as a direct foundation unless a comprehensive approval redesign is accepted and independently tested at every queue transition and final provider call. It remains a useful source of provider architecture and tenant/security patterns.
+- **Postiz:** keep as a research candidate, not an approved foundation. Its schema and callback paths show useful patterns, but universal post approval is not established; its development stack is heavier and runtime pin is inconsistent.
+- **Possible alternative:** build a narrower platform using proven provider SDK/adapters and our own approval-safe workflow, rather than inheriting a large platform's entire operational surface. This remains a hypothesis, not an approved architecture.
+- **No paid services, credentials, social-account connections, or publishing were used.**
+
+### 16.2 Evidence gaps before a final foundation decision
+
+1. Complete route-to-worker publishing path audit for Postiz, including every queue creation/update, retry, bulk operation, scheduled worker and final provider invocation.
+2. Test tenant isolation with deliberately cross-tenant IDs for both candidates.
+3. Verify exact initial provider list, official API scopes, platform app-review requirements and account eligibility.
+4. Complete encryption key custody/rotation/backup restore and log redaction review.
+5. Resolve Postiz's Node engine vs Volta mismatch and obtain a legitimate source checkout for local tests.
+6. Resolve Postmill's runtime mismatch and obtain a legitimate source checkout for local tests.
+7. Review AGPL obligations for the intended hosted/commercial operating model with qualified legal advice before distribution or launch.
