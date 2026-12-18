@@ -342,3 +342,7 @@ Initial documentation files were created on the default branch and fetched back 
 - **Tests:** No dependency installation, build, automated tests, runtime start, OAuth, scheduling, publishing, analytics, tenant-isolation or security tests have been executed. Do not describe Postiz as passed or failed functionally.
 - **Next step:** Secure a legitimate source transfer/retry when DNS works; provide Node 22.24.0, pnpm 10.6.1 and Docker in the isolated environment; review lifecycle scripts; then run install/build/test without credentials or paid services.
 - **Research record:** Detailed findings appended to `docs/PRELIMINARY_MARKET_RESEARCH.md`; update commit `45ab647f750efebd43500b48c977d3cc28561a5397f37d3893256143fc9364f2`.
+
+
+- **Additional upstream evidence (same Postiz snapshot):** GitHub Actions associated with commit `ed3eeb6df2054dbc9697b2a525967553b471f31b` report Build run #4378 and Code Quality Analysis run #1522 both completed successfully. This is maintainer CI evidence only; it does not replace our own install/build/test execution.
+- **Research document CI update commit:** `df65d83b213668d51771c648ae174549bae00372d00ee29afc0464cc62e48da0`.
