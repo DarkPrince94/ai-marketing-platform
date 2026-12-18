@@ -833,3 +833,34 @@ A deeper source trace now confirms a concrete approval gap, rather than merely a
 - AI package is configurable. The example environment lists multiple external AI providers and Ollama for text only; external model/image generation use may incur charges. Local Ollama can avoid per-call API billing for supported text tasks but requires suitable hardware and does not provide the complete image/audio stack.
 - Social platform API access, app review, account eligibility and provider-specific charges remain independent of the TryPost licence. X is especially not assumed free; keep it disabled unless current API costs and terms are verified.
 - **Local testing remains unperformed:** our source access is through GitHub file retrieval, not a complete local clone. No PHP/Composer dependencies installed, no migrations, no app boot, no backend/browser tests, and no Docker deployment test. CI evidence belongs to upstream maintainers, not our environment.
+
+
+## 18.9 TryPost tenant isolation and OAuth security review
+
+Snapshot reviewed: `trypostit/trypost` commit `62ab4149d6708821ec16e37d2baa515d44cec679`.
+
+### Workspace-bound OAuth and API access
+
+- TryPost requires an explicit workspace selection on OAuth consent. Its custom auth-code repository stores that workspace only after checking the consenting user is a member.
+- Access-token issuance derives the workspace from the stored auth code. Refresh-token issuance derives it from the access token being refreshed, not the user's mutable current-workspace selector. Unknown grant types fail closed.
+- Tests cover changing the active workspace after consent, refreshing when the user has multiple workspaces, and refusing refresh/exchange after membership is removed.
+- Request middleware resolves the workspace from the bearer token, checks that the user can still access it, then makes that workspace the request context. REST personal-access tokens and MCP OAuth grants are separated; MCP requires `mcp:use`.
+- API keys are workspace-bound and management routes filter by both user and workspace. Expiry is optional for personal API keys; our platform should default to finite expiry and least privilege.
+- Positive resource-level patterns: API label/signature update requests compare the resource workspace with the token-bound current workspace; webhook operations use workspace checks; signed upload URLs bind a workspace and expiry and tests reject tampering, expiry and replay; media model hooks enforce owner/workspace consistency.
+- **Scope limitation:** these are verified examples, not a complete proof of all tenant-sensitive queries, controller routes, admin paths or background jobs. Continue the audit before treating the candidate as tenant-safe.
+
+### OAuth assurance still open
+
+- TryPost customises Passport's auth-code and access-token repositories for tenant binding; it does not add its own PKCE implementation.
+- No MCP OAuth application-level `code_challenge`/`code_verifier` handling or PKCE-specific tests were found in the inspected source. Passport/League may provide the protocol support, but this must be confirmed against the exact locked dependency versions and tested. Do not assume PKCE is enforced merely because Passport is installed.
+- Authorization-code single-use/expiry and refresh-token rotation are delegated to Passport/League. Their package-level implementation was not source-audited or runtime-tested here. Required negative tests: missing/wrong verifier, downgrade attempt, reused/expired authorization code, reused refresh token/race, revoked client and revoked grant.
+- Social OAuth uses a session-backed pending connection; callback identities are offered for explicit selection, and a separate finish action rechecks `manageAccounts` before saving credentials. Standard Socialite state validation is relied upon but was not independently tested.
+- Token redaction covers common formats; generic exception logging and provider-specific callback logging still need full review.
+
+### Signed media uploads
+
+TryPost's upload route uses a temporary signed URL carrying both the workspace ID and an upload token. Tests verify rejection of unsigned requests, tampered workspace IDs, expired URLs and replay of a used token. The Media model also checks owner/workspace consistency. This is a reusable security pattern; see GP-034.
+
+### Assessment
+
+Workspace-bound token issuance and request-time membership checks are strong reusable architecture. They do not remove the need for explicit tenant scoping on every resource route and background job. OAuth protocol hardening remains unverified at the dependency boundary, so TryPost is still a research candidate rather than an approved base.
