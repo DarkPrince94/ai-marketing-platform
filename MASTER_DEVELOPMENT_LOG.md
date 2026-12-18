@@ -441,3 +441,17 @@ Initial documentation files were created on the default branch and fetched back 
 - **Research doc update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `d99f83fb24c2258091645cc96ab1618a5ea21cd2d14c028d28dff9f66fd2d769`.
 - **Good Practices Register update:** Added GP-026 (signed callback/webhook verification and fail-closed production key configuration), commit `6f5c6b0496e7cb6ed0c123b64f7275b6850e2cb99bccfa8814fedd254431f5fb`.
 - **Next:** continue candidate comparison and verify exact API mutation scopes, provider callback validation and job SDK signing behavior where a legitimate local test path becomes available. No live tests, credentials, billing or publishing used.
+
+
+## 2026-12-19 — Postmill public API auth and provider callback boundary review
+
+- **Status:** Static source review recorded; no runtime requests, provider OAuth, concurrency, or outage tests executed.
+- **Public API module:** PublicAuthMiddleware runs before selected idempotency middleware. OAuth mutations (non-GET/HEAD/OPTIONS) require consented `mcp:posts:write`; the middleware resolves the granting user's actual organisation role. API keys are SHA-256 lookup-hashed, must be active, and map to the issuing user's actual organisation role. Cookie dashboard requests use the shared session resolver and CSRF middleware.
+- **Important distinction:** API-key public access is not shown to have arbitrary per-key scopes for all public API operations; MCP separately maps scopes from user role and configured scope ceiling. Valid public API write permission does not satisfy individual-post approval.
+- **Callback handler:** Checks provider allow-list, resolves organisation from state, resolves provider in tenant context, requires PKCE verifier for normal OAuth, consumes verifier/metadata, exchanges credentials, and persists integration. Two-step providers preserve tenant state for account/page selection but consume verifier first. Custom-field providers have no verifier and depend on tenant-state consumption.
+- **Concurrency caveat:** Redis state reads and deletes are separate operations; simultaneous callbacks may race before deletion. This remains a source-level risk hypothesis; no race was reproduced.
+- **Provider scope policy:** Provider adapters define scopes; requested permissions differ by provider and feature. Prefer official OAuth/API connections and minimum required permissions. Browser-extension cookie extraction is a distinct higher-risk route and is not a default strategy.
+- **Idempotency scope:** Public module prefixes selected mutation keys with org ID and covers upload, upload-from-url, post creation, selected post deletes, and integration delete. If the factory middleware is unavailable, request proceeds without it. Treat as duplicate reduction only, not exactly-once publishing.
+- **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `ab71e4e13373c5be66bda4e6b0d4b80ad0731b8cc4096faf600e090e5d65062c`.
+- **Good Practices Register:** Added GP-027 for minimum provider scopes / least privilege, commit `e6b000f60078e14d8e9a7251b2d5eac9de938cc2ba6b56848a0b3003c513afd8`.
+- **Next:** Begin structured platform comparison: requirements fit, approval safety, tenant isolation, provider API support, licence, operational footprint, cost exposure, and local test feasibility. Preserve unverified items as unknown rather than awarding assumed credit.
