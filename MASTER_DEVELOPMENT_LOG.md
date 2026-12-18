@@ -483,3 +483,16 @@ Initial documentation files were created on the default branch and fetched back 
 - **Assessment:** Postiz fails our hardlock in at least normal dashboard and public API creation paths. Final worker recheck, retries, recovery, date changes and bulk operations still need tracing, but the confirmed paths already rule out unchanged adoption.
 - **Research doc update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `c98d27270d58f8ddf88fc24e0e84a97db5d346822a1d4b5deee5d97e704b8bc2`.
 - **Next:** Trace Postiz workflow/Temporal activity, date-change/retry/bulk/recovery paths, then close candidate comparison and assess whether any smaller open-source components merit reuse.
+
+
+## 2026-12-19 — Postiz Temporal workflow and recovery approval checks
+
+- **Status:** Static source audit; no Temporal runtime test or provider publish executed.
+- `PostsService.startWorkflow` starts `postWorkflowV113` for non-draft states and terminates any prior running workflow for the post before starting the new one.
+- Workflow loads post by organisation and ID, checks it exists and checks state is QUEUE (unless postNow), then waits for scheduled time. It later loads post group and invokes provider publish activity (`post` / `postPending`).
+- Inspected workflow/provider activity path has no individual approval or approved-version check. The Post model likewise has no dedicated approval field.
+- Recovery activity scans missed posts, rechecks only current QUEUE state, and starts workflow; no approval check found.
+- `changePostStatus` sets DRAFT/QUEUE and starts workflow; `changeDate` can schedule and restart workflow; neither inspected method checks individual approval.
+- **Assessment:** Postiz is confirmed incompatible unchanged with the hardlocked individual-post approval requirement across normal dashboard/API creation and the inspected Temporal publish/recovery path.
+- **Research doc update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `dea9fe191bb9fc9040bee1267a64979e054726dc80436e7cec134b5a63cdf14a`.
+- **Remaining:** inspect bulk/automation/repeat-post paths and any other hidden approval mechanisms, then close the source audit and evaluate whether selective provider components are reusable. No local install, tests, credentials, billing, or publishing.
