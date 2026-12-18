@@ -653,3 +653,15 @@ Initial documentation files were created on the default branch and fetched back 
 - **Recurring posts:** `ScheduleNextOccurrence` still creates the next occurrence directly as Scheduled; repository test explicitly expects recurring occurrences to bypass approval. Unchanged blocker.
 - **Tenant-sensitive background jobs:** workspace-specific verification jobs carry a workspace ID and scope their post/account queries; workspace library adoption carries a Workspace model and unique key. Global scheduled-post processing intentionally scans all tenants but processes one post ID at a time. This review is not a complete audit of every queue job or all relational integrity constraints.
 - **No source modifications, installation, local tests, credentials, payments or publishing.** Next: inspect the remaining API controllers and tenant-sensitive job families; confirm Post/SocialAccount workspace consistency at schema/action boundaries; then close OAuth dependency checks.
+
+
+## 2026-12-19 — TryPost tenant ownership checks in post/media workflows
+
+- **Status:** Static source review at TryPost snapshot `62ab4149d6708821ec16e37d2baa515d44cec679`; no runtime tests.
+- `PostCompositionValidator` filters social accounts by both requested IDs and the selected workspace ID; label existence rules are also constrained by workspace ID. It resolves reusable media through `ResolveWorkspaceMedia`, which filters by workspace ID and allowed ownership/temporary-upload types.
+- `CreateChannelPost` independently queries the destination social account using both workspace ID and account ID, then creates the post through `$workspace->posts()`. This is a good defence-in-depth pattern rather than trusting a caller-supplied account ID.
+- `Media::saving` checks that a media row has exactly one owner and that the owner's workspace matches the media workspace. `ResolveWorkspaceMedia` prevents one workspace from attaching another workspace's media by ID.
+- `AdoptWorkspaceLibrary` scans for foreign-workspace post/idea references before deleting legacy library rows, and its deletion path locks rows and rechecks that references are gone. This protects other tenants' assets during migration.
+- `ImportRemoteMedia` serializes workspace/user IDs rather than credentials, reloads both in the worker, rechecks the user's create-post permission, and refuses to store if workspace access was removed before execution. This is a strong example of reauthorising a queued task at execution time.
+- **Remaining scope:** these checks cover the reviewed post/media workflows; they do not prove every model relationship, migration constraint, controller, admin path or queue job is fully tenant-safe. Inspect database-level composite ownership constraints and remaining job families before final verdict.
+- No TryPost source modified; no install/runtime tests, credentials, payment or publishing.
