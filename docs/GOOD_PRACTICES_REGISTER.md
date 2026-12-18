@@ -144,3 +144,12 @@ If there is no clear benefit or trigger, defer it.
 | GP-032 | Bind every API/OAuth integration token to one explicit tenant at issuance | Prevents a multi-tenant agent or API client from silently switching to another business when a user's active workspace changes. | For personal API keys, OAuth grants and agent connections: store the authorised workspace/tenant with the token; resolve tenant from the token on every request; verify the user still belongs to it; revoke or reduce access when membership/permissions change. | Do not infer tenant from a global "current workspace" selector or accept a tenant ID supplied freely on each request. For single-tenant local tools this extra binding may be unnecessary. | Essential for multi-client integrations | Adopted |
 
 - **2026-12-19:** GP-032 added after reviewing TryPost's workspace-bound API/MCP tokens and membership checks.
+
+
+## 15. Additional practice from publishing retry/idempotency research
+
+| ID | Practice | Purpose / use | Apply when | Avoid / defer when | Priority | Decision |
+|---|---|---|---|---|---|---|
+| GP-033 | Make publishing retries idempotent and reconcile uncertain provider outcomes before resending | Prevents duplicate public posts when a request times out after the provider may already have accepted it. | For external publish calls: give each intended publication a durable operation ID; use provider idempotency keys when supported; record checkpoints for multi-step uploads/threads; query/reconcile uncertain outcomes before retry; use bounded retries and row/job locking to prevent concurrent sends. | Do not build a complex checkpoint framework for every simple API call. Start with a durable operation ID and provider-native idempotency; add provider-specific checkpoints only where multi-step or uncertain outcomes require them. | Essential for reliable publishing | Adopted in principle |
+
+- **2026-12-19:** GP-033 added after reviewing TryPost's unique publish jobs, per-post overlap locks, provider checkpoints, bounded retries and reconciliation before retrying uncertain outcomes.
