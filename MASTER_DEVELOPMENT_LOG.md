@@ -274,7 +274,8 @@ Initial documentation files were created on the default branch and fetched back 
 
 | Date | File | Action | Commit SHA | Verification |
 |---|---|---|---|---|
-| 2026-12-18 | `MASTER_DEVELOPMENT_LOG.md` | Initial creation | To be recorded after write | Pending |
+| 2026-12-18 | `MASTER_DEVELOPMENT_LOG.md` | Initial creation | `48b3985c3bbe9695e0f9b93d8a029aa1300e987365c606809e09d15a573dcea9` | Verified by fetching file from GitHub |
+| 2026-12-18 | `docs/PRELIMINARY_MARKET_RESEARCH.md` | Initial creation | `c1d4fb5a2a50b0b6f1acf12fab80bd14130546bbd3eca3e2fce876701edfe8ac` | Verified by fetching file from GitHub |
 
 ## 15. Open decisions and next actions
 
