@@ -153,3 +153,11 @@ If there is no clear benefit or trigger, defer it.
 | GP-033 | Make publishing retries idempotent and reconcile uncertain provider outcomes before resending | Prevents duplicate public posts when a request times out after the provider may already have accepted it. | For external publish calls: give each intended publication a durable operation ID; use provider idempotency keys when supported; record checkpoints for multi-step uploads/threads; query/reconcile uncertain outcomes before retry; use bounded retries and row/job locking to prevent concurrent sends. | Do not build a complex checkpoint framework for every simple API call. Start with a durable operation ID and provider-native idempotency; add provider-specific checkpoints only where multi-step or uncertain outcomes require them. | Essential for reliable publishing | Adopted in principle |
 
 - **2026-12-19:** GP-033 added after reviewing TryPost's unique publish jobs, per-post overlap locks, provider checkpoints, bounded retries and reconciliation before retrying uncertain outcomes.
+
+## 16. Signed upload capability security
+
+| ID | Practice | Purpose / use | Apply when | Avoid / defer when | Priority | Decision |
+|---|---|---|---|---|---|---|
+| GP-034 | Bind signed upload capabilities to a tenant, make them short-lived and single-use | Prevents an upload URL or token from being repurposed to place files in another client's workspace or replay an upload. | Include the workspace/tenant in the signed URL payload; enforce signature and expiry; consume the upload token once; verify the resulting media ownership matches that workspace. Test tampered tenant IDs, expired links and replay. | Do not use a long-lived bearer upload token with a freely supplied workspace ID. For a simple authenticated upload endpoint, ordinary session/token authorisation may be simpler than a separate signed-URL flow. | Essential when using unauthenticated direct-to-storage or signed upload endpoints | Adopted in principle |
+
+- **2026-12-19:** GP-034 added after reviewing TryPost's temporary signed upload route and tests for tampered workspace IDs, expiry and replay.
