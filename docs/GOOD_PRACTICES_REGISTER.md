@@ -135,3 +135,12 @@ If there is no clear benefit or trigger, defer it.
 | GP-031 | Keep provider integrations narrow; abstract only after real repetition appears | Prevents building a large universal integration framework before the product has enough providers to justify it. | Start with the first required provider behind a small boundary for connect, validate, publish and status/result handling. When a second provider demonstrates shared needs, extract only the genuinely common contract and keep platform-specific rules in each adapter. | Do not copy an entire third-party integration layer or add a generic plugin framework just because a candidate platform has one. Do not build analytics/webhook/automation abstractions before those features are required. | Important architecture discipline | Adopted |
 
 - **2026-12-19:** GP-031 added after finding Postiz provider classes are tightly coupled to its internal DTOs, Prisma, NestJS, media helpers and Temporal workflow infrastructure.
+
+
+## 14. Additional practice from multi-tenant token review
+
+| ID | Practice | Purpose / use | Apply when | Avoid / defer when | Priority | Decision |
+|---|---|---|---|---|---|---|
+| GP-032 | Bind every API/OAuth integration token to one explicit tenant at issuance | Prevents a multi-tenant agent or API client from silently switching to another business when a user's active workspace changes. | For personal API keys, OAuth grants and agent connections: store the authorised workspace/tenant with the token; resolve tenant from the token on every request; verify the user still belongs to it; revoke or reduce access when membership/permissions change. | Do not infer tenant from a global "current workspace" selector or accept a tenant ID supplied freely on each request. For single-tenant local tools this extra binding may be unnecessary. | Essential for multi-client integrations | Adopted |
+
+- **2026-12-19:** GP-032 added after reviewing TryPost's workspace-bound API/MCP tokens and membership checks.
