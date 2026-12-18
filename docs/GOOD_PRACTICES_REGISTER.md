@@ -89,3 +89,12 @@ If there is no clear benefit or trigger, defer it.
 ## 8. Additional register change history
 
 - **2026-12-19:** Added GP-021–GP-025 after Postmill source review: hashed API keys, one-time OAuth state, SSRF protection for untrusted URLs, telemetry redaction, and atomic credential rotation. These are practices to evaluate and implement where applicable; they are not claims of current platform implementation.
+
+
+## 9. Additional practice from background-job research
+
+| ID | Practice | Purpose / use | Apply when | Avoid / defer when | Priority | Decision |
+|---|---|---|---|---|---|---|
+| GP-026 | Verify signed callbacks/webhooks and fail closed on missing production keys | Prevents unauthorised callers from triggering background jobs or trusted integrations. | Any public webhook or job-runner endpoint; use the provider's supported signature verification, validate timestamps/replay where supported, and fail startup/deployment checks if required production secrets are missing. | Do not require production signing keys for a deliberately isolated local development mode. Do not build custom signature protocols when the provider SDK already supplies one. | Essential for public callback/job endpoints | Adopted in principle |
+
+- **2026-12-19:** GP-026 added after reviewing Postmill's Inngest endpoint and production configuration requirements. Runtime signature verification remains untested.
