@@ -864,3 +864,15 @@ TryPost's upload route uses a temporary signed URL carrying both the workspace I
 ### Assessment
 
 Workspace-bound token issuance and request-time membership checks are strong reusable architecture. They do not remove the need for explicit tenant scoping on every resource route and background job. OAuth protocol hardening remains unverified at the dependency boundary, so TryPost is still a research candidate rather than an approved base.
+
+
+### Upstream CI final result — inspected snapshot
+
+The final GitHub Actions status for commit `62ab4149d6708821ec16e37d2baa515d44cec679` is **not fully green**:
+
+- Linter passed.
+- All four backend shards passed (PostgreSQL 1/2, 2/2; MySQL 1/2, 2/2).
+- Browser shards 1/3 and 3/3 passed; browser shard 2/3 failed one test (520 passed, 1 failed).
+- Failing test: `CalendarDragAndDropTest`, which deliberately answers a newer drag-and-drop request before an older one. The older response leaves the first card at the original 10:00 slot rather than the expected 13:00 drop slot. The log establishes the failing assertion, not the underlying cause.
+- Therefore the overall Tests workflow failed. Treat this as an unresolved calendar UI concurrency issue, not a blanket failure of all tests and not evidence of a publishing/security defect.
+- This is upstream maintainer CI; no local installation or test run was performed.
