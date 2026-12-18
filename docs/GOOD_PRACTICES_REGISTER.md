@@ -98,3 +98,12 @@ If there is no clear benefit or trigger, defer it.
 | GP-026 | Verify signed callbacks/webhooks and fail closed on missing production keys | Prevents unauthorised callers from triggering background jobs or trusted integrations. | Any public webhook or job-runner endpoint; use the provider's supported signature verification, validate timestamps/replay where supported, and fail startup/deployment checks if required production secrets are missing. | Do not require production signing keys for a deliberately isolated local development mode. Do not build custom signature protocols when the provider SDK already supplies one. | Essential for public callback/job endpoints | Adopted in principle |
 
 - **2026-12-19:** GP-026 added after reviewing Postmill's Inngest endpoint and production configuration requirements. Runtime signature verification remains untested.
+
+
+## 10. Additional practice from provider-permission research
+
+| ID | Practice | Purpose / use | Apply when | Avoid / defer when | Priority | Decision |
+|---|---|---|---|---|---|---|
+| GP-027 | Request the minimum provider permissions needed for enabled features | Reduces client consent friction and limits the impact of a compromised social connection. | Define a permission/scope matrix per provider and feature; request publishing, analytics, identity, or page-selection scopes only when the corresponding feature is enabled and supported. Revisit when features change. | Do not request broad scopes in anticipation of hypothetical future features. Avoid promising capabilities that require permissions the user has not granted. | Essential for external account connections | Adopted in principle |
+
+- **2026-12-19:** GP-027 added after reviewing provider-owned scope definitions and differing OAuth/API connection methods. Official OAuth/API access is preferred where supported; browser-extension cookie extraction is not a default shortcut.
