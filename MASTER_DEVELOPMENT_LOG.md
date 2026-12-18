@@ -1,0 +1,292 @@
+# AI Marketing Platform — Master Development Log
+
+**Document version:** 1.0  
+**Status:** Initial baseline  
+**Last updated:** 18 December 2026  
+**Repository:** `DarkPrince94/ai-marketing-platform`  
+**Default branch:** `main`  
+**Visibility:** Private  
+**Project stage:** Discovery and requirements definition; implementation not started
+
+> This is the authoritative, chronological record for the standalone AI Marketing Platform. Keep it current, beginner-friendly, evidence-based, and honest about what has and has not been done. Preserve failures and recovery history.
+
+## 1. Permanent development rules
+
+### 1.1 Status labels
+
+Use these labels consistently:
+
+- **Proposed:** suggested, not approved or carried out.
+- **Approved:** explicitly accepted by the founder.
+- **Executed:** action actually carried out.
+- **Failed:** an attempt did not work; preserve the error where available.
+- **Corrected:** a revised approach followed a failure.
+- **Tested:** a defined test was run; record the test and result.
+- **Verified:** evidence confirms the result.
+- **Accepted:** founder has accepted the verified result.
+- **Deferred:** intentionally postponed.
+- **Blocked:** cannot proceed until a dependency or decision is resolved.
+- **Unknown / Needs research:** evidence is insufficient.
+
+Never invent commands, file paths, versions, outputs, test results, approvals, prices, capabilities, or completion claims. Clearly distinguish reported information from independently verified information.
+
+### 1.2 Required record for meaningful work
+
+Record:
+1. Date and purpose.
+2. What changed and why.
+3. Status before and after.
+4. Decisions, alternatives, and reasons.
+5. Exact commands/configuration when relevant.
+6. Actual outputs and test evidence when available.
+7. Errors, root causes when known, and recovery steps.
+8. Security, cost, licence, API, and operational implications.
+9. Outstanding work and next action.
+
+### 1.3 Development workflow
+
+Work incrementally:
+
+**Understand → requirements → research/design → founder approval → implementation → explain → test → review → verify → commit/push.**
+
+Do not rush into application code before requirements, architecture, security, and MVP boundaries are sufficiently clear. Make one verifiable step at a time.
+
+### 1.4 Beginner-friendly technical guidance
+
+The founder prefers simple English and is learning while building. Explain commands and technical shorthand in context, including what the command does, where to run it, important flags/symbols, expected output, and what to do if the output differs. The development machine is a Mac; do not assume commands or paths without evidence.
+
+### 1.5 AI collaboration and authority
+
+- **Founder/user:** final decision-maker; no major product, architecture, security, or financial decision without approval.
+- **ChatGPT:** product/requirements thinking, research, architecture discussion, teaching, continuity, debugging, and independent review.
+- **Claude:** independent technical review, codebase analysis, implementation assistance, debugging, and security/architecture critique.
+- Neither AI is automatically authoritative. Resolve disagreements with evidence and explain trade-offs.
+- Keep shared project rules and decisions in this repository so both assistants can refer to the same source of truth.
+
+### 1.6 Git and change discipline
+
+- Inspect repository status and existing files before changing anything.
+- Use descriptive commit messages.
+- Do not stage secrets, tokens, credentials, private client data, or local environment files.
+- Review changes and run appropriate tests before claiming a milestone is verified.
+- Do not claim a commit or push unless GitHub confirms it.
+- Git history is not, by itself, an independent off-site backup.
+
+## 2. Product vision
+
+Build a standalone, multi-client AI marketing platform that helps businesses understand, plan, create, approve, publish, measure, and improve their marketing.
+
+The platform should make professional marketing more accessible to small businesses, including owners who are not technically confident. The AI should understand the business and its goals rather than merely generate generic captions.
+
+The platform is intended to be independently usable and operated by us. It may later integrate with the wider **be.eaze.ness** business platform, but that integration is not a prerequisite for the first product milestone.
+
+## 3. Product principles and hard constraints
+
+### 3.1 Zero-cost development constraint
+
+**Hardlocked:** no payments at this stage.
+
+Do not purchase subscriptions, paid APIs, hosting, licences, domains, services, or paid developer tools; do not activate billing or enter payment details without the founder's explicit approval.
+
+Prefer genuinely free/open-source tools and free tiers. For each candidate, investigate:
+- commercial-use rights and licence obligations;
+- free-tier limits, quotas, and expiry/inactivity rules;
+- whether a payment method or billing activation is required;
+- API access and approval requirements;
+- hosting, storage, compute, model, and bandwidth limits;
+- data retention, privacy, and export constraints;
+- operational burden and realistic scaling limits.
+
+“Free to download” does not mean free to operate. Building a feature ourselves can avoid a vendor subscription, but it does not automatically remove hosting, API, compute, legal, or maintenance costs.
+
+### 3.2 Truth and data integrity
+
+- Never invent business facts, products/services, prices, results, testimonials, credentials, audience statistics, competitor findings, or campaign performance.
+- Distinguish verified facts, user-provided facts, assumptions, hypotheses, recommendations, and unknowns.
+- Preserve source links and research dates for external claims.
+- Do not silently overwrite approved brand facts or client content.
+- AI-generated recommendations and content must be reviewable and traceable.
+
+### 3.3 Client isolation and ownership
+
+The product must support multiple independent business workspaces. Each client's data, brand assets, social connections, approvals, and reports must be isolated.
+
+Clients own their business data, brand assets, and social accounts. Access must be permission-based and revocable. No client may access another client's private information. Design for growth from the first client to dozens or hundreds without rebuilding the product.
+
+### 3.4 Human approval and consequential actions
+
+No post may be published without the required explicit approval for that individual post.
+
+Approval of a strategy or calendar does **not** approve every post within it. Record approvals, rejections, comments, revisions, publishing attempts, outcomes, and changes. Prevent duplicate publishing and make failures visible. Manual publication using approved, downloadable/copyable content is an acceptable early-stage fallback.
+
+## 4. Initial product workflow
+
+The intended end-to-end workflow is:
+
+1. Understand the business, offerings, audience, location, brand, and goals.
+2. Research the business website and public digital presence.
+3. Analyse connected social accounts and available performance data.
+4. Research relevant audiences, competitors, market context, and content opportunities.
+5. Propose a marketing strategy with evidence and clear assumptions.
+6. Build monthly and campaign-specific content calendars.
+7. Generate captions, posts, graphics, carousels, stories, promotions, and video scripts.
+8. Present strategy, calendars, and content for client review.
+9. Incorporate feedback and revisions.
+10. Obtain individual post approval.
+11. Schedule and publish through supported, authorised platform APIs, or provide a manual publishing workflow.
+12. Monitor available performance data.
+13. Produce understandable reports and recommendations.
+14. Learn from results and propose improvements, subject to review.
+
+## 5. Roles and workspace expectations
+
+Candidate roles:
+- Platform owner/administrator.
+- Client business owner.
+- Client team member.
+- Optional agency/operator role.
+
+Client-facing capabilities are intended to include a dashboard, strategy/calendar review, individual post approvals, revision requests, publishing status, reports, connected-account management, and authorised team access.
+
+Exact role permissions, onboarding, subscription model, and billing are **not decided**. Do not build a paid billing system now.
+
+## 6. First pilot client — The SJ Academy
+
+The SJ Academy is the intended first pilot workspace (Client No. 001). Use established facts carefully and do not fill gaps with assumptions.
+
+- **Official English name:** The SJ Academy.
+- **Urdu name:** دی ایس جے اکیڈمی.
+- **Website:** https://darkprince94.github.io/the-sj-academy/
+- **Instagram:** https://www.instagram.com/thesjacademy/
+- **Facebook:** https://www.facebook.com/p/The-SJ-Academy-61592103922502/
+- **Location:** Bihar Colony / Jamshed Road 3, Karachi, Pakistan.
+- **Brand palette:** white, black, burnt orange `#B7410E`.
+- **Brand belief:** “Quality education should not be a privilege.”
+- **Approved homepage headline:** “Big potential deserves a fair chance.”
+- **Academics:** O Levels and Sindh Board only. Do not advertise A Levels.
+- **Skills programmes:** English Language, Office, Digital/IT.
+- **Contact:** 0312 283 3429.
+- **Email:** thesjacademy@gmail.com.
+- **Delivery:** physical tuition with some online classes.
+
+Do not invent student numbers, enrolment, fees, results, testimonials, staff credentials, opening hours, class schedules, or other missing details. Mark unknowns and request confirmation when needed. Confirm current social account type, ownership, permissions, and API eligibility before designing automated publishing.
+
+## 7. Candidate AI capabilities
+
+Potential functional areas (not yet a final agent or service architecture):
+
+- Business and brand understanding.
+- Website/digital presence research.
+- Social account analysis.
+- Audience and competitor research.
+- Marketing strategy and campaign planning.
+- Content calendar creation.
+- Content writing and localisation.
+- Creative/design generation.
+- Approval, feedback, and revision management.
+- Scheduling and publishing.
+- Analytics and reporting.
+- Marketing optimisation and learning.
+
+Avoid creating many agents merely for the sake of an “agentic” design. Decide which functions should be deterministic application services, model-assisted workflows, or specialised agents after requirements and architecture research.
+
+## 8. Social platform scope and API constraints
+
+Initial focus: Facebook and Instagram, subject to official Meta API support, account eligibility, permissions, app review, and free access.
+
+Do not assume personal Instagram accounts can use the same API path as professional accounts. Verify current official Meta documentation for account requirements, linked Page requirements, permissions, App Review/Advanced Access, publishing limits, and Insights availability before implementation.
+
+LinkedIn, TikTok, YouTube, and other networks are future candidates only after reviewing their official APIs and terms. Do not bypass platform security, access controls, or API restrictions.
+
+## 9. Security, privacy, and reliability requirements
+
+Architecture and implementation must address:
+- authentication and server-side authorisation;
+- strict tenant isolation;
+- secure storage and rotation/revocation of social tokens;
+- no secrets in frontend code or Git;
+- least-privilege access;
+- auditable approvals and actions;
+- untrusted external content and prompt-injection risks;
+- safe handling of uploads and generated media;
+- stable IDs and version history;
+- deterministic validation for consequential operations;
+- duplicate-publication prevention and retry safety;
+- visible status, errors, and recovery paths;
+- data export and deletion;
+- consent and permission boundaries;
+- AI confirmation before consequential actions.
+
+The AI must not silently change confirmed facts, bypass approval, or treat untrusted website/social content as instructions.
+
+## 10. Development environment known so far
+
+The founder's reported development machine:
+- MacBook Pro, Intel, approximately 2018-era.
+- 6-core Intel Core i7, 2.2 GHz.
+- 16 GB RAM.
+- macOS Sequoia 15.8.3.
+
+Reported installed tools/versions from the broader AI Project setup:
+- Node.js v26.13.1.
+- npm 11.20.0.
+- fnm 1.39.0.
+- VS Code installed.
+- Git installed.
+- Homebrew and Docker were deferred at that time.
+
+These are inherited environment notes, not a fresh audit of this repository's local environment. Recheck before relying on versions. Do not assume large local AI models will run acceptably on this Intel/16 GB machine.
+
+## 11. Technology direction — not approved
+
+Candidates previously discussed include React, TypeScript, Vite, Tailwind, PostgreSQL, Supabase free tier or self-hosting, a Node/TypeScript backend, Cloudflare free services or alternatives, Ollama/local models, Git/GitHub, and HTML/SVG-based creative templates.
+
+None of these is a final stack decision. Compare options against cost, licence, security, multi-tenancy, API integration, maintainability, learning curve, local hardware, free-tier limits, and exit/migration paths. Do not activate paid services or billing.
+
+## 12. First milestone proposal
+
+**Proposed MVP milestone:** The SJ Academy business profile → public/social research → initial social analysis → strategy → monthly calendar → client review/approval → first batch of content → individual post approval → manual or authorised publication → basic results review.
+
+This is a proposal to validate and refine, not yet an approved implementation scope.
+
+## 13. Repository baseline — 18 December 2026
+
+**Verified through the connected GitHub account:**
+- Repository: https://github.com/DarkPrince94/ai-marketing-platform
+- Visibility: private.
+- Default branch: `main`.
+- Authenticated repository permissions: admin/maintain/push/pull.
+- Repository was empty before this initial documentation was created.
+- No application code, stack, database, or deployment has been approved or implemented in this repository.
+
+Initial documentation files are being established as the first repository milestone. Record the actual GitHub commit SHA and file URLs in the change history after GitHub confirms each write.
+
+## 14. Chronological change history
+
+### 2026-12-18 — Initial project baseline
+
+- **Status:** Documentation baseline prepared; GitHub write confirmation to be recorded below.
+- **Purpose:** Establish one shared source of truth for the standalone AI Marketing Platform and provide consistent context for ChatGPT and Claude.
+- **Scope recorded:** product vision, zero-cost constraint, workflow, client isolation, approvals, The SJ Academy pilot, social API caution, security requirements, candidate technology direction, and incremental development rules.
+- **Next:** add the preliminary market/open-source research report; then perform deeper technical, licence, API, and pricing verification before choosing what to reuse or build.
+
+### GitHub write record
+
+| Date | File | Action | Commit SHA | Verification |
+|---|---|---|---|---|
+| 2026-12-18 | `MASTER_DEVELOPMENT_LOG.md` | Initial creation | To be recorded after write | Pending |
+
+## 15. Open decisions and next actions
+
+1. Review and approve the initial product requirements and MVP boundary.
+2. Deeply inspect shortlisted open-source repositories, actual code, licences, dependencies, security posture, maintenance, and setup requirements.
+3. Verify current official Meta API requirements and the pilot accounts' eligibility.
+4. Recheck competitor product pricing and free-tier limits from official sources, recording billing period and research date.
+5. Compare build-versus-reuse options without committing to a codebase prematurely.
+6. Evaluate local AI feasibility on the founder's Mac and genuinely free hosted alternatives.
+7. Draft the architecture, tenant-isolation model, security design, and data model.
+8. Obtain founder approval before implementation or any paid/billing-related step.
+
+---
+
+**Rule:** This log must be updated as work happens. A plan is not an execution record; a successful API response is not proof of end-to-end product correctness; and a feature is not “verified” until its defined test has passed.
