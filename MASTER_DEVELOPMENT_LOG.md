@@ -496,3 +496,16 @@ Initial documentation files were created on the default branch and fetched back 
 - **Assessment:** Postiz is confirmed incompatible unchanged with the hardlocked individual-post approval requirement across normal dashboard/API creation and the inspected Temporal publish/recovery path.
 - **Research doc update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `dea9fe191bb9fc9040bee1267a64979e054726dc80436e7cec134b5a63cdf14a`.
 - **Remaining:** inspect bulk/automation/repeat-post paths and any other hidden approval mechanisms, then close the source audit and evaluate whether selective provider components are reusable. No local install, tests, credentials, billing, or publishing.
+
+
+## 2026-12-19 — Postiz recurring publishing, RSS autopost and comment/DM automation
+
+- **Status:** Static source review recorded. No Temporal runtime, recurrence, RSS, AI, provider, or webhook tests executed.
+- **Recurring posts:** Post workflow uses `intervalInDays`; after initial publication it starts a child `postWorkflowV113` using the same post ID/org ID and `postNow: true`. The child reloads and republishes stored content. `postNow` skips the initial QUEUE-state guard. No individual approval/version check found. This is an additional autonomous publishing path and violates the per-post approval hardlock unchanged.
+- **Our rule:** Default every recurrence occurrence to fresh individual approval. A possible exception would require a separately approved policy bound to exact content/version, destination, cadence, end condition and revocation; no such exception is approved. Do not implement a recurrence subsystem until required.
+- **RSS autopost:** Hourly workflow reads configured RSS feeds, optionally generates text and image, then calls PostsService.createPost with `type: 'draft'`. DRAFT does not start publish workflow. This is draft generation, not automatic publication in inspected path. It calls OpenAI text/image and storage services, so not zero-cost as shipped.
+- **URL safety:** RSS fetch uses SSRF-safe dispatcher and redirect-hop protection. Apply this pattern only to user-supplied URL fetches, not indiscriminately to ordinary internal requests.
+- **Comment/DM automations:** Event-triggered, integration/channel-scoped reply and private-message actions, sequential per channel, checks automation active, integration status, provider action capability and DM opt-out; applies a five-second delay. This is distinct from marketing-post publishing, but is outbound communication and should require separate explicit opt-in, action/template controls, rate limits, opt-out, kill switch and audit trail. Defer from initial release absent demonstrated need.
+- **Research document update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `7e9350e8a6fffa3be45db2c0793fde3c918a2d18b3b29a0c0fbe722a2293b6e0`.
+- **Good Practices Register:** Added GP-028 (per-occurrence recurring publish authorisation) and GP-029 (separate outbound comment/DM automation consent), commit `68c6496ba00f74078c972d81930ed5b7d9f4e4c09d262b26da1cc4f3e4db7d7c`.
+- **Next:** inspect Postiz bulk and other workflow initiation paths, map provider adapters as potential selective reuse, then update candidate comparison. No install, credentials, billing or publishing used.
