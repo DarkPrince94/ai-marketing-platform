@@ -923,3 +923,11 @@ At TryPost snapshot `62ab4149d6708821ec16e37d2baa515d44cec679`, composer.lock pi
 ### Tenant relationship schema caveat
 
 The inspected TryPost schema gives `posts.workspace_id` a foreign key to `workspaces` and `posts.social_account_id` a separate foreign key to `social_accounts`; it does not enforce that both belong to the same workspace with a composite foreign key. Normal application writes check workspace ownership twice (PostCompositionValidator and CreateChannelPost), but raw SQL or future bypass code could still create a mismatched relationship. This is an architectural hardening opportunity, not a demonstrated exploit. Our platform should use composite tenant constraints where supported, plus application validation and integrity tests.
+
+
+### Additional queue-job sample — analytics, repurpose and media
+
+- Analytics publication metrics explicitly verify the social account and publication belong to the same workspace; daily snapshot jobs scope publication reads by the account workspace.
+- Repurpose polling scopes external post IDs to the source account's workspace. Repurpose processing resolves destination accounts from the repurpose workspace and creates posts via the same workspace-validating action used by ordinary post creation.
+- Canva export and remote media import jobs reload workspace/user records and recheck create-post permission when the worker executes. The wallet blocked-post digest limits its post query to workspaces belonging to the account.
+- These checks are encouraging evidence of consistent tenant handling in several asynchronous workflows. They are a sample, not a complete job audit. Provider-specific jobs and all API controllers remain to be reviewed.
