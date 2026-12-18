@@ -74,3 +74,18 @@ If there is no clear benefit or trigger, defer it.
 ## 6. Change history
 
 - **2026-12-19:** Initial register created. Initial entries reflect current project hardlocks and proportionate engineering/security practices. These are decision guidelines, not claims that the controls have already been implemented or tested.
+
+
+## 7. Additional practices identified during source research
+
+| ID | Practice | Purpose / use | Apply when | Avoid / defer when | Priority | Decision |
+|---|---|---|---|---|---|---|
+| GP-021 | Store API keys as one-way hashes and show plaintext once | Limits credential exposure if the database is read; allows verification without recovering the original key. | For platform-issued API keys and other high-entropy bearer secrets that only need lookup/verification. Pair with expiry, ownership, revocation and rotation. | Do not hash credentials that the platform must later present to a third-party API; those require protected recoverable storage (e.g. authenticated encryption). | Essential for issued bearer keys | Adopted in principle |
+| GP-022 | Use cryptographically random, one-time OAuth state and bind it to the initiating session/tenant | Mitigates login/connect CSRF and mix-up between concurrent connection attempts. | Every OAuth connection flow; use a cryptographically secure random value, short expiry, exact callback binding and atomic single-use consumption. | Do not build a separate state framework for non-OAuth flows. Avoid relying on an unbound or reusable state value. | Essential for OAuth | Adopted in principle |
+| GP-023 | Validate user-controlled outbound URLs against SSRF | Prevents a user-supplied URL from reaching localhost, private networks, cloud metadata endpoints, or unsafe redirect destinations. | Features that fetch, register, preview, import from, or call a user-supplied URL; validate scheme/host, resolve safely, revalidate redirects, block private IPs by default, and bound timeouts. | Do not route trusted fixed internal service calls through a complex SSRF framework without a threat-based reason. | Essential at untrusted URL boundaries | Adopted in principle |
+| GP-024 | Redact secrets and personal data before logs, traces, and error telemetry | Reduces accidental disclosure through observability systems and support diagnostics. | Any request/error telemetry that may capture headers, bodies, cookies, OAuth values, tokens, API keys, passwords, or client personal data. Test nested structures and breadcrumbs. | Do not indiscriminately delete all diagnostic context; retain safe IDs/error categories that allow debugging. Do not assume one scrubber covers proxies and every logger. | Essential for sensitive data | Adopted in principle |
+| GP-025 | Make credential rotation and revocation atomic | Prevents concurrent use of a stale credential from producing multiple valid results or returning a token pair that is immediately overwritten. | OAuth authorization-code consumption, refresh-token rotation, API-key rotation, and other one-time credential transitions; use conditional updates/transactions and concurrency tests. | Do not introduce distributed locks where a database compare-and-swap or unique constraint is sufficient. | Essential for one-time credential lifecycle | Adopted in principle |
+
+## 8. Additional register change history
+
+- **2026-12-19:** Added GP-021–GP-025 after Postmill source review: hashed API keys, one-time OAuth state, SSRF protection for untrusted URLs, telemetry redaction, and atomic credential rotation. These are practices to evaluate and implement where applicable; they are not claims of current platform implementation.
