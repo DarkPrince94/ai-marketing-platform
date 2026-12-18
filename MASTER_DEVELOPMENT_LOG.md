@@ -377,3 +377,14 @@ Initial documentation files were created on the default branch and fetched back 
 - **Research doc:** Updated `docs/PRELIMINARY_MARKET_RESEARCH.md`, commit `c78d48f0a322478b3bbbee60ffd151d86e2a3437ff21c6619609db035b7bdf68`.
 - **Next:** Trace all queue/postNow entry points, OAuth/token storage and audit coverage; define negative tests for cross-tenant access and unapproved publication.
 - **Constraints unchanged:** No paid services/billing, real social credentials, publishing, or changes to founder's Mac. Local runtime testing remains blocked by environment/source-transfer and runtime requirements.
+
+
+## 2026-12-18 — Postmill approval-path confirmation and token-encryption review
+- **Source snapshot:** Postmill commit `21505377e1fdb4560b26856d86c9ab19465953c4`.
+- **Approval gap confirmed:** `PostsRepository.createOrUpdatePost` maps non-draft `schedule` and `now` modes directly to `QUEUE`; `PostsService.createPost` starts the publish workflow for non-update posts without an individual approval gate. Campaign-only approval is enforced in `changePostStatus` only when `campaignId` exists. `retryPost` also re-queues ERROR posts without an approval check. The worker's atomic claim validates QUEUE/org/deletion, not approval. This is a source-confirmed failure of our universal post-level approval hardlock.
+- **Additional queue path:** repository `changeDate` can set a non-draft post to QUEUE; route/service caller audit remains open.
+- **Recovery consideration:** overdue QUEUE posts are re-enqueued; stale PUBLISHING posts are reset to QUEUE. Recovery depends on upstream queue invariants, and the worker does not independently enforce approval.
+- **Token encryption:** IntegrationRepository encrypts access and refresh tokens on create/update with AuthService AES-256-GCM (fresh random IV, authentication tag, `v2:` prefix). Key derivation prefers ENCRYPTION_KEY and otherwise derives from JWT_SECRET. Token reads decrypt only `v2:` ciphertext. PostActivity strips decrypted token fields from Inngest workflow state and re-reads credentials within posting activities. Production key custody/rotation, backups, logging, callback edge cases and full provider scope review remain open.
+- **Decision:** Postmill is **not acceptable unchanged** as the publishing foundation under our hardlock. It may still provide reusable architecture/components if we can enforce a fail-closed approval invariant at every queue transition and immediately before the external provider call, binding approval to the exact post version and invalidating it after edits.
+- **Testing status:** static source review only; no local install, runtime test, exploit test or live social connection. Environment/runtime constraints remain.
+- **Research document:** expanded section 15.6–15.7 with exact source-path findings.
