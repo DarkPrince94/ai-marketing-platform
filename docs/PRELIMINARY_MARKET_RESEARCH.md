@@ -404,3 +404,13 @@ The current root `package.json` at the inspected commit specifies:
 6. Only after local stability, test mock/local-only workflows; defer OAuth, publishing and analytics API tests until explicit account/app setup and permission.
 
 **Current decision:** Postiz remains a candidate, but its local proof of concept is **blocked by execution-environment DNS/network access, exact Node version mismatch, missing pnpm, and missing Docker**. No pass/fail judgement on application functionality is justified yet.
+
+
+### 13.6 Upstream CI evidence for the inspected snapshot
+
+After the failed local clone, the GitHub Actions runs associated with inspected Postiz commit `ed3eeb6df2054dbc9697b2a525967553b471f31b` were queried through the GitHub connection.
+
+- **Build** workflow: completed, conclusion **success**, run #4378.
+- **Code Quality Analysis** workflow: completed, conclusion **success**, run #1522.
+- This is useful upstream evidence that the maintainers' CI reported success for the exact inspected commit.
+- It is **not** our own test execution and does not establish successful local installation, complete feature correctness, security, Meta API eligibility, or suitability for our multi-tenant SaaS.
