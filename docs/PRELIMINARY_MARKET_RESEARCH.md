@@ -697,3 +697,14 @@ A deeper source trace now confirms a concrete approval gap, rather than merely a
 - RSS autopost creates drafts only in the inspected code; it remains dependent on paid AI/image services and therefore is not zero-cost as shipped.
 - Comment/DM automation is a distinct feature class, not a post-scheduling capability. It should not be confused with or silently bundled into publishing automation.
 - Evidence remains static source inspection at the pinned snapshot. No Temporal execution, RSS fetch, AI call, provider request, recurrence test or automation webhook was run.
+
+
+### 16.6 Postiz AI/MCP publishing tool and bulk requests — 19 December 2026
+
+- Postiz exposes an MCP/AI tool named `integrationSchedulePostTool`. Its schema accepts one or more socialPost entries and supports `draft`, `schedule`, and `now`; its own description gives an example of creating 20 separate Facebook posts in one tool call.
+- The tool validates provider settings/content and resolves integrations in the current organisation, then calls the shared `PostsService.createPost(..., 'MCP')` for each requested item. Non-draft types follow the previously audited QUEUE + workflow path.
+- The AI agent's system instructions say to show all post details and ask the user for confirmation before scheduling. However, the MCP tool's server-side execution does not itself enforce a durable individual-post approval record/version. Prompt instructions are behavioural guidance, not a security boundary: a direct MCP client, altered agent behaviour, or other caller can invoke the side-effecting tool without a server-enforced approval gate.
+- The tool is not just a one-post shortcut: it supports bulk post creation through its input array. The public API also accepts multiple posts in its `posts` array, and dashboard create service loops through the supplied items. All of these must pass through one shared approval invariant in our own platform.
+- **Hardlock implication:** do not rely on the assistant's confirmation prompt, UI disabled state, route-specific checks or a role permission alone. The server must bind approval to the exact immutable post content/version, channel/account and intended publish action; any edit invalidates approval. Enforce the invariant at the shared queue transition and again immediately before the provider side effect, regardless of caller.
+- Postiz's own agent instructions also require user confirmation for settings/attachment changes and deletion; these are useful UX practices, but our platform must still enforce authorisation and confirmation server-side for consequential actions.
+- **Assessment:** confirms the need for a central server-side approval gate. Postiz is not compliant unchanged across dashboard, public API, AI/MCP, recurring workflow and provider publication paths.
