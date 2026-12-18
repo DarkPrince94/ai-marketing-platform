@@ -585,3 +585,29 @@ A deeper source trace now confirms a concrete approval gap, rather than merely a
 - Strong patterns worth carrying forward: one-hour state TTL, high-entropy state, tenant/config binding, explicit callback validation, final provider credential persistence, idempotency keys for retryable API mutations, and fail-fast production signing-key configuration.
 - Gaps/risk hypotheses to verify: atomic callback state consumption; sanitisation of provider error messages; API idempotency degradation when Redis is unavailable; and actual Inngest signature rejection in the target deployment.
 - No runtime, concurrency, OAuth callback, forged Inngest request, or live provider tests have been executed. Static source/documentation inspection only.
+
+
+### 15.11 Public API authentication and provider connection boundary — 19 December 2026
+
+**Public API middleware**
+- `PublicApiModule` applies `PublicAuthMiddleware` to the authenticated public controllers before its idempotency middleware. The resolved organisation is therefore available when the idempotency key is namespaced by tenant.
+- OAuth bearer tokens are resolved to their authorisation and organisation. For any mutating HTTP verb (anything other than GET/HEAD/OPTIONS), middleware requires the consented `mcp:posts:write` scope and rejects missing scope with 403. It maps the credential back to the granting user's actual organisation role rather than assigning a blanket superuser role.
+- API keys are SHA-256 hashed for lookup and must resolve to an active key. The middleware maps them to the issuing user's actual role in the key's organisation. The public middleware comments describe API-key/OAuth integrations as throttled and outside dashboard cookie-session RBAC/entitlement posture; do not assume API keys have a separate arbitrary per-key scope list. MCP has its own role-derived scope model.
+- Cookie-authenticated dashboard requests use the shared session resolver and then receive CSRF middleware. This preserves dashboard session protections when the frontend uses public API routes.
+- Public API auth is not a substitute for endpoint-level correctness: the previously identified post-level approval bypass remains because valid write permission is not individual post approval.
+
+**Provider callback and connection**
+- The no-auth callback first checks the provider against the allowed integration list, resolves the tenant from the state key, resolves the provider under that tenant, and requires the PKCE verifier for normal OAuth providers. It then removes the verifier/metadata, exchanges credentials, and persists the integration.
+- Two-step providers preserve organisation state only to complete page/account selection; the first OAuth callback consumes the verifier, so a replay is rejected by the missing verifier. Custom-field providers do not use the verifier and depend on the organisation state key being consumed.
+- State removal is performed with separate Redis GET/DEL calls. This means the intended single-use property is not atomic under simultaneous callback requests. Keep this as a testable concurrency risk, not a confirmed exploit.
+- Provider docs specify least-necessary provider scopes as adapter-owned configuration. Scope requirements differ by platform and feature (publishing, analytics, page selection, profile identity). We must request only permissions required by the features we actually offer, and explain unavailable features rather than asking for broad scopes "just in case".
+- Provider setup includes OAuth, token-only and browser-extension modes. Browser-extension cookie extraction is a materially different and higher-risk integration method; do not adopt it merely to increase provider coverage. Prefer official OAuth/API paths where supported and evaluate platform terms and access eligibility individually.
+
+**Public API idempotency boundary**
+- The public module namespaces incoming Idempotency-Key values with the resolved organisation ID and applies the middleware only to selected mutation routes (upload, upload-from-url, post create, selected post deletes, and integration delete).
+- The middleware uses the shared IdempotencyFactory; when the factory has no middleware available (e.g. Redis-backed support unavailable), it calls next and the mutation proceeds. Thus this is a useful replay-reduction layer, not a guarantee that a post is created/published exactly once.
+- For our system, durable operation IDs and database uniqueness should prevent duplicate internal publish jobs; provider-specific reconciliation is needed when a timeout leaves external publish outcome unknown. This must coexist with final approval/version checks.
+
+**Evidence and limitations**
+- Sources inspected: `apps/backend/src/services/auth/public.auth.middleware.ts`, `apps/backend/src/public-api/public.api.module.ts`, `apps/backend/src/public-api/routes/v1/public.integrations.controller.ts`, `apps/backend/src/api/routes/no.auth.integrations.controller.ts`, `libraries/nestjs-libraries/src/integrations/integration.manager.ts`, and provider integration guidance.
+- Static source review only. No callback race reproduction, token exchange, provider API request, public API request, idempotency outage test, or live publishing test performed.
