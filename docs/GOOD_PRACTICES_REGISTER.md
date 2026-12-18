@@ -1,0 +1,76 @@
+# Good Practices Register
+
+**Project:** AI Marketing Platform  
+**Status:** Living register — practices are evaluated before adoption.  
+**Last updated:** 2026-12-19
+
+## 1. Purpose
+
+Record useful engineering, security, product, and operational practices together with the problem each solves and the conditions under which it should be used.
+
+The aim is not to accumulate best practices or introduce process for its own sake. The aim is to apply the smallest proportionate control that adequately addresses a real risk or need.
+
+## 2. Decision rules
+
+1. A practice is not automatically mandatory because it is widely recommended.
+2. Identify the concrete risk, user benefit, or operational problem before adopting it.
+3. Apply controls at the narrowest effective layer; avoid duplicating the same control without a reason.
+4. Prefer simple, built-in capabilities over adding a dependency or service.
+5. Defer scale-oriented optimisations until evidence shows they are needed.
+6. Reassess a decision when the product, threat model, scale, or legal obligations change.
+7. Never weaken a hardlocked requirement merely to reduce effort.
+8. Record exceptions and accepted risks explicitly.
+
+## 3. Priority labels
+
+- **Essential:** required by a hardlock, a material security/privacy risk, or a correctness requirement.
+- **Recommended:** worthwhile when its stated conditions apply; normally adopt unless there is a documented reason not to.
+- **Situational:** apply only when the trigger or scale condition exists.
+- **Optional:** a quality-of-life improvement with no current requirement.
+- **Deferred:** potentially useful, but premature or not justified yet.
+- **Rejected:** considered and not adopted, with a reason.
+
+Priority is not the same as implementation status. Each entry also has a decision status: Proposed, Adopted, Deferred, Rejected, Implemented, or Verified.
+
+## 4. Register
+
+| ID | Practice | Purpose / use | Apply when | Avoid / defer when | Priority | Decision |
+|---|---|---|---|---|---|---|
+| GP-001 | Explicit post-level approval before publishing | Prevents unapproved content from reaching a social account; approval must bind to the exact content version. | Every post in this platform, before it can enter a publishable queue and again at the final publishing boundary. Any edit invalidates prior approval. | Never replace this with calendar or campaign approval. Do not add duplicate approval screens if one authoritative approval record and enforcement path suffice. | Essential | Adopted — hardlock |
+| GP-002 | Tenant-scoped data access | Prevents one business/client from reading or changing another tenant's data. | Every tenant-owned query, mutation, background job, file access, analytics request, and integration operation. | Do not add multiple redundant tenant frameworks if one consistently enforced boundary plus targeted tests is sufficient. Never rely on UI filtering alone. | Essential | Adopted — hardlock |
+| GP-003 | Least-privilege roles and scopes | Limits damage from compromised accounts, integrations, and team members. | Define permissions for owner, team, agency/operator, API clients, and social connections; grant only actions needed. | Avoid an elaborate permission matrix before real roles and workflows require it. Start with a small, understandable set and extend from evidence. | Essential for sensitive actions; otherwise situational | Adopted in principle |
+| GP-004 | Secret storage, encryption, and redaction | Protects social tokens, API keys, OAuth secrets, and other credentials at rest and in logs. | Before storing any real credential; use authenticated encryption, managed secret configuration where available, safe rotation/revocation, and redaction from logs/errors. | Do not encrypt public/non-secret settings or build a bespoke key-management platform prematurely. Encryption alone does not solve access control, backups, or key custody. | Essential | Adopted in principle |
+| GP-005 | Approval and publishing audit trail | Makes it possible to establish who approved, changed, scheduled, or attempted to publish content. | Record security-sensitive and business-critical actions with actor, tenant, timestamp, target/version, outcome, and relevant reason. | Avoid logging full post payloads, tokens, personal data, or every low-value read event. Retain only useful data for a defined period. | Essential for approvals and publishing | Adopted in principle |
+| GP-006 | Verify source claims separately from test evidence | Prevents static inspection, upstream CI badges, and assumptions being misrepresented as working behaviour. | Every candidate evaluation and implementation report. Label static review, upstream CI, local tests, integration tests, and live verification separately. | Do not run expensive or broad test suites when a focused test proves the specific claim; expand testing according to risk. | Essential | Adopted |
+| GP-007 | Automated tests at critical boundaries | Catches regressions in tenant isolation, approval enforcement, authentication, and publish workflows. | Add focused tests around security and irreversible actions; test bypass paths and negative cases, not only happy paths. | Avoid chasing arbitrary coverage percentages or testing trivial implementation details. Do not create a huge test framework before a working feature exists. | Essential for critical controls; recommended elsewhere | Adopted in principle |
+| GP-008 | Recheck authorisation at the final action boundary | Prevents an earlier UI/API check from being bypassed by retries, workers, queues, or alternate entry points. | Before background jobs or external side effects such as publishing; validate tenant, current permission, approval version, and revocation state. | Avoid repeating expensive checks at every internal function if a clearly defined trusted boundary already guarantees them. | Essential for publishing/security boundaries | Adopted in principle |
+| GP-009 | Idempotency for external side effects | Reduces duplicate posts, payments, notifications, or repeated actions after retries/timeouts. | Whenever a job may be retried and the external action is not naturally idempotent; use stable operation identifiers and provider reconciliation where possible. | Do not introduce distributed locking or complex orchestration for simple local operations that cannot be retried concurrently. | Recommended / situational | Adopted in principle |
+| GP-010 | Dependency minimisation | Reduces attack surface, update burden, install friction, and operational complexity. | During architecture and dependency review; prefer standard platform features and established libraries already in the stack. | Do not reject a mature dependency when it materially reduces security or maintenance risk. Avoid rewriting complex cryptography/authentication ourselves. | Recommended | Adopted |
+| GP-011 | Pin and document runtime/tool versions | Makes builds and local setup reproducible. | Select a supported Node/package-manager version for the chosen stack; document it and use the repository's version manager/configuration. | Avoid maintaining several runtime versions unless separate components genuinely require them. | Recommended | Adopted |
+| GP-012 | Environment-based configuration and secret separation | Keeps environment-specific settings out of source code and separates development/test/production credentials. | Any deployment or integration configuration; validate required settings at startup and fail clearly when critical secrets are missing. | Do not create many environments or a configuration abstraction layer before there is a real deployment need. | Essential for secrets; recommended generally | Adopted in principle |
+| GP-013 | Backups and restore testing | Protects client content, settings, approvals, and operational history from loss. | Before production client data is stored; define backup scope, access, retention, and perform periodic restore tests. | Do not pay for elaborate multi-region disaster recovery at prototype stage without a justified recovery requirement. Never assume a backup is valid without restore evidence. | Essential before production | Deferred until deployment design |
+| GP-014 | Rate limits and abuse controls | Protects public endpoints and costly/limited provider APIs from abuse. | Publicly reachable endpoints, login/token issuance, AI generation, uploads, and provider API operations. Set limits based on endpoint risk and provider quotas. | Avoid one arbitrary global limit for all endpoints; do not add complex adaptive throttling before traffic justifies it. | Recommended / situational | Adopted in principle |
+| GP-015 | Observability with structured, redacted logs | Helps diagnose failures and monitor queues without exposing secrets or personal data. | Background jobs, provider callbacks, publishing, and production operations. Include correlation/operation IDs and actionable error categories. | Avoid collecting every event, verbose payloads, or a paid monitoring stack at prototype stage. Start with structured application logs and basic health checks. | Recommended | Adopted in principle |
+| GP-016 | Modular architecture with clear boundaries | Keeps business rules, provider integrations, AI workflows, and UI independently understandable. | Separate domains where responsibilities or change rates differ; define stable interfaces for providers and workflows. | Avoid microservices, plugin frameworks, generic abstraction layers, and excessive agent decomposition before independent scaling/deployment is needed. | Recommended | Adopted |
+| GP-017 | Use queues/background jobs only for work that needs them | Keeps slow or retryable work out of interactive requests and supports scheduled publishing. | Scheduling, provider calls, analytics collection, and other long-running/retryable tasks. | Do not introduce a queue for trivial fast synchronous work; every queue adds operations, retries, monitoring, and failure modes. | Situational | Adopted in principle |
+| GP-018 | Human review for uncertain AI outputs | Prevents fabricated business facts, unsupported claims, and off-brand content from being treated as verified. | Research, strategy, generated content, analytics interpretation, and any claim about results, credentials, fees, or outcomes. Clearly label verified facts, assumptions, suggestions, and unknowns. | Do not force manual approval for harmless internal transformations where inputs and outputs are deterministic and low-risk. Publishing remains separately approval-gated. | Essential for external claims and publishing | Adopted — product hardlock |
+| GP-019 | Progressive complexity and evidence-led scaling | Avoids premature infrastructure and unnecessary maintenance. | Revisit caching, sharding, multi-region deployment, service extraction, advanced analytics pipelines, and elaborate orchestration only when measurable constraints appear. | Do not delay a security or correctness control merely because the platform is small. | Essential design principle | Adopted |
+| GP-020 | Document decisions and verify repository changes | Preserves context and prevents claims of implementation without evidence. | Record meaningful decisions, status, rationale, test evidence, commit, and remote verification in the master log; verify changes after writing. | Avoid logging every conversational detail or repeating the same information in several documents. Link to the authoritative register instead. | Recommended | Adopted |
+
+## 5. Application checklist
+
+Before introducing a practice or tool, answer:
+
+1. What specific risk or user problem does this solve?
+2. Is it already handled by an existing control?
+3. What is the smallest effective implementation?
+4. What new dependencies, costs, maintenance, or failure modes does it introduce?
+5. What event or measurable threshold would justify applying it?
+6. How will we verify that it works?
+7. Is it required now, or can it safely be deferred?
+
+If there is no clear benefit or trigger, defer it.
+
+## 6. Change history
+
+- **2026-12-19:** Initial register created. Initial entries reflect current project hardlocks and proportionate engineering/security practices. These are decision guidelines, not claims that the controls have already been implemented or tested.
