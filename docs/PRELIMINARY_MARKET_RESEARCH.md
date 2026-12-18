@@ -747,3 +747,41 @@ A deeper source trace now confirms a concrete approval gap, rather than merely a
 - **Do not adopt Pro** under the current zero-payment hardlock.
 - Potentially useful concepts: separate post versions, scheduler/queue separation, and batch-per-account publishing. These are patterns to consider, not code to copy.
 - No install, runtime test, publish, credential connection, payment or local setup was performed. This was static source inspection only.
+
+
+## 18. Candidate review — TryPost (19 December 2026)
+
+**Repository snapshot:** `trypostit/trypost`, tree/commit `62ab4149d6708821ec16e37d2baa515d44cec679`. Static README, Composer manifest, approval services/actions, controllers, MCP tools, scheduler, recurrence and tests inspected. No installation or tests run.
+
+### 18.1 Product and licensing fit
+
+- README describes a full self-hosted AGPL-3.0 edition with no feature tiers, including workspaces, members, approvals, REST API, MCP and analytics. Listed networks include Instagram, TikTok, LinkedIn, X, YouTube, Facebook, Threads, Pinterest, Bluesky, Mastodon, Google Business, Telegram and Discord.
+- This is materially closer to our needs than Mixpost Lite and the two previously audited platforms.
+- Composer identifies the project as AGPL-3.0-only. It can be self-hosted and modified under that licence, but modified network-service obligations and intended commercial use still require legal review.
+- Runtime stack is PHP `^8.2`, Laravel `^13.0`, Laravel Horizon/queue workers, Redis/Predis, Passport, Reverb, database and frontend build tooling. Composer also includes AI, Stripe/Cashier, PostHog and email-related packages; optional feature/configuration and external-service costs must be mapped before claiming the full platform is zero-cost.
+- README claims all self-hosted features are included; this does not mean hosting, storage, AI model usage, social platform API access or email delivery are free.
+
+### 18.2 Positive approval architecture
+
+- First-class Workspace model and workspace membership; workspace has separate social accounts, posts, members, labels, ideas, media, settings and webhooks. Post records and social accounts are workspace-scoped.
+- Shared `PostApproval` service is explicitly used as the central approval rule for web, API, MCP and repurpose write flows. Members marked `requires_approval` can create drafts, but schedule/queue/publish requests are converted to `pending_approval`.
+- Approval has explicit approve/reject actions, approval requester and approver metadata, request timestamps, and queue-position handling. Approve action checks pending state under a cache lock and records the approving user/time.
+- Web, API and MCP approval actions call shared `ApprovePost` / `RejectPost` actions. MCP create/publish tools route through shared `CreatePosts` / `UpdatePost` services. Batch posts are converted to individual per-destination post records.
+- Feature tests cover requester schedule/publish-now requests becoming pending, MCP create/publish requests becoming pending, pending posts not being processed by the scheduler, approval/rejection parity across web/API/MCP, edits by an approval-required requester returning approved queued posts to pending, and approval lock contention.
+- These tests exist in the repository; they have not been executed in our environment.
+
+### 18.3 Approval gaps against our hardlock
+
+1. **Approval is optional by member configuration, not universal.** `PostApproval::isRequired` gates only actors whose workspace membership requires approval. The test suite explicitly confirms a direct publisher is never gated. A user with direct-publish permission can schedule or publish without a separate approval. That is not our default rule.
+2. **Recurring occurrences bypass approval.** `ScheduleNextOccurrence` creates each next occurrence directly with status Scheduled through `CreateChannelPost`, without invoking `PostApproval::isRequired`. The repository has a test explicitly named “occurrences of an approved series are scheduled without approval”, and asserts the next occurrence is Scheduled even when the author is an approval-required member. This violates our per-individual-post approval hardlock.
+3. **No immutable approval-version binding found.** Approval schema stores requested/approved user and timestamps plus queue position; no approved content hash/version identifier is present in the inspected migration/service. Requester edits return a post to pending, which is good, but approval is not visibly bound to a cryptographic/content version. This needs deeper review and a test where a direct publisher edits content after approval.
+4. **No final worker approval recheck found.** Scheduler claims posts already in Scheduled state and dispatches PublishPost; PublishPost marks the post Publishing and dispatches provider publishing without checking approval metadata/version. Pending posts are excluded by the scheduler, and tests cover that normal case, but the final worker/provider boundary does not independently assert valid approval. This is a defence-in-depth gap and requires concurrency/alternate-entry tests.
+5. **Retry path needs separate review.** User/admin retry code can dispatch provider publishing jobs for failed posts. Verify retry permissions, approved-content immutability, and provider idempotency before adopting its retry model.
+
+### 18.4 Preliminary decision
+
+- **Keep TryPost as the strongest candidate reviewed so far, but do not adopt unchanged.** Its shared approval service and web/API/MCP parity are a significant improvement over Postmill and Postiz.
+- To meet our hardlock, any adaptation must: require approval for every AI/agent-created finished post regardless of member role; require per-occurrence approval for recurrence (or disable recurrence); bind approval to exact immutable content/version and destination; invalidate approval on any content/media/meta change; and recheck approval immediately before provider publication.
+- Recurrence should be disabled in our first release unless explicitly required. Comment/DM automation and other advanced outbound features should also stay deferred.
+- Need inspect: API role/permission boundaries, OAuth/API token scopes and revocation, credential encryption, tenant isolation and workspace/account ownership, webhook signatures, SSRF, logging/redaction, retries/idempotency, queue recovery and provider permission scopes.
+- No local installation, automated tests, concurrency tests, provider API calls, account connections, payments or publishing performed.
