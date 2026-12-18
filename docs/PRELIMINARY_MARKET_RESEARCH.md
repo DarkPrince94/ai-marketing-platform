@@ -669,3 +669,31 @@ A deeper source trace now confirms a concrete approval gap, rather than merely a
 - Service also exposes `changePostStatus`, which writes `DRAFT` or `QUEUE` and starts workflow; `changeDate` can schedule a post and restart workflow. Neither inspected method checks individual approval.
 - **Conclusion strengthened:** Postiz's normal dashboard/API creation, workflow start, provider activity, and recovery paths provide no evidence of the required individual approval gate. It fails our hardlock unchanged. This is now a source-confirmed architectural mismatch, not merely an absent schema field.
 - **Remaining audit:** inspect every bulk/automation/repeat-post path and any hidden approval feature outside the normal post model. These cannot reverse the confirmed bypass in normal create paths, but they matter for a complete porting map.
+
+
+### 16.5 Postiz recurring posts, RSS autopost and comment automation — 19 December 2026
+
+**Recurring post workflow**
+- Postiz stores a repeat interval (`intervalInDays`) on a post. The normal post workflow waits until the initial scheduled time, publishes the post, then adds a delayed `repeat-post` action.
+- When the repeat delay arrives, the workflow starts a child `postWorkflowV113` with the same `postId` and `organizationId`, but sets `postNow: true`. The child reloads the post and calls the same provider publishing activity. It therefore republishes the same stored content as a new occurrence without creating a separately approved post record.
+- The workflow's initial QUEUE-state guard is skipped when `postNow` is true. No individual approval or approved-content-version check appears before the child workflow's provider publish call.
+- **Hardlock impact:** recurring publication is another autonomous publish path. For our platform, a recurrence setting must never itself constitute blanket approval. Every occurrence must either receive its own approval or be covered by an explicitly designed, user-authorised recurring approval policy that binds the exact unchanged content, channel, interval, end condition and revocation controls. Given the current hardlock ("every individual finished post"), default should be approval per occurrence; any exception requires a separate explicit decision by the founder.
+- The repeat-post feature is not a reason to import Temporal; a small durable recurrence scheduler could be evaluated later if recurrence is a real requirement.
+
+**RSS / AI autopost**
+- Autopost is a separate hourly Temporal workflow. It checks a configured RSS feed for a new item, can generate short social copy and an image, and creates a post with `type: 'draft'` through `PostsService.createPost`. The post service does not start a publish workflow for DRAFT state.
+- This path is therefore a draft-generation assistant, not automatic publishing in the inspected implementation. It is compatible with the approval boundary only while it remains draft-only.
+- Cost warning: the feature calls OpenAI text/image generation and storage upload services. This is not compatible with our zero-cost rule unless those dependencies are replaced with verified free/local options or the feature is disabled. Do not infer cost-free operation from the fact that source code is open.
+- RSS feed fetching is guarded against SSRF, including redirect hops. This is a useful pattern for any user-supplied URL fetch, but it is needed only where the platform actually fetches arbitrary external URLs.
+
+**Comment / DM automations**
+- Postiz automations are event-triggered replies and private messages, not scheduled marketing-post creation. They are channel-scoped, store explicit reply/DM text and keyword matching rules, and process queued runs sequentially per integration.
+- Before running, service checks that the automation is enabled, associated post is active where relevant, integration exists and is enabled, and channel supports the requested action. It checks opt-out state for private messages. The workflow rate-limits runs between actions.
+- These are not covered by our individual-post approval rule, but they are outbound communications. If we ever build them, require separate explicit per-channel opt-in, a clear list of permitted actions/templates, rate limits, an immediate off switch, opt-out handling for DMs, and an audit trail. Keep them disabled by default and do not silently enable them when a social account is connected.
+- Avoid building this feature in the first release unless a client need justifies the additional provider permissions, webhook subscriptions and moderation/support burden.
+
+**Updated Postiz assessment**
+- Additional approval bypass confirmed: recurring child workflows republish without a per-occurrence approval/version check.
+- RSS autopost creates drafts only in the inspected code; it remains dependent on paid AI/image services and therefore is not zero-cost as shipped.
+- Comment/DM automation is a distinct feature class, not a post-scheduling capability. It should not be confused with or silently bundled into publishing automation.
+- Evidence remains static source inspection at the pinned snapshot. No Temporal execution, RSS fetch, AI call, provider request, recurrence test or automation webhook was run.
