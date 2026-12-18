@@ -117,3 +117,12 @@ If there is no clear benefit or trigger, defer it.
 | GP-029 | Separate outbound comment/DM automations from post publishing permissions | Prevents connecting a social account or approving posts from silently enabling automated replies or private messages. | If event-triggered replies/DMs are ever offered: require separate channel-level opt-in, explicitly selected actions/templates, rate limits, opt-out handling, an immediate disable switch and an audit trail. | Defer from the first release unless a real client need justifies webhook subscriptions, extra scopes and moderation/support burden. | Important if feature is implemented | Adopted in principle; feature deferred |
 
 - **2026-12-19:** GP-028 and GP-029 added after reviewing Postiz repeat-post child workflows, RSS autopost draft creation, and comment/DM automation handling.
+
+
+## 12. Additional practice from AI/MCP side-effect review
+
+| ID | Practice | Purpose / use | Apply when | Avoid / defer when | Priority | Decision |
+|---|---|---|---|---|---|---|
+| GP-030 | Enforce critical approvals and permissions server-side, not only in AI prompts or UI | Prevents an agent, API client, alternate route or background job from bypassing a safety rule because one caller omitted the expected confirmation step. | Whenever an AI/tool/API can trigger a consequential side effect: centralise the invariant in shared service/domain logic; bind approval to the exact action and content version; invalidate on edits; recheck at the final side-effect boundary. | Do not duplicate approval logic in every controller or build a general workflow engine for simple actions. Put the rule at the narrowest shared domain boundary and final provider call. | Essential for publishing and other consequential actions | Adopted |
+
+- **2026-12-19:** GP-030 added after finding that Postiz's AI agent instructions ask for user confirmation, while its MCP tool directly invokes the post-creation service without a server-enforced individual approval record.
