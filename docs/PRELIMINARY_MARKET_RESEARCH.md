@@ -876,3 +876,22 @@ The final GitHub Actions status for commit `62ab4149d6708821ec16e37d2baa515d44ce
 - Failing test: `CalendarDragAndDropTest`, which deliberately answers a newer drag-and-drop request before an older one. The older response leaves the first card at the original 10:00 slot rather than the expected 13:00 drop slot. The log establishes the failing assertion, not the underlying cause.
 - Therefore the overall Tests workflow failed. Treat this as an unresolved calendar UI concurrency issue, not a blanket failure of all tests and not evidence of a publishing/security defect.
 - This is upstream maintainer CI; no local installation or test run was performed.
+
+
+### API route and asynchronous publishing audit (snapshot 2026-12-19)
+
+**API boundary**
+- The main REST API route group is protected by authentication, workspace-token middleware and API throttling. That middleware derives workspace from the token, verifies current membership/access, and distinguishes personal API keys from MCP grants.
+- The signed upload route is intentionally separate from ordinary auth middleware; it uses a signed URL, UUID token and dedicated throttle. Existing tests cover unsigned/tampered/expired/replayed upload links, and the media model enforces owner/workspace consistency.
+- Post listing is through the token-bound workspace relationship. Individual post endpoints call PostPolicy; cross-workspace post access is denied as not-found. Create/update flow through shared actions, rather than separate API-only publishing logic.
+
+**Scheduler and worker execution**
+- `ProcessScheduledPosts` queries due posts and claims each using an atomic update constrained by both ID and `status = Scheduled`. It dispatches only if that update affects a row.
+- `UpdatePost::lockCurrentSchedule` refreshes schedule state under an update lock and compares it before saving. This helps coordinate an edit/approval transition with the scheduler's claim. The inspected code therefore does not establish a normal scheduler race that can publish a post after it has successfully transitioned to PendingApproval.
+- However, `PublishPost::handle` itself marks the post Publishing without checking an approval record/version, and `PublishToSocialPlatform` rechecks status/account/scope/media but not approval version immediately before calling the provider. The ordinary path relies on earlier state transitions and dispatch provenance. Our platform should retain a final worker-side gate so alternate dispatches, stale jobs and retries cannot bypass approval.
+- Immediate publishing from UpdatePost follows the shared PostApproval decision. RetryPostForUser requires `publishDirectly`; this is still unsafe for our hardlock if AI credentials are ever granted direct-publisher permissions.
+- Recurring occurrences continue to be created as Scheduled without per-occurrence approval; this remains a definite adoption blocker.
+
+**Tenant-sensitive job review**
+- Workspace verification jobs carry a workspace ID and scope their post/account selection. Workspace library adoption is keyed to a Workspace model. Global scheduler scans due posts across tenants intentionally, then works on each post ID; this is not by itself a cross-tenant leak.
+- This is a focused sample, not a complete audit of all jobs, controller routes or database-level cross-workspace constraints. Further checks remain open.
