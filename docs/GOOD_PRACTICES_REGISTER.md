@@ -107,3 +107,13 @@ If there is no clear benefit or trigger, defer it.
 | GP-027 | Request the minimum provider permissions needed for enabled features | Reduces client consent friction and limits the impact of a compromised social connection. | Define a permission/scope matrix per provider and feature; request publishing, analytics, identity, or page-selection scopes only when the corresponding feature is enabled and supported. Revisit when features change. | Do not request broad scopes in anticipation of hypothetical future features. Avoid promising capabilities that require permissions the user has not granted. | Essential for external account connections | Adopted in principle |
 
 - **2026-12-19:** GP-027 added after reviewing provider-owned scope definitions and differing OAuth/API connection methods. Official OAuth/API access is preferred where supported; browser-extension cookie extraction is not a default shortcut.
+
+
+## 11. Additional practices from recurring publishing and outbound automation
+
+| ID | Practice | Purpose / use | Apply when | Avoid / defer when | Priority | Decision |
+|---|---|---|---|---|---|---|
+| GP-028 | Treat every recurring publication as a separately authorised publish occurrence | Prevents a repeat schedule from becoming hidden blanket permission to publish indefinitely. | Whenever recurring posts are supported: default to a fresh approval for each occurrence; if a future exception is considered, require explicit opt-in bound to exact content/version, destination account, cadence, end date/condition and revocation. Recheck authorisation immediately before each provider call. | Do not build a recurrence approval framework before recurrence is actually needed. Do not treat approval of the first post or calendar as approval of all future repetitions. | Essential if recurrence is implemented | Adopted in principle; default per-occurrence approval |
+| GP-029 | Separate outbound comment/DM automations from post publishing permissions | Prevents connecting a social account or approving posts from silently enabling automated replies or private messages. | If event-triggered replies/DMs are ever offered: require separate channel-level opt-in, explicitly selected actions/templates, rate limits, opt-out handling, an immediate disable switch and an audit trail. | Defer from the first release unless a real client need justifies webhook subscriptions, extra scopes and moderation/support burden. | Important if feature is implemented | Adopted in principle; feature deferred |
+
+- **2026-12-19:** GP-028 and GP-029 added after reviewing Postiz repeat-post child workflows, RSS autopost draft creation, and comment/DM automation handling.
