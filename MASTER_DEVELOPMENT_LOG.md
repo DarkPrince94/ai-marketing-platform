@@ -399,3 +399,15 @@ Initial documentation files were created on the default branch and fetched back 
 - Inngest route delegates to official `inngest/express` serve handler; SDK reads signing configuration from environment. Guard bypasses `/api/inngest` on the stated assumption requests are signed. Deployment signing-key presence/verification and replay/network controls not yet independently validated.
 - **Open checks:** OAuth code single-use/atomic exchange, refresh-token expiry/race behaviour, revoke/refresh concurrency, OAuth controller route protections, API key lifecycle, provider callback scope and production key/log custody.
 - **Decision unchanged:** Postmill is not acceptable unchanged because post-level approval is not fail-closed across all queue paths and not rechecked by the publishing worker. No runtime or security test executed; static inspection only.
+
+
+## 2026-12-19 — Good Practices Register created
+
+- **Status:** Created on `main`; pending fetch-back verification in this step.
+- **User instruction:** Maintain a record of good practices, why they are useful, when they should and should not be applied, and avoid adding unnecessary complexity/work.
+- **New authoritative reference:** `docs/GOOD_PRACTICES_REGISTER.md`.
+- **Initial contents:** Decision rules and priority/status labels, plus 20 entries covering post-level approval, tenant isolation, least privilege, secret handling, audit trails, evidence/testing discipline, final-boundary checks, idempotency, dependency minimisation, version pinning, configuration, backups, rate limits, observability, modularity, background jobs, AI human review, progressive complexity, and documentation/verification.
+- **Important distinction:** Entries are guidelines and decisions, not claims that controls have already been implemented. Each practice includes its purpose, application trigger, when to avoid/defer, priority, and decision status.
+- **Operating rule:** Evaluate new practices against actual risk and product stage. Prefer the smallest effective control; do not duplicate controls or add infrastructure/process without a demonstrated benefit. Hardlocked security and approval requirements remain non-negotiable.
+- **GitHub write record:** Initial register commit `c1a4a7adc793fcf95cf0b4296dac8b36850708f848811aa84dc52c922d5e6557`.
+- **Next:** Fetch both the new register and updated master log from GitHub to verify their remote contents, then resume the Postmill OAuth/API-key/provider-callback/logging source audit.
