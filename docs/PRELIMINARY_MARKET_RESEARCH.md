@@ -449,3 +449,39 @@ After the failed local clone, the GitHub Actions runs associated with inspected 
 **Provisional technical assessment (not an adoption decision):** Postmill has a more explicit organisation/tenant-oriented product surface and a visible test inventory that maps to several of our risk areas. Its Node 24 runtime and AGPL licence are constraints; source-level test presence does not replace independent verification. Continue the comparison, but keep our own business intelligence, strategy, approvals, audit and client-isolation requirements independently specified.
 
 **Next step:** inspect Postmill's organisation data model, auth/RBAC guards, per-tenant channel credentials and post-publishing workflow at source level; compare those exact paths against our requirements. In parallel, continue seeking a legitimate route to run source locally without changing the founder's Mac or enabling paid services.
+
+
+
+## 15. Postmill tenant, credential, RBAC and publishing source review — 18 December 2026
+
+**Status: Static source inspection only. No code was executed and no security claim is certified.**
+
+### 15.1 Organisation and tenant data model
+- Prisma `Organization` is a first-class tenant with relations to users, integrations, posts, files, analytics, AI settings, campaigns, audit logs and other business data.
+- `UserOrganization` links users to organisations and stores a role reference and disabled membership flag.
+- Social `Integration` records carry `organizationId`; uniqueness is scoped by `[organizationId, internalId]`.
+- The per-tenant channel configuration repository explicitly filters reads by `organizationId` for both list and ID lookup. This is a positive design signal, but the whole application still requires systematic cross-tenant testing of every route and repository.
+
+### 15.2 Permissions and audit
+- `OrgRbacGuard` resolves effective permissions for the current (user, organisation), rejects non-members and insufficient permissions, and records an `rbac.denied` audit event without including credentials.
+- The guard's own unit-test source covers non-members, allowed/denied permissions, manage-implies-actions, audit behavior and per-request caching. Test presence only; not executed by us.
+- It explicitly bypasses this RBAC path for non-cookie public API auth sources and the Inngest handler (comment says signed requests). Those separate credential/signature controls need their own review; the guard is not a universal authorization layer.
+- Channel configuration endpoints require `channels:manage`. Controller methods pass the active organisation ID into the configuration service.
+
+### 15.3 Channel credential handling
+- The channel-config controller returns selected non-secret setup values for form prefill and omits descriptor fields marked secret. A focused controller test checks secret fields are not returned, including a Telegram bot token classified as a secret.
+- The service encrypts writable config values, decrypts them only for internal resolution, and exposes a masked form for ordinary reads. The repository's `getById` and `getByOrg` queries include the organisation ID in the database filter.
+- Credential updates/deletions are audited and invalidate provider caches, according to the inspected service implementation.
+- These are encouraging controls, not a cryptographic audit. Encryption key management, at-rest database/storage backups, logs, memory exposure, OAuth callback handling and every provider integration still need deeper review.
+
+### 15.4 Publishing and approval workflow
+- The background publishing worker loads the post using both `postId` and `organizationId`, checks queued state, waits until the scheduled time, then uses an atomic organisation-scoped `QUEUE → PUBLISHING` claim to reduce duplicate sends.
+- The worker's serialised post helper strips access token, refresh token and custom instance details from the integration object before passing the post into Inngest workflow state. This is a positive secret-minimisation pattern.
+- The inspected campaign-draft promotion path checks `approvalStatus === 'approved'` before moving a campaign draft to the queue; a comment says this mirrors the bulk promote gate.
+- **Important fit gap:** this is not proof of our required universal post-level approval. The inspected `PostsController.createPost` path creates/schedules ordinary posts under `posts:create`; the campaign-specific approval check is in a separate status-change path. We have not yet traced every create, bulk, retry, API and scheduled-publish entry point to establish whether ordinary posts can be queued without a distinct approval. Treat Postmill's approval controls as **not yet demonstrated to meet our hardlock**.
+- Postmill's campaign approval model may be useful, but our rule remains stricter: every individual post must have explicit client approval before any publishing action; strategy/calendar approval is insufficient.
+
+### 15.5 Provisional assessment
+Postmill shows meaningful architecture relevant to multi-client use: organisation-scoped records, per-organisation social credentials, RBAC, audit events, background publishing claims and token minimisation. However, none of this is runtime-verified; the static review is not a penetration test. Approval coverage is still unresolved and is a critical acceptance criterion.
+
+**Next:** trace every route/service that can transition a post into `QUEUE` or trigger `postNow`; inspect integration OAuth/token encryption and audit coverage; then design explicit negative tests for cross-tenant access and unapproved publication.
