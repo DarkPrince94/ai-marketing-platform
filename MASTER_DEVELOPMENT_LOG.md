@@ -455,3 +455,19 @@ Initial documentation files were created on the default branch and fetched back 
 - **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `ab71e4e13373c5be66bda4e6b0d4b80ad0731b8cc4096faf600e090e5d65062c`.
 - **Good Practices Register:** Added GP-027 for minimum provider scopes / least privilege, commit `e6b000f60078e14d8e9a7251b2d5eac9de938cc2ba6b56848a0b3003c513afd8`.
 - **Next:** Begin structured platform comparison: requirements fit, approval safety, tenant isolation, provider API support, licence, operational footprint, cost exposure, and local test feasibility. Preserve unverified items as unknown rather than awarding assumed credit.
+
+
+## 2026-12-19 — Postmill/Postiz preliminary comparison
+
+- **Status:** Preliminary static comparison recorded; neither candidate approved.
+- **Snapshots:** Postmill `21505377e1fdb4560b26856d86c9ab19465953c4`; Postiz `ed3eeb6df2054dbc9697b2a525967553b471f31b`.
+- **Approval hardlock:** Postmill is a confirmed fail unchanged: multiple queue-entry paths and worker/recovery paths do not enforce individual approval. Postiz's inspected Post schema has state default QUEUE and no dedicated individual-post approval/version field; `approvedSubmitForOrder` is for an order/submission flow, not proof of our required approval. Full Postiz publishing route audit is still outstanding; until proven, treat approval compliance as unestablished.
+- **Tenant foundation:** Both have first-class Organisation models and organisation IDs on posts/integrations; Postiz also has UserOrganization role join. This is positive schema evidence, not tenant-isolation test evidence.
+- **Credentials:** Postmill uses authenticated encryption in reviewed integration storage and hashes verification-only OAuth/API secrets. Postiz IntegrationRepository encrypts access/refresh tokens and controller strips credential fields from response; `.env.example` warns key loss requires reconnecting channels and documents local/KMS options.
+- **OAuth/callback:** Postmill uses tenant-bound state and PKCE but has potential non-atomic consumption races. Postiz callback binds provider/verifier/organisation state, uses one-hour expiry and browser confirmation for connect links; callback also reads/deletes separately and several paths log raw exception details. These are source observations and risk hypotheses, not live exploits.
+- **Operations:** Postmill development core uses Postgres/Redis with Inngest workflow integration. Postiz development Compose includes app Postgres, Redis, Temporal, Temporal Postgres, Elasticsearch and supporting tools; higher operational complexity in the inspected setup.
+- **Runtime pins:** Postmill requires Node >=24 <25 and pnpm 10.34.4; local environment mismatch. Postiz package.json declares Node 22.24.0/pnpm 10.6.1 but Volta declares Node 20.17.0, an inconsistency requiring resolution. No installation or test executed for either.
+- **Licence:** Both inspected snapshots state AGPL-3.0; hosted/modified service obligations require legal review before launch.
+- **Preliminary decision:** Do not adopt either unchanged. Postmill rejected as direct foundation unless approval redesign is undertaken and tested. Postiz remains research-only until full publish-path and approval audit. Consider a narrower custom platform reusing proven provider adapters/patterns without importing unnecessary infrastructure; not yet an approved architecture.
+- **Research document update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `e38cbaf28c074504748147e04c045cfc3280855c94b259e3d34e2ef5282f9594`.
+- **Next:** Complete Postiz publishing route-to-worker audit; then examine other candidates only if they materially improve approval compliance, provider access, or operational simplicity. Continue to preserve zero-cost and no-credentials/no-publishing hardlocks.
