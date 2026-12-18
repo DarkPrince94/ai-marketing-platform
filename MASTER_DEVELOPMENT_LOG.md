@@ -509,3 +509,16 @@ Initial documentation files were created on the default branch and fetched back 
 - **Research document update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `7e9350e8a6fffa3be45db2c0793fde3c918a2d18b3b29a0c0fbe722a2293b6e0`.
 - **Good Practices Register:** Added GP-028 (per-occurrence recurring publish authorisation) and GP-029 (separate outbound comment/DM automation consent), commit `68c6496ba00f74078c972d81930ed5b7d9f4e4c09d262b26da1cc4f3e4db7d7c`.
 - **Next:** inspect Postiz bulk and other workflow initiation paths, map provider adapters as potential selective reuse, then update candidate comparison. No install, credentials, billing or publishing used.
+
+
+## 2026-12-19 — Postiz AI/MCP and bulk publishing entry-point audit
+
+- **Status:** Static source review recorded; no MCP runtime, agent, public API or provider publishing request executed.
+- **MCP tool:** `integrationSchedulePostTool` accepts multiple socialPost items and types `draft`, `schedule`, `now`; its description explicitly supports batches (example: 20 Facebook posts). It validates content/settings and calls `PostsService.createPost(..., 'MCP')` per item.
+- **Prompt vs enforcement:** Postiz agent instructions require showing the post details and asking for user confirmation before scheduling. The server-side MCP tool itself does not enforce an individual-post approval/version record. Prompt guidance is not a security boundary; another MCP client or changed agent behaviour can call the side-effecting tool directly.
+- **Bulk:** Dashboard and public API accept arrays of posts; MCP accepts an array of socialPost objects. All call the same create service and then the QUEUE/workflow path for non-draft types.
+- **Hardlock design:** Central shared domain/service gate must bind approval to immutable content/version, target account and action; edits invalidate approval. Enforce on queue transition and again immediately before provider side effect. Do not duplicate route-specific approval code or rely on prompt/UI confirmation alone.
+- **Assessment:** Postiz fails unchanged across dashboard, public API, MCP/AI, recurring workflow and inspected provider activity path.
+- **Research update:** `docs/PRELIMINARY_MARKET_RESEARCH.md` commit `59684309722921e147f4e93dd1af4225048dee97d6e456ff3eaa245c92c7a23d`.
+- **Good Practices Register:** Added GP-030 (server-side enforcement of critical approvals and permissions), commit `1075d0f18e6a6fd43dd93747f9da8419e8632ce522bbee8696098950042c3693`.
+- **Next:** inspect whether any Postiz components can be safely reused independently (provider adapters, validation schemas, media/SSRF safeguards) and compare their dependencies/licence/cost to implementing a small approval-safe core. Then complete record verification.
