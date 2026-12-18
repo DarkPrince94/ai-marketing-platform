@@ -677,3 +677,11 @@ Initial documentation files were created on the default branch and fetched back 
 - **Client revocation:** Passport's Bridge ClientRepository resolves clients through `findActive`, and confidential client validation also uses `findActive`; revoked clients are not returned as active. App-level OAuth grant revocation and token/workspace membership checks are separately present.
 - **App-specific workspace binding:** TryPost custom repositories preserve the workspace binding at auth-code/access-token issuance; tests cover workspace switching, refresh inheritance and membership removal. The protocol dependency checks do not replace those tenancy controls.
 - **Status:** PKCE for public MCP clients and sequential code/refresh replay rejection are now confirmed from exact locked dependency source. S256-only policy and concurrent consume/rotation race safety remain open. No install or runtime tests run by us.
+
+
+## 2026-12-19 — Tenant relationship schema caveat
+
+- The reviewed TryPost migrations give `posts.workspace_id` a foreign key to workspaces and `posts.social_account_id` a separate foreign key to social_accounts. They do **not** establish a composite foreign key tying the post's workspace ID to the referenced social account's workspace ID.
+- Normal application write paths are guarded: PostCompositionValidator filters social accounts by workspace, and CreateChannelPost repeats the workspace+account lookup. This is good application-layer protection.
+- However, raw SQL, future code that bypasses those actions, or a faulty maintenance job could still create a cross-workspace post/account relationship because the two independent foreign keys only prove each row exists.
+- **Our design requirement:** enforce tenant consistency at the database boundary where supported (composite unique key + composite foreign key), and retain application validation. If a database engine cannot express the constraint cleanly, add explicit model/service validation and integrity-audit tests. No runtime exploit was demonstrated in TryPost.
