@@ -719,3 +719,31 @@ A deeper source trace now confirms a concrete approval gap, rather than merely a
 - Before copying any third-party source, assess the AGPL-3.0 obligations for the intended hosted/commercial service and obtain appropriate legal review. Open-source availability does not mean unrestricted commercial reuse.
 - **Avoid overengineering:** do not build a universal social adapter framework before we support at least two real providers. Start with a narrow interface justified by the first provider; extract common behaviour only after a second provider demonstrates the same need. Keep provider-specific rules in their own adapter.
 - This is a design assessment from source dependencies, not a tested extraction or compatibility proof.
+
+
+## 17. Candidate review — Mixpost Lite (19 December 2026)
+
+**Repository snapshot:** `inovector/mixpost`, commit `41f3dcc4b7d6a2141db7b1112efde33d2d19df2f`. Repository metadata last updated 18 December 2026. Static README, composer manifest, schema, model, scheduling controller/action/command and test inspection.
+
+### 17.1 Free vs paid capability boundary
+
+- Mixpost Lite is a free self-hosted edition, AGPL-3.0-or-later.
+- Lite supports Facebook Pages, X, Mastodon, Bluesky and Pixelfed; calendar, media library, tags and basic analytics.
+- Its README explicitly places Instagram, LinkedIn, TikTok, YouTube, Pinterest, Threads and Google Business in Pro.
+- Pro also adds workspaces/team members, approvals, comments, advanced analytics, API, webhooks and MCP. Pro requires a commercial licence; Cloud is a paid hosted option.
+- This creates a hard conflict with our zero-cost requirement and initial social needs: the free edition does not include Instagram, team workspaces or approvals. The capabilities most relevant to our platform are behind the paid edition.
+
+### 17.2 Architecture and operational notes
+
+- Mixpost is a Laravel/PHP package/application, not a ready-made Node service. Composer requires PHP `^8.3`, Illuminate 12 or 13, Laravel Horizon, FFmpeg integration and other PHP packages. It would introduce a separate PHP/Laravel stack if integrated into our current Node-oriented research direction.
+- The inspected Lite database migration creates posts, accounts, account-post pivots, versions, media, settings and analytics tables. The inspected core tables do not carry an organisation/workspace tenant key; this matches the README's single-person Lite positioning and is not a demonstrated multi-client SaaS foundation.
+- The Post model supports post versions, but the inspected model/statuses and SchedulePost request/controller contain no individual approval state or approval-version binding. Scheduling changes the post to SCHEDULED; `postNow` calls PublishPost immediately. Tests verify immediate publishing and scheduled publishing dispatch. This is not our required approval gate.
+- Scheduled posts are picked by `RunScheduledPosts` and dispatched as Laravel batch jobs. This is a conventional queue/scheduler pattern worth understanding, but it does not resolve the missing approval requirement.
+- The Lite code is AGPL-3.0-or-later. Commercial hosted modifications and source obligations require legal review; do not assume source availability means unrestricted reuse.
+
+### 17.3 Preliminary decision
+
+- **Do not adopt Mixpost Lite as our foundation.** It fails the no-cost feature requirement for Instagram, multi-user workspaces and approvals; it also lacks a demonstrated tenant model and individual approval enforcement in inspected Lite source.
+- **Do not adopt Pro** under the current zero-payment hardlock.
+- Potentially useful concepts: separate post versions, scheduler/queue separation, and batch-per-account publishing. These are patterns to consider, not code to copy.
+- No install, runtime test, publish, credential connection, payment or local setup was performed. This was static source inspection only.
