@@ -507,3 +507,21 @@ A deeper source trace now confirms a concrete approval gap, rather than merely a
 - **Not yet established:** production secret-management practices, key rotation/restore drills, database/backup access controls, all log/error/telemetry paths, OAuth callback edge cases, provider-specific scopes, and full token revocation behaviour. This is not a cryptographic penetration test.
 
 **Updated assessment:** Postmill's architecture contains useful token-at-rest and workflow-state minimisation patterns, but the universal approval gap is a blocker for direct adoption. Runtime tests remain unexecuted.
+
+
+### 15.8 Remaining queue-entry and OAuth/API-auth review — 18 December 2026
+**Additional queue paths confirmed**
+- Authenticated dashboard `PUT /posts/:id/date` requires `posts:update` and monthly-post entitlement, then calls `PostsService.changeDate`. With the default `action='schedule'`, the repository sets every non-draft post to `QUEUE`; the service starts the workflow. The route/service does not check an individual approval before re-queueing. Drafts remain DRAFT, but an already scheduled/non-draft item can be rescheduled to QUEUE without approval.
+- Authenticated `POST /posts/bulk` requires post-create permission and quota entitlement, then loops through rows and calls `validateAndCreatePost` with `type:'schedule'`. It therefore shares the normal create path that writes QUEUE and starts the workflow without a universal approval check.
+- Public API `POST /public/v1/posts` also calls `validateAndCreatePost`; its API-key/OAuth credentials and write scope control API access, but they do not supply the missing individual post approval.
+- The service has other generated-post and AI-assisted routes; these must be treated as content creation, not as approval. The queue-level/worker-level missing invariant remains decisive.
+**Updated conclusion:** Multiple independent entry paths (normal create/now/schedule, bulk, reschedule, retry, public API) can queue posts without universal post-level approval. The worker also does not re-check approval. Postmill fails the hardlock as-is.
+
+**OAuth controls found in source**
+- OAuth app client secrets, one-time authorization codes, access tokens and refresh tokens are stored as SHA-256 lookup hashes (not reversible plaintext); app secret is returned only at creation/rotation.
+- Authorization requires user consent, exact redirect URI matching when provided, mandatory PKCE S256, and 10-minute authorization-code expiry.
+- Access tokens expire after one hour; refresh tokens after 30 days. Refresh requires matching client ID/secret, validates the refresh token against the app, checks revoked/expiry state, and rotates both tokens.
+- Access-token lookup fails closed on revoked or expired/undated tokens. Revocation stamps `revokedAt`; deleting an OAuth app revokes its authorizations.
+- Public API middleware resolves OAuth to the granting user's actual org role and enforces `mcp:posts:write` on mutating verbs. API keys are SHA-256-hash looked up and must be active; public API integrators intentionally bypass dashboard RBAC/entitlement guards, so API-key/OAuth credential custody and narrow scopes are security-critical.
+- Inngest route uses the official `inngest/express` `serve({client,functions})` handler; SDK reads signing configuration from environment. Source shows an explicit RBAC/permission-guard bypass for `/api/inngest`, relying on signed Inngest requests. We have not validated deployed signing-key configuration, signature rejection behaviour in this app's environment, network exposure, or replay controls.
+**Still open:** confirm authorization-code single-use/atomic exchange in repository transaction; verify refresh-token expiry in repository and race-safe rotation; test revoke/refresh concurrency; inspect all OAuth controller routes and API key creation/revocation; inspect logs and production secret custody; trace all public API mutation routes and provider callbacks. Static source review only.
