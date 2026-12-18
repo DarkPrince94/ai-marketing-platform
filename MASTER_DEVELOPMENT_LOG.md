@@ -312,3 +312,15 @@ Initial documentation files were created on the default branch and fetched back 
 |---|---|---|---|---|
 | 2026-12-18 | `docs/PRELIMINARY_MARKET_RESEARCH.md` | Added detailed repository, licence, architecture, cost and reuse audit | `1f8ef83fa081bbf36c8dcd0e78a4416f504cfc6a9f88d6678fb0f30351bc5534` | Verified by fetching the updated file from GitHub |
 | 2026-12-18 | `MASTER_DEVELOPMENT_LOG.md` | Recorded the detailed technical audit | `4fe0b8e0f418fa68b39ed5af936c5c5f6081bc698f60dbdf3da25225cf375a54` | Verified by fetching the updated file from GitHub |
+
+
+### 2026-12-18 — Testing capability and automatic log-maintenance rule
+
+- **Status:** Testing capability checked; no candidate repository has been cloned, installed, or executed in this step.
+- **User instruction:** Keep the master log and supporting project records updated as a normal part of project work, without requiring reminders.
+- **Logging commitment:** At each meaningful project milestone, record the actual action, status, evidence, test outcome, errors/recovery, and next step in the repository. Update the relevant research/design document as well as this master log when appropriate. Do not create an entry for an action that did not happen.
+- **Important limitation:** This is an in-session/workflow commitment, not a background process. I cannot independently monitor the repository or write updates while no project work is taking place; updates happen as I work on the project.
+- **Available execution environment checked:** Isolated Linux x86_64 environment; Git 2.47.3, Node.js v22.16.0, npm 10.9.2, Python 3.13.5 available. Docker and pnpm are not installed. Approximately 30 GB free in the execution environment at the time checked.
+- **Testing implications:** I can clone public candidate repositories into this isolated environment and run source-level checks, dependency/install checks, automated tests, and limited local proof-of-concept runs where prerequisites permit. This environment is not the founder's Mac and does not establish Mac compatibility. Docker-dependent stacks, social-platform OAuth/API connections, Meta app review, live publishing, and services requiring credentials/paid billing cannot be fully verified here without the relevant setup and explicit approval.
+- **Founder involvement:** The founder should not need to perform routine code inspection or repeatable local tests that can be run here. Their involvement may still be required for Mac-specific verification, account ownership/consent, developer-app setup, OAuth permissions, and any actions requiring their credentials or approval.
+- **Next proposed step:** Begin with a safe, isolated Postiz proof of concept, after checking its current repository state and documented setup. Do not connect real social accounts, enable billing, publish content, or treat a successful install as proof of end-to-end correctness.
