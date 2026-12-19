@@ -1079,3 +1079,22 @@ SocialAccount access/refresh tokens use encrypted casts. RefreshSocialToken is u
 YouTube has active-user checks and a 28-day stored-data retention/verification flow. However, the repository's AGENTS guidance states the publish path does not yet enforce the active-user rule, even though verification and analytics do. Recheck the pinned code and current provider policy before enabling YouTube.
 
 **Assessment:** Provider connection handling has several useful safeguards, but credential storage and scope evidence are not consistent enough for unchanged adoption. The high-priority blockers now include the Facebook and Mastodon plaintext metadata secrets, assumed scope grants and raw provider error logging, in addition to OAuth grant and approval issues already recorded. No live provider connection, credential use, payment or publishing occurred.
+
+## 2026-12-20 — Database tenant-integrity review
+
+**Pinned source:** TryPost commit `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`. Static migration review only; no database installation or migration execution.
+
+### Existing integrity controls
+
+- `social_accounts.workspace_id` references workspaces; a unique index enforces (workspace_id, platform, platform_user_id).
+- `posts.workspace_id` references workspaces and `posts.social_account_id` references social_accounts. Post user and approval actor columns reference users.
+- MCP OAuth access tokens carry a nullable workspace_id foreign key with cascade deletion. Auth codes receive a workspace_id foreign key with null-on-delete; the custom repository requires and validates a workspace before issuance.
+- The post-platform consolidation migration checks for cross-workspace destinations and aborts if it finds any. It also checks one-destination parity before removing the old target table.
+
+### Remaining database-level gap
+
+The post's workspace_id and social_account_id are protected by separate foreign keys, but the database does not enforce that the referenced social account belongs to that same workspace. The consolidation migration's cross-workspace query is a one-time check, not a lasting constraint. The reviewed application paths generally validate ownership, and no exploit was demonstrated; however, direct SQL or a future code path could insert a mismatched pair. Consider a composite foreign key from posts(workspace_id, social_account_id) to a unique social_accounts(workspace_id, id), or another durable integrity mechanism. Check PostgreSQL/MySQL support and nullable social_account_id semantics before choosing the implementation.
+
+The approval schema stores requester/approver IDs and timestamps but no immutable approved content hash or revision ID, reinforcing the previously identified approval-content binding gap.
+
+**Assessment:** Database tenancy has a good baseline, but application scoping should be backed by a continuing database invariant where practical. This is defence in depth, not a demonstrated cross-tenant exploit.
