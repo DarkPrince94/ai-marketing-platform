@@ -214,3 +214,11 @@ These are source-review observations and design guidance, not claims that our pl
 - **GP-037 clarification:** Requiring PKCE for public clients is not enough if the server accepts the `plain` method. Require `S256` only, reject missing or plain methods, and test downgrade attempts. Continue to bind tokens to the explicit workspace selected during consent and recheck membership when exchanging or refreshing.
 
 These clarifications are based on static source inspection of TryPost's pinned dependency versions. No concurrent runtime test was performed.
+
+## 23. Provider credential storage — nested secrets
+
+| ID | Practice | Purpose / use | Apply when | Avoid / defer when | Priority | Decision |
+|---|---|---|---|---|---|---|
+| GP-039 | Encrypt every stored provider credential, including tokens nested in metadata | Prevents a database read, export or backup from exposing social access/refresh tokens. Hiding a field from API serialization is not encryption. | Store recoverable provider credentials in dedicated encrypted columns or authenticated encrypted structures; inventory nested JSON/metadata, backups, logs and exports; test encryption, key rotation and reconnect behaviour. Keep non-secret metadata separate where practical. | Do not encrypt non-sensitive metadata without a reason or make secrets unrecoverable when the app must present them to a provider. One-way hashing is unsuitable for tokens that must later be used. | Essential for stored credentials | Adopted in principle |
+
+- **2026-12-20:** GP-039 added after finding FacebookController stores a user access token in SocialAccount.meta, which is a plain array cast rather than an encrypted cast. The dedicated access_token and refresh_token fields are encrypted. This was a static source finding; no database dump or runtime test was performed.
