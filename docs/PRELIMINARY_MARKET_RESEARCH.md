@@ -976,3 +976,31 @@ Against TryPost snapshot `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`, sampled API
 - Workspace analytics and publication lookups authorize view on the active workspace; channel selection is resolved against that workspace.
 
 No cross-workspace exploit was demonstrated in these sampled paths. This is not a complete route audit or runtime penetration test.
+
+## 2026-12-20 — TryPost API and asynchronous job audit (pinned revision)
+
+**Source revision:** `trypostit/trypost` commit `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`. This section records static source inspection only; it is not a runtime security test.
+
+### API coverage added
+
+Inspected the API route map and the following controller/request/action groups: Signature, Label, SocialAccount, PinterestBoard, TikTokCreatorInfo, InstagramAudio, Discord, ChannelPostingSchedule and ChannelQueue.
+
+- Signature and label list/create operations use the active workspace. Update FormRequests authorise the bound signature/label against the active workspace; delete controllers explicitly reject foreign-workspace records as not found.
+- Social account listing is through the active workspace relationship. Pinterest board creation checks account view access, confirms the provider type, and requires the workspace's create-post permission. TikTok creator info and Discord channel listing authorise account view access. Instagram audio lookup authorises account view and workspace create-post permission, then restricts the provider type.
+- Posting schedule show/update/generate/copy authorise access to the destination account and the workspace's manage-accounts permission. Copy resolves its source account through the active workspace relation.
+- Queue reorder requires account view and publish-directly permission; the action validates that submitted IDs exactly match the channel's current reorderable queued prefix and applies channel permission checks. Move-to-slot requires account view and publish-directly permission; the action scopes the post by both channel workspace and channel ID and sends the update through UpdatePost, preserving the shared PostApproval decision point.
+- No cross-workspace exploit was demonstrated in these reviewed paths. This is not proof that every API route is safe; remaining routes and indirect service paths still need review.
+
+### Additional implementation notes
+
+ChannelQueueController performs a global Post lookup after MoveChannelPostToQueueSlot has already scoped and updated the post. This was not shown to be exploitable because the action validates the workspace and channel first, but returning the authorised action result would be cleaner and avoid a needless unscoped lookup. Confirm response semantics when the action yields pending approval.
+
+RefreshSocialToken is unique per social account and contains a recovery path for some concurrent refresh races: after a rejected refresh, it reloads the account and may verify the latest access token. TokenRefreshClient redacts response bodies before logging, but its regular-expression redaction is not a universal guarantee; all exception messages, provider-specific formats and logging paths need review. PublishToSocialPlatform uses a unique job, per-post overlap lock, retry counters and provider checkpoints. Those are useful reliability patterns, but the worker still lacks an immutable approval/content-version recheck before the external publish call, as recorded earlier.
+
+Post-publish follow-up jobs for Facebook Reel covers and TikTok public video IDs reload the post and check whether the follow-up is still pending. These checks protect their own secondary work; they do not close the core publish-approval gap.
+
+DispatchWebhook reloads the webhook and checks enabled status unless a forced send is requested. It uses the guarded outbound HTTP client with redirects disabled, bounds stored response-body capture, records delivery attempts and pauses repeatedly failing webhooks. Webhook payloads are persisted and sent to client-configured endpoints, so the product must disclose exactly which content/metadata is shared and minimise it. Review exception text for sensitive-data leakage.
+
+### Updated assessment
+
+The reviewed API paths are encouraging for workspace isolation and permission handling. The main adoption blockers remain unchanged: universal approval bound to immutable content version and rechecked at the final provider boundary; recurrence bypass; disconnect retention mismatch; and remaining OAuth/provider/database audit work. No local install or test, social OAuth connection, provider call, payment, or publishing was performed.
