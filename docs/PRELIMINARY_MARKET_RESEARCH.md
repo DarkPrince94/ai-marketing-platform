@@ -1098,3 +1098,15 @@ The post's workspace_id and social_account_id are protected by separate foreign 
 The approval schema stores requester/approver IDs and timestamps but no immutable approved content hash or revision ID, reinforcing the previously identified approval-content binding gap.
 
 **Assessment:** Database tenancy has a good baseline, but application scoping should be backed by a continuing database invariant where practical. This is defence in depth, not a demonstrated cross-tenant exploit.
+
+## 2026-12-20 — Mastodon instance SSRF review
+
+**Pinned source:** TryPost commit `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`. Static source review only; no exploit or outbound request was run.
+
+Mastodon lets a user supply an instance URL. MastodonController calls SafeHttpFetcher::guardAgainstSsrf() to validate the hostname and resolved IPs, but then performs the actual app-registration HTTP request using ordinary `Http::post()`. The checked DNS answer is not pinned to the actual connection, leaving a potential DNS-rebinding/time-of-check-to-time-of-use SSRF gap.
+
+The selected instance is persisted and subsequently used by MastodonPublisher, ConnectionVerifier, follower/analytics collectors and media resolvers through direct HTTP requests. A one-time validation at connection setup does not protect these later requests. Each outbound request to the user-selected host must use SafeHttpFetcher::guardedRequest (or equivalent per-request validation and DNS pinning). Authenticated calls should disable redirects unless a safe policy explicitly protects host and token boundaries.
+
+SafeHttpFetcher already has a suitable guarded-request pattern: its middleware vets and pins resolved addresses and can disable or revalidate redirects. Reuse that for the actual HTTP request, not just a preliminary check. Keep private-network opt-in disabled by default.
+
+**Assessment:** High-priority source-level SSRF risk; no exploit was demonstrated and no internal endpoint was accessed. Resolve before enabling Mastodon for untrusted workspace users or deployments with sensitive internal networks.
