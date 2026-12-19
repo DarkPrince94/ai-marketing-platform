@@ -236,3 +236,11 @@ These clarifications are based on static source inspection of TryPost's pinned d
 
 - **GP-032 clarification:** Separate foreign keys to a tenant and a tenant-owned resource do not prove that the resource belongs to that tenant. Where a row stores both `workspace_id` and `social_account_id`, consider a composite foreign key (backed by a matching unique key) or another durable database invariant enforcing that pair. Keep application authorization checks as well; the database constraint is defence in depth. Apply only where the schema and supported database engines can enforce it cleanly, including nullable relation behaviour.
 - **TryPost observation:** The post-platform consolidation migration ran a one-time cross-workspace integrity check, but the resulting posts schema has separate workspace and social-account foreign keys and no continuing composite ownership constraint. No exploit or database test was performed.
+
+## 24. SSRF protection must cover the actual outbound request
+
+| ID | Practice | Purpose / use | Apply when | Avoid / defer when | Priority | Decision |
+|---|---|---|---|---|---|---|
+| GP-043 | Validate and pin every outbound request to user-supplied hosts; a preliminary URL check is not enough | Prevents DNS rebinding and time-of-check/time-of-use SSRF where a hostname resolves to a public IP during validation but an internal IP when the HTTP client connects. | Use one guarded transport that validates the destination and pins vetted DNS addresses for the actual connection. Revalidate every redirect hop or disable redirects. Apply to all later requests to persisted user-supplied hosts, not only initial registration. Keep private-network access off by default. | Do not rely on a standalone DNS/IP validation followed by an ordinary HTTP client. Do not pass authentication headers across untrusted redirects. | High / security-critical | Adopted in principle |
+
+- **2026-12-20:** GP-043 follows the Mastodon source finding: a user-supplied instance is checked with guardAgainstSsrf(), but app registration and later publisher/verifier/analytics calls use ordinary HTTP requests. Static review only; no exploit was executed.
