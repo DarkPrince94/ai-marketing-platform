@@ -964,3 +964,15 @@ Expanded static review against TryPost commit `4e5b8d67ee44747e13cd9968136c0b3cd
 - Webhook payloads can expose post content, media URLs/metadata, workspace identifiers and social-account display information to the configured endpoint. Treat webhook creation as an explicit client data-sharing permission and disclose payload/event scope.
 
 This is a focused review, not proof that every endpoint and job has been audited. No runtime tests or installation performed.
+
+
+### Nested-resource, recurrence, ideas and repurpose routes
+
+Against TryPost snapshot `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`, sampled API routes for post notes, recurrence, ideas/stages, repurpose and analytics:
+
+- Post-note endpoints authorize parent post visibility and workspace membership/creation permission, and verify nested note IDs belong to the route's parent post before read/update/delete.
+- Recurrence setup requires post update and direct-publish permission and requires a scheduled post. This does not remedy the already identified worker-side per-occurrence approval bypass.
+- Repurpose routes use a policy that hides cross-workspace resources as 404 and checks manageRepurposes. Idea routes similarly check workspace ownership; move rules use the current workspace. Bulk idea deletion is executed through the active workspace.
+- Workspace analytics and publication lookups authorize view on the active workspace; channel selection is resolved against that workspace.
+
+No cross-workspace exploit was demonstrated in these sampled paths. This is not a complete route audit or runtime penetration test.
