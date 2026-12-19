@@ -694,3 +694,11 @@ Initial documentation files were created on the default branch and fetched back 
 - ExportCanvaDesign and ImportRemoteMedia both reload workspace and user IDs in the worker and recheck the user's create-post permission before writing imported media. Wallet blocked-post digest scopes posts to workspaces owned by the account. These are positive execution-time tenant controls.
 - ResolveTikTokVideoId and YouTube cover jobs resolve through a Post's social-account relationship and check connection status; this sample did not prove every provider job has equivalent tenant integrity checks.
 - This expands the reviewed job sample but does not close the full audit. Continue with remaining API controllers, provider jobs and schema relationship constraints. No local runtime tests or source modifications.
+
+
+## 2026-12-19 — Channel disconnect data-retention finding
+
+- **Repository-documentation audit:** TryPost's current `AGENTS.md` explicitly documents that `SocialController@disconnect` runs `DeleteChannelPosts::forAccount()` before deleting a social account. It removes every post associated with that channel — drafts, scheduled, pending approval, failed, sent and imported — together with their media. The deletion is quiet (no per-post `post.deleted` webhook or notification); analytics publications are retained but unlinked. YouTube has additional data-purge and Google-grant-revocation handling.
+- **Assessment:** This is an intentional TryPost product decision, not evidence of a vulnerability. It is a poor default for our multi-client platform: disconnecting an integration must not silently erase the client's content history, approvals, failed-post evidence or media library.
+- **Our requirement:** disconnect should revoke/disable the integration, stop future scheduled publication and preserve client-owned content and audit history. Any destructive purge must be a separate, explicit, scoped action with clear consequences and appropriate export/retention handling.
+- **Evidence boundary:** this finding is documented in TryPost's current main-branch `AGENTS.md`; it is distinct from the earlier pinned source snapshot `62ab4149d6708821ec16e37d2baa515d44cec679`. Confirm against the exact candidate commit before any adoption. No TryPost source change, local test, install or runtime test.
