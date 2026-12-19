@@ -931,3 +931,10 @@ The inspected TryPost schema gives `posts.workspace_id` a foreign key to `worksp
 - Repurpose polling scopes external post IDs to the source account's workspace. Repurpose processing resolves destination accounts from the repurpose workspace and creates posts via the same workspace-validating action used by ordinary post creation.
 - Canva export and remote media import jobs reload workspace/user records and recheck create-post permission when the worker executes. The wallet blocked-post digest limits its post query to workspaces belonging to the account.
 - These checks are encouraging evidence of consistent tenant handling in several asynchronous workflows. They are a sample, not a complete job audit. Provider-specific jobs and all API controllers remain to be reviewed.
+
+
+### Channel disconnect and client data retention
+
+TryPost's current main-branch `AGENTS.md` documents that `SocialController@disconnect` deletes all posts associated with the disconnected social account (draft, scheduled, pending approval, failed, sent and imported), along with their media. The operation is quiet and does not emit one deletion webhook/notification per post. Analytics publications remain but are unlinked; YouTube has additional policy-driven data purge and Google grant revocation behavior. This is an intentional product choice, not a demonstrated security flaw.
+
+**Fit assessment:** do not copy this disconnect behavior into our product. A client disconnecting Facebook/Instagram should revoke credentials, stop new publishing and pause/reconcile queued work, but preserve the client's drafts, approved content, post history, media and audit trail. Permanent deletion should be a separate explicit action with clear scope and retention/export rules. This evidence comes from current main-branch repository guidance and must be rechecked against the exact pinned candidate commit before adoption.
