@@ -952,3 +952,15 @@ Expanded static review against TryPost commit `4e5b8d67ee44747e13cd9968136c0b3cd
 - The core publishing job still does not enforce an immutable approved-content version at the final provider boundary; recurrence remains a known approval bypass. The separate posts.workspace_id and social_accounts foreign keys still do not prove that a post's social account belongs to the same workspace.
 
 **Assessment:** the reviewed API and sampled background-job architecture has several strong tenant-safety patterns. No cross-tenant exploit was demonstrated in these reviewed paths. This is a broad sample, not a complete audit of every API controller, provider job, migration or race condition. Findings are pinned to the stated later commit; recheck the exact candidate revision before adoption. No install, runtime tests or source modifications.
+
+
+### Remaining API, analytics and webhook review (snapshot `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`)
+
+- Post create/batch validation constrains social-account IDs and label IDs to the active workspace; updates and deletes pass through PostPolicy tenancy checks and shared domain actions.
+- Queue reorder checks permission and channel scope, then validates the submitted IDs against the exact currently queued prefix under a channel lock. Move-to-slot queries by both workspace and channel and uses UpdatePost, retaining the approval service.
+- Channel analytics checks workspace/channel visibility. Label filters join through the channel's publication to its destination post and labels; a label from another workspace therefore matches no post. Publication snapshot queries are scoped by workspace/account key.
+- Webhook operations are workspace-scoped. Replay verifies the log belongs to the requested webhook before authorization. New/changed endpoints are checked for SSRF; delivery rechecks the endpoint, disables redirects, uses timeouts, limits response-body logging to 2,000 bytes and pauses after repeated failures. HMAC-SHA256 signatures are used.
+- SafeHttpFetcher validates HTTP(S), DNS-resolved global unicast addresses, pins vetted addresses against DNS rebinding, validates redirect hops for fetches and bounds transfer size/time. Operator config can opt into private-network fetching; default should remain off.
+- Webhook payloads can expose post content, media URLs/metadata, workspace identifiers and social-account display information to the configured endpoint. Treat webhook creation as an explicit client data-sharing permission and disclose payload/event scope.
+
+This is a focused review, not proof that every endpoint and job has been audited. No runtime tests or installation performed.
