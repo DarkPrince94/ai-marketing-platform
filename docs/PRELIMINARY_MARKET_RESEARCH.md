@@ -1004,3 +1004,25 @@ DispatchWebhook reloads the webhook and checks enabled status unless a forced se
 ### Updated assessment
 
 The reviewed API paths are encouraging for workspace isolation and permission handling. The main adoption blockers remain unchanged: universal approval bound to immutable content version and rechecked at the final provider boundary; recurrence bypass; disconnect retention mismatch; and remaining OAuth/provider/database audit work. No local install or test, social OAuth connection, provider call, payment, or publishing was performed.
+
+## 2026-12-20 — TryPost MCP OAuth: exact dependency and grant review
+
+**Pinned application revision:** `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`.
+
+**Exact composer.lock dependencies:** Laravel Passport `v13.7.5` (source `90053dc4ba681c076855779250109bb624f961f6`), League OAuth2 Server `9.4.0` (source `b96b4a12f87c2cb208cce9436116bc2b7920f796`), and Laravel MCP `v1.1.0` (source `a40cc388c11d5629977d159fd11ddda84885f639`). The League grant implementation was inspected at the exact locked source commit, rather than inferred from current upstream documentation.
+
+### Workspace and consent handling — positive
+
+TryPost overrides Passport's authorisation controller to force the consent screen, preventing silent re-consent from selecting a workspace implicitly. The consent view presents workspaces and an explicit selection. AuthCodeRepository requires `workspace_id`, checks the user is currently a member and persists that workspace on the auth-code record. AccessTokenRepository binds authorization-code grants to that stored auth-code workspace and refresh grants to the workspace of the old access token identified in the encrypted refresh-token payload. It checks current membership again and fails closed if the binding cannot be resolved or the grant type is unexpected. It does not rely on the user's current-workspace selector. The inspected feature tests cover explicit selection, current-workspace switching, missing/foreign workspace and membership loss.
+
+League 9.4.0 checks authorization-code expiry, revocation, client binding and redirect URI during exchange. Public clients must supply a PKCE challenge and token exchange validates the verifier.
+
+### OAuth gaps
+
+1. **PKCE method downgrade:** League 9.4.0 registers both `S256` and `plain`; when a challenge is supplied without a method, it defaults to `plain`. The public-client requirement therefore does not mean S256-only. Our platform should enforce S256 and reject plain or missing methods.
+2. **Potential concurrent authorization-code replay:** League's authorization-code grant checks the code's revoked state, then issues/persists the access token and revokes the code later. The inspected flow does not visibly atomically claim the code before issuing. Simultaneous exchanges could both pass the check. This is a source-level race concern, not a demonstrated exploit.
+3. **Potential concurrent refresh-token replay:** The refresh grant checks revocation, then revokes the old refresh token and issues replacements later in the flow. The inspected sequence similarly does not visibly make validation and consumption one atomic operation. Simultaneous refresh requests may race. No concurrency test was found in the inspected workspace-binding test file; runtime behaviour remains untested.
+
+The custom workspace binding is useful, but it does not close the dependency-level one-time credential race. Before adoption, require an atomic consume/compare-and-set or suitable lock around code and refresh-token use, plus tests for simultaneous exchanges, refreshes, wrong/missing verifier, plain-method rejection, client/redirect mismatch, expiry, revocation and membership removal.
+
+**Scope of review:** Static review of the pinned app classes, exact composer.lock package versions and the exact League grant source. No live OAuth server, browser consent flow, provider connection or concurrent request test was run. Social provider callback/state, scope-grant verification, revocation and token/log redaction remain open.
