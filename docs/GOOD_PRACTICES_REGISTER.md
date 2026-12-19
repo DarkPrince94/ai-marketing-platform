@@ -188,3 +188,12 @@ If there is no clear benefit or trigger, defer it.
 
 
 - **GP-036 clarification (2026-12-19):** Prefer database-level composite tenant foreign keys/unique constraints for cross-tenant relationships where the database supports them; keep application-layer tenant-scoped lookups as defence in depth. Separate foreign keys prove that both rows exist, not that they belong to the same tenant. TryPost's reviewed post/account migrations use separate FKs, while normal creation actions enforce workspace matching.
+
+
+## 22. Preserve client data when disconnecting integrations
+
+| ID | Practice | Purpose / use | Apply when | Avoid / defer when | Priority | Decision |
+|---|---|---|---|---|---|---|
+| GP-038 | Disconnect integrations without deleting client-owned content or history | Revoking an external account should stop future access/publishing without destroying drafts, approved posts, media, analytics history or audit evidence. Separate credential revocation from content retention and permanent deletion. | Multi-client platforms, social/account integrations, cloud drives and other revocable connectors. Pause or safely cancel queued work, revoke tokens, retain content and show connection state; provide a separately confirmed scoped purge/export process when deletion is required. | Do not retain data forever against a user's valid deletion request or legal/platform retention requirement; define retention and deletion rules explicitly. Do not cascade-delete business records merely because an external connection is removed. | Essential for client data ownership | Adopted in principle |
+
+- **2026-12-19:** GP-038 added after finding that TryPost's current main-branch guidance documents channel disconnect deleting all posts and media associated with that account. This is an intentional TryPost behavior, not a demonstrated vulnerability; it does not fit our client-data-retention requirement.
