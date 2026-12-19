@@ -1048,3 +1048,34 @@ Meta's GrantedPermissions service records provider-reported statuses. However, w
 Facebook and Instagram callback exception handlers log exception messages and full stack traces. No actual token exposure was demonstrated, but this creates a path where provider details or secrets could enter logs; use structured redaction and test it. PendingConnection stores token-bearing identity data in the server-side session and does not pass those tokens to the confirmation page. Verify production session storage, encryption, cookie security and expiry rather than assuming these settings from application code.
 
 **Assessment:** The connection flow has useful workspace and user-selection controls, but TryPost should not be adopted unchanged. The plaintext nested Facebook token, uncertain scope evidence, S256-only PKCE gap and potential concurrent OAuth replay race require remediation and tests. Static review only; no live OAuth or database test was performed.
+
+## 2026-12-20 — Further provider OAuth, credential and token lifecycle audit
+
+**Pinned source:** TryPost commit `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`. This is static source review only, not live OAuth or runtime security testing.
+
+### Credential storage
+
+- SocialAccount encrypts its dedicated `access_token` and `refresh_token` fields. Its `meta` field is a regular array cast.
+- **Facebook:** FacebookController stores the Facebook user access token in `meta.user_token`, which is not encrypted by the model cast. High-priority plaintext token storage issue.
+- **Mastodon:** MastodonController stores the instance-issued OAuth `client_secret` in `meta.client_secret`, also not encrypted by the model cast. High-priority plaintext secret storage issue.
+- **Bluesky:** BlueskyController applies Laravel `encrypt()` to the app password before putting it in meta. This is encrypted ciphertext, not the same plaintext defect, but it is better represented as a dedicated encrypted credential with explicit APP_KEY rotation, backup and deletion handling.
+
+### Scope verification
+
+SocialController::reportedScopes returns the requested consent list when a provider reports no scopes. ThreadsController's debug-token lookup falls back to that same list on failed/empty response. Meta's saved-request path also treats requested scopes as granted unless explicitly refused. Therefore the stored scopes array may contain assumed rather than verified permissions. Model scopes as verified, refused or unknown; do not treat unknown as confirmed consent. Verify capabilities with provider evidence where available and fail closed for sensitive operations where necessary.
+
+### Provider state and workspace
+
+Threads and Mastodon use random session-backed state values and compare them in callback; Socialite-based providers use its stateful flow. Bluesky authenticates with an app password rather than OAuth redirect. PendingConnection stores the chosen workspace and token-bearing identities in the server-side session, hides tokens from the confirmation page, and the callback/finish path rechecks manage-accounts permission. Production session-store/cookie/HTTPS/session-rotation configuration and concurrent-tab behaviour remain to be verified.
+
+### Logs
+
+Raw provider response bodies are logged in YouTube channel lookup, LinkedIn organisation lookup, Mastodon app registration/token exchange, Bluesky authentication and Threads profile lookup. Threads token-exchange responses are passed through TokenRedactor, but that redactor is regex-based and does not cover every provider format; the Threads profile response remains raw. Callback handlers also log selected exception messages/traces. Replace raw bodies and traces with allowlisted status/error fields, structured redaction and tests using fake tokens, refresh tokens, client secrets and app passwords.
+
+### Token lifecycle positives and caveats
+
+SocialAccount access/refresh tokens use encrypted casts. RefreshSocialToken is unique per account. ConnectionVerifier uses a per-account refresh lock longer than its provider request timeout, reloads account state after lock contention and handles some concurrent single-use refresh-token races by checking the latest stored access token. It also refuses to overwrite a current token with a blank refresh response. RevokeGoogleGrant is encrypted as a queued job, delayed, checks whether a Google connection is pending, and avoids revoking a Google grant while another eligible YouTube/Google Business channel still uses it.
+
+YouTube has active-user checks and a 28-day stored-data retention/verification flow. However, the repository's AGENTS guidance states the publish path does not yet enforce the active-user rule, even though verification and analytics do. Recheck the pinned code and current provider policy before enabling YouTube.
+
+**Assessment:** Provider connection handling has several useful safeguards, but credential storage and scope evidence are not consistent enough for unchanged adoption. The high-priority blockers now include the Facebook and Mastodon plaintext metadata secrets, assumed scope grants and raw provider error logging, in addition to OAuth grant and approval issues already recorded. No live provider connection, credential use, payment or publishing occurred.
