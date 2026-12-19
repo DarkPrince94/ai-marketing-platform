@@ -938,3 +938,17 @@ The inspected TryPost schema gives `posts.workspace_id` a foreign key to `worksp
 TryPost's current main-branch `AGENTS.md` documents that `SocialController@disconnect` deletes all posts associated with the disconnected social account (draft, scheduled, pending approval, failed, sent and imported), along with their media. The operation is quiet and does not emit one deletion webhook/notification per post. Analytics publications remain but are unlinked; YouTube has additional policy-driven data purge and Google grant revocation behavior. This is an intentional product choice, not a demonstrated security flaw.
 
 **Fit assessment:** do not copy this disconnect behavior into our product. A client disconnecting Facebook/Instagram should revoke credentials, stop new publishing and pause/reconcile queued work, but preserve the client's drafts, approved content, post history, media and audit trail. Permanent deletion should be a separate explicit action with clear scope and retention/export rules. This evidence comes from current main-branch repository guidance and must be rechecked against the exact pinned candidate commit before adoption.
+
+
+### Later source snapshot: API controllers and provider-specific jobs
+
+Expanded static review against TryPost commit `4e5b8d67ee44747e13cd9968136c0b3cd7929b59` (created 2026-12-18 21:42 UTC), later than the initial snapshot `62ab4149d6708821ec16e37d2baa515d44cec679`:
+
+- REST routes use `auth:api`, `workspace.token` and API throttling. Signed uploads use a separate signed/throttled route.
+- `LoadWorkspaceFromToken` derives workspace from the access-token record, checks expiry and current membership, distinguishes personal API keys from MCP grants, and checks the corresponding permission. It does not rely on a mutable current-workspace selector.
+- Reviewed post, approval, queue, analytics, repurpose, API-key, webhook, label, signature, idea, stage and channel controller paths consistently use workspace relationships, policy/FormRequest checks or workspace-bound domain actions. Cross-workspace post access is denied as not found by PostPolicy. Queue moves query the post by the channel's workspace and account ID before updating it.
+- Signed upload callback binds the workspace through the signed URL, atomically claims a one-use cache token, rejects replay and stores the upload under that workspace in a transaction.
+- Sample provider jobs (TikTok public video-ID resolution, Facebook Reel covers, YouTube thumbnails, token refresh and workspace connection verification) reload/check relevant post/account state, use bounded retries or warnings, and avoid treating an optional post-publish cover failure as a failed publication.
+- The core publishing job still does not enforce an immutable approved-content version at the final provider boundary; recurrence remains a known approval bypass. The separate posts.workspace_id and social_accounts foreign keys still do not prove that a post's social account belongs to the same workspace.
+
+**Assessment:** the reviewed API and sampled background-job architecture has several strong tenant-safety patterns. No cross-tenant exploit was demonstrated in these reviewed paths. This is a broad sample, not a complete audit of every API controller, provider job, migration or race condition. Findings are pinned to the stated later commit; recheck the exact candidate revision before adoption. No install, runtime tests or source modifications.
