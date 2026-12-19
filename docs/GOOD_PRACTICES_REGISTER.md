@@ -207,3 +207,10 @@ If there is no clear benefit or trigger, defer it.
 - **GP-038:** Webhook delivery can include post content and related client metadata. Treat endpoint setup as an explicit data-sharing permission, disclose payload fields and retain a clear revoke/disable path.
 
 These are source-review observations and design guidance, not claims that our platform has implemented or tested the controls.
+
+## 2026-12-20 — OAuth source-review clarification
+
+- **GP-025 / GP-037 clarification:** A sequential replay rejection does not prove one-time credential safety under concurrency. In the inspected League OAuth2 Server 9.4.0 grant flow, authorization-code and refresh-token revocation checks occur before later revocation/consumption steps. Treat this as a potential time-of-check/time-of-use race until atomic consumption is demonstrated. Require a conditional one-time claim or equivalent serialisation and tests with simultaneous requests.
+- **GP-037 clarification:** Requiring PKCE for public clients is not enough if the server accepts the `plain` method. Require `S256` only, reject missing or plain methods, and test downgrade attempts. Continue to bind tokens to the explicit workspace selected during consent and recheck membership when exchanging or refreshing.
+
+These clarifications are based on static source inspection of TryPost's pinned dependency versions. No concurrent runtime test was performed.
