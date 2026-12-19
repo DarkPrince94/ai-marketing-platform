@@ -1026,3 +1026,25 @@ League 9.4.0 checks authorization-code expiry, revocation, client binding and re
 The custom workspace binding is useful, but it does not close the dependency-level one-time credential race. Before adoption, require an atomic consume/compare-and-set or suitable lock around code and refresh-token use, plus tests for simultaneous exchanges, refreshes, wrong/missing verifier, plain-method rejection, client/redirect mismatch, expiry, revocation and membership removal.
 
 **Scope of review:** Static review of the pinned app classes, exact composer.lock package versions and the exact League grant source. No live OAuth server, browser consent flow, provider connection or concurrent request test was run. Social provider callback/state, scope-grant verification, revocation and token/log redaction remain open.
+
+## 2026-12-20 — Social-provider OAuth and credential storage review
+
+**Pinned TryPost source:** `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`.
+
+### Positive controls observed
+
+The shared social connection flow requires account-management permission, records the selected workspace/platform/reconnect target/requested scopes in a server-side pending-connection session, and rechecks workspace permission during callback and final confirmation. The confirmation step presents provider-returned identities and validates the selected identity keys against those offered; already-connected identities are blocked except for the reconnect target. The pending identity-selection stage expires after 15 minutes. SocialAccount::connectIdentity protects identity matching and connection persistence with a lock/transaction. Main SocialAccount `access_token` and `refresh_token` attributes use Laravel's encrypted cast and are hidden from JSON serialization.
+
+### High-priority finding: nested Facebook token is not encrypted
+
+FacebookController stores the Facebook user access token under `meta.user_token`. SocialAccount defines `meta` as a regular array cast and hides it from JSON output, but it does not encrypt it. Therefore the user token is stored in ordinary JSON database data (unless an external encryption layer exists; none was established in this source review). The page token stored in the dedicated `access_token` field is encrypted, but the additional user token is not. This is a high-priority credential-storage blocker. Use a dedicated encrypted field or an authenticated encrypted credential structure and audit every nested provider credential, backup and log path.
+
+### Scope evidence is not always verified
+
+Meta's GrantedPermissions service records provider-reported statuses. However, with a saved requested-scope snapshot, it treats requested scopes as granted unless the provider explicitly reports them as declined or expired. A failed permission lookup or an absent scope can therefore remain presumed granted. The generic SocialController also falls back to requested scopes when the provider supplies no granted-scope list. This is an intentional tolerance for providers that omit scope data, but it must not be mistaken for proof of consent. Our platform should distinguish verified, refused and unknown scopes and avoid marking unknown as verified permission.
+
+### Logging and session handling
+
+Facebook and Instagram callback exception handlers log exception messages and full stack traces. No actual token exposure was demonstrated, but this creates a path where provider details or secrets could enter logs; use structured redaction and test it. PendingConnection stores token-bearing identity data in the server-side session and does not pass those tokens to the confirmation page. Verify production session storage, encryption, cookie security and expiry rather than assuming these settings from application code.
+
+**Assessment:** The connection flow has useful workspace and user-selection controls, but TryPost should not be adopted unchanged. The plaintext nested Facebook token, uncertain scope evidence, S256-only PKCE gap and potential concurrent OAuth replay race require remediation and tests. Static review only; no live OAuth or database test was performed.
