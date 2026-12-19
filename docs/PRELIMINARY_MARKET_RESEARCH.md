@@ -1110,3 +1110,16 @@ The selected instance is persisted and subsequently used by MastodonPublisher, C
 SafeHttpFetcher already has a suitable guarded-request pattern: its middleware vets and pins resolved addresses and can disable or revalidate redirects. Reuse that for the actual HTTP request, not just a preliminary check. Keep private-network opt-in disabled by default.
 
 **Assessment:** High-priority source-level SSRF risk; no exploit was demonstrated and no internal endpoint was accessed. Resolve before enabling Mastodon for untrusted workspace users or deployments with sensitive internal networks.
+
+## 2026-12-20 — API token, webhook and Telegram review
+
+**Pinned source:** TryPost commit `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`. Static source review only; no API request, live token or Telegram webhook was used.
+
+- `LoadWorkspaceFromToken` resolves workspace from the token's stored workspace_id, checks token expiry and current membership, distinguishes personal API tokens from MCP grants, requires `mcp:use` for MCP and `manageTeam` for personal API access. It does not use the mutable current-workspace selector. This is a good shared API boundary.
+- API key list/create/revoke operations require manageTeam and are scoped to the requesting user and token-bound workspace. Plain token is returned only on creation. Optional expiry can still be omitted; our design should default to finite expiry and least privilege.
+- BalanceController has no separate manageBilling policy check, but API middleware requires manageTeam. TryPost's AGENTS guidance explicitly describes GET /api/balance as a read-only endpoint for workspace admins; top-up remains restricted to the web owner flow. This is documented intent, not a new vulnerability. Financial-data audience should be explicit in our platform.
+- WebhookPolicy requires manageWebhooks and workspace match. Controller checks foreign-workspace IDs and returns 404; replay checks that the log belongs to the webhook. Webhook signing_secret uses an encrypted cast and is hidden by default; authorised create/show/rotate actions intentionally reveal it.
+- Signed upload callback is signed and throttled; the capability is workspace-bound, short-lived and single-use as recorded earlier.
+- Telegram webhook is hosted on the configured webhook domain and checks the exact secret header with constant-time comparison. Connect codes are signed, carry workspace identity and are consumed once with a 15-minute cache expiry. Reconnect target lookup is scoped to that workspace. Avatar download uses the guarded upload helper.
+
+No new cross-workspace issue was demonstrated in these paths. The audit remains partial; provider publisher side effects, remaining API actions and scheduled/background data retention still need review.
