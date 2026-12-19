@@ -727,3 +727,14 @@ Initial documentation files were created on the default branch and fetched back 
 - **SSRF design:** SafeHttpFetcher permits only HTTP(S), validates host resolution to global unicast addresses, pins vetted DNS answers to prevent rebinding, revalidates redirect hops for fetch flows, and limits body/time. Outgoing webhook requests disable redirects. Operator config can intentionally permit private network access; this should remain disabled in our default deployment and any exception should be documented and tightly controlled.
 - **Data disclosure:** webhook payloads can include post text, media URLs/metadata, workspace ID/name and social-account display data. Endpoint configuration is therefore a client data-sharing permission. Our product should explain event/payload scope at setup, show the destination clearly, and allow per-event minimisation.
 - **Remaining scope:** this was a focused review of representative API/domain paths, not a full route-by-route audit of every post-note, recurrence, repurpose, integration helper and provider endpoint. Do not claim full tenant isolation verified. No runtime tests or installation performed.
+
+
+## 2026-12-19 — Post notes, recurrence, ideas and repurpose endpoints
+
+- **Source snapshot:** TryPost `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`.
+- **Post notes:** API note routes authorize parent post visibility and workspace create permission; show/update/delete verify note belongs to the URL's post; update/delete use note policy. This closes a common nested-resource IDOR pattern in the reviewed paths.
+- **Recurrence API:** setting recurrence requires post update permission and publishDirectly permission, and validates that the post is scheduled. This protects who can configure recurrence, but does not fix the separate documented per-occurrence approval bypass in ScheduleNextOccurrence.
+- **Repurpose API:** list/create/show/update/activate/pause/resume/disable/delete/items routes use RepurposePolicy; policy returns 404 for another workspace and requires manageRepurposes. Data creation is passed the active workspace. Reviewed API boundary is sound.
+- **Ideas and stages:** IdeaPolicy checks current workspace and denies cross-workspace IDs as 404; move request authorizes update and validates destination stage/idea IDs against active workspace rules. Bulk delete acts through current workspace. Idea stages list through workspace relationship; update/delete use FormRequests/policies and domain actions.
+- **Analytics API:** workspace report and individual publication endpoints authorize view on active workspace; channel selection is resolved against workspace before account keys are used.
+- **Assessment:** no cross-workspace exploit was demonstrated in these sampled nested-resource and idea/repurpose routes. This strengthens confidence in the reviewed API patterns but still is not an exhaustive route audit or runtime penetration test.
