@@ -978,3 +978,12 @@ Initial documentation files were created on the default branch and fetched back 
 - **Next dependency:** establish whether the founder's business can meet Tech Provider verification requirements and whether the first client's Instagram is a Business/Creator account and the Facebook Page authoriser has CREATE_CONTENT. Do not request credentials or connect accounts yet.
 - No Meta app created, no permission requested, no OAuth or provider call performed, and no social account connected.
 - Research detail and official links recorded in `docs/PRELIMINARY_MARKET_RESEARCH.md`.
+
+
+### 2026-12-21 — TryPost Meta OAuth implementation cross-check
+
+- Reviewed the pinned TryPost Facebook, Instagram, Instagram-via-Facebook and shared Meta OAuth controllers plus its custom Instagram Socialite provider.
+- TryPost implements direct Instagram Login with `graph.instagram.com` and `instagram_business_basic` + `instagram_business_content_publish`; it also supports Instagram through Facebook Login and separate Facebook Page connection. The Meta Tech Providers official permission list confirms `instagram_business_content_publish` spelling.
+- This supports the view that TryPost is a useful technical reference for both Meta login routes, but does not demonstrate our app can obtain production permissions.
+- Existing blockers reconfirmed: Facebook's extra user token is plain metadata; Instagram/Facebook OAuth exception handlers log exception messages and traces. No live OAuth or provider request was made.
+- Detailed result appended to the research document. Tech Provider verification and Advanced Access remain multi-client launch dependencies.
