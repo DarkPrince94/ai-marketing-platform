@@ -139,7 +139,7 @@ At the final gate, recheck actor/membership/permission, workspace and resource c
 
 See `docs/APPROVAL_INVALIDATION_AND_FINAL_GATE_RULES.md` for the complete material-field catalogue, state lifecycle, concurrency rules and test obligations.
 
-## 5. First-client end-to-end workflow
+## 5. State-transition specification reference\n\nThe detailed allowed states, actors, guards, invalid transitions, concurrency rules and future publishing lifecycle are defined in `docs/WORKFLOW_STATE_TRANSITION_TABLES.md`. Treat that document as the workflow state-machine reference. Strategy, calendar and post approval remain separate; every command must pass current server-side authority and workspace checks.\n\n## 6. First-client end-to-end workflow
 
 | Step | Actor | Action | Output / control |
 |---|---|---|---|
