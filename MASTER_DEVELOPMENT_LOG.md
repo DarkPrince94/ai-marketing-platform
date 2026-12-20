@@ -965,3 +965,16 @@ Initial documentation files were created on the default branch and fetched back 
 - **Preliminary recommendation:** do not adopt a candidate unchanged. Keep TryPost as a reference; evaluate a focused custom business/strategy/content/approval layer separated from a narrowly scoped publishing adapter. This is not yet approved architecture.
 - **Validation gap:** no checkout/install/runtime test or end-to-end workflow has occurred. The next meaningful evidence step is a legitimate pinned checkout in an isolated environment, after checking licence text and environment prerequisites. Do not modify the founder's Mac or connect real social accounts without explicit approval.
 - **Status:** static source review is sufficiently advanced for preliminary suitability comparison, but not a complete audit. API-provider current requirements, exact first-client channel scope, legal review, installability and hardening effort remain open.
+
+
+### 2026-12-21 — Official Meta API feasibility check
+
+- Checked Meta's official Facebook Page Feed, Instagram API changelog, Tech Providers and App Review documentation.
+- Facebook Page publishing is supported through the Graph API. The current Page Feed reference lists Page access token plus `pages_manage_posts`, `pages_read_engagement`, `pages_show_list`, and the authorising person must have the Page's CREATE_CONTENT task. This is Page publishing, not personal-profile publishing.
+- Instagram Login is a supported route that does not require a linked Facebook Page and is intended for professional accounts. Meta's changelog and publishing references show a permission-name discrepancy (`instagram_business_content_publishing` vs `instagram_business_content_publish`). Do not implement from memory or secondary sources; verify exact current scope in Meta's current guide and App Dashboard before coding.
+- **Major SaaS gate:** Meta says business-created/claimed apps need Tech Provider verification to request listed business permissions for other businesses, unless the connecting user has a role on the app. Tech Provider verification is separate from App Review; Advanced Access is still required for listed permissions for non-role users. Relevant Facebook and Instagram publishing permissions are included.
+- App Review restricts unapproved permissions to app-role users; reviewers require a working app and demonstrated use. Thus owner/app-role testing may be possible before review, but it is not a substitute for approval to onboard unrelated clients.
+- No evidence found in the checked docs of a per-post API fee, but zero total operating cost is not established. Infrastructure, media hosting, domain, AI and operational costs remain separate. Tech Provider eligibility/approval and current quotas are unverified.
+- **Next dependency:** establish whether the founder's business can meet Tech Provider verification requirements and whether the first client's Instagram is a Business/Creator account and the Facebook Page authoriser has CREATE_CONTENT. Do not request credentials or connect accounts yet.
+- No Meta app created, no permission requested, no OAuth or provider call performed, and no social account connected.
+- Research detail and official links recorded in `docs/PRELIMINARY_MARKET_RESEARCH.md`.
