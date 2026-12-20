@@ -131,7 +131,7 @@ Although automated social integration is out of MVP, its future lifecycle must p
 
 ## 9. Backup, recovery and incident handling
 
-Before accepting real client data, document and test:
+The provisional first-pilot backup, RPO/RTO, restore cadence and incident objectives are defined in `docs/OPERATIONAL_SERVICE_OBJECTIVES_AND_INCIDENT_BASELINE.md`. These targets remain conditional on hosting evidence and founder approval.\n\nBefore accepting real client data, document and test:
 - What is backed up: database, media/object storage, configuration and required encryption-key material.
 - Backup encryption, access control and separation from production credentials.
 - Backup frequency and retention.
