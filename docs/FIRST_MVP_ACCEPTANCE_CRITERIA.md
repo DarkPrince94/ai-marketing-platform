@@ -315,3 +315,33 @@ See `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md` for the proposed policy
 - No automatic paid fallback or unapproved provider/model switch is possible.
 - Every fallback provider independently passes the same input and output gateways and provider approval checklist.
 - Manual workflow remains available during provider outage or quota exhaustion.
+
+
+### AI provider and generated-content baseline
+
+**AC-AI01 — AI remains disabled unless approved**
+- No AI provider, model, API key or local model runtime is active by default.
+- Each provider/model/task passes the provider approval checklist and explicit founder approval before activation.
+- Unknown or stale provider status blocks requests.
+
+**AC-AI02 — Data classes govern AI inputs**
+- C3 Restricted, C4 Secret, credentials and student/customer personal data are blocked from general-purpose AI providers.
+- C2 Confidential data is blocked from hosted AI until processor terms, retention, region/transfer review, client notice/authorisation and founder approval are recorded.
+- Hosted free-tier evaluation uses only expressly approved C0/public or synthetic data.
+
+**AC-AI03 — AI output is untrusted and cannot act**
+- AI output is labelled unverified draft until human review.
+- AI cannot approve, publish, schedule, send messages, change permissions or connect accounts.
+- Claims retain evidence provenance; unsupported claims are labelled assumption/unknown or omitted.
+
+**AC-AI04 — Cost and safe fallback**
+- Global AI kill switch and provider/model/task flags default off.
+- Current spend ceiling is $0; quota exhaustion stops the feature and preserves manual workflow.
+- No automatic paid fallback or unapproved provider switch is permitted.
+
+**AC-AI05 — Prompt injection and output validation**
+- Retrieved web, uploaded and social content is treated as untrusted input.
+- No model receives unrestricted tools, cross-workspace data or secrets.
+- Structured output is schema-validated; unexpected fields/actions are rejected.
+
+See `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`. These are proposed acceptance criteria, not completed implementation or tests.
