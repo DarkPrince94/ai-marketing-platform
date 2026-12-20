@@ -1239,3 +1239,16 @@ At pinned TryPost revision `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`:
 - No runtime or live provider testing was performed.
 
 Remaining audit: provider follow-up jobs and social-account mutation endpoints, then the final adaptation-versus-custom-core assessment.
+
+
+### 2026-12-21 — Provider follow-up jobs and analytics
+
+At pinned TryPost revision `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`:
+
+- TikTok delayed public-ID resolution reloads the post, checks that it still awaits an ID and that its account remains connected, then reconciles with TikTok. It uses a unique job, bounded timeout and duplicate-ID protection; transient failures do not trigger a second publish. Reusable pattern, with provider eligibility preflight still narrower than the main worker.
+- Repurpose polling checks active definitions and source-account connection, deduplicates source media, resolves destinations through the owning workspace, and applies PostApproval for scheduled output when the acting user requires approval. Useful pattern, but our AI content requires universal explicit approval regardless of author role.
+- Analytics publication sync re-queries the account at job execution, checks analytics inclusion, active app access and current history permission. Collectors check feature scopes; metrics collectors check post-insights permission. Per-account overlap locks, rate limits, revisioned sync state and bounded transient retries are useful patterns.
+- `BootstrapAccountAnalytics::failed()` logs the exception object; review under GP-052 to avoid provider details or secrets entering routine logs. This is a potential exposure path, not a demonstrated leak.
+- No live provider, OAuth, analytics or queue execution was performed.
+
+Remaining: final social-account mutation and tenant-integrity review, then consolidated suitability and adaptation estimate.
