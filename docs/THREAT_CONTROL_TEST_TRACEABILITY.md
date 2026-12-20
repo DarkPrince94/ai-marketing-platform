@@ -108,4 +108,4 @@ Before enabling any AI task, add tests for the platform-owned input/output gatew
 | Provider drift, stale terms or hidden paid failover | Provider registry with review date/status; feature flags and hard quota | Deny call; notify operator; manual fallback | Mark provider stale or exhaust quota and verify no call, no paid failover and no alternate provider bypass |
 | AI output attempts consequential action | No direct tools; application permissions and approval engine remain authoritative | Reject action-like output; audit the denied request | Verify model cannot approve, publish, connect account, alter membership or send messages |
 
-All these are **required future tests**, not tests already run. The detailed acceptance IDs are AC-AI01–AC-AI05. See `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`.
+All these are **required future tests**, not tests already run. The provider, cost and basic output requirements are AC-AI01–AC-AI05; the input/output gateway, authority-isolation and failover requirements are AC-AI06–AC-AI09. See `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`.
