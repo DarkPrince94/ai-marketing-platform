@@ -157,3 +157,8 @@ A provider is blocked if its terms, region, data use, retention, deletion or cos
 No classification engine, retention scheduler, deletion ledger, export system, provider register or legal document has been implemented. The periods are proposed defaults only. The founder and qualified legal adviser must approve the final policy before real client data is accepted. Tests are planned, not run.
 
 **Status:** Proposed design baseline; founder/legal review and implementation evidence pending.
+
+
+## AI processing and verification gateway
+
+The AI-specific policy is controlled by `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`. All AI inputs and generated outputs inherit the C0–C4 classification rules in this schedule. Before any provider request, a platform-owned gateway must authenticate the actor, enforce workspace/task permission, classify and minimise inputs, block prohibited data and check provider/model/task approval. A separate output gateway validates structured responses, screens for secrets and cross-workspace data, checks factual claims against authorised evidence and retains unverified-draft status. These controls do not replace provider processor/retention/transfer review and cannot undo a provider's permitted processing after transmission. No AI gateway has been implemented or tested.
