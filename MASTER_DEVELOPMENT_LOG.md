@@ -1184,3 +1184,13 @@ Initial documentation files were created on the default branch and fetched back 
 - **Important separation:** hierarchy, partnership status, read visibility, action permissions, workspace membership and marketing approval authority are distinct. Strategy/calendar approval is not individual-post approval; publishing requires approval of the exact content version and explicit permission.
 - **Open questions:** co-owner governance, sensitive-data visibility defaults, detailed permission vocabulary, notification rules and consolidated-dashboard aggregation remain unresolved.
 - **Status:** documentation recorded; design recommendations proposed, not implementation-approved. No code, schema, account connection, deployment or payment action performed.
+
+## 21 December 2026 — Completeness audit of be.eaze.ness hierarchy and partnership record
+
+- Rechecked `docs/BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md` against the earlier 30 November hierarchy discussion retrieved from prior project context.
+- Added previously under-recorded rules: initial owner-only setup; owner-created users; custom roles/responsibilities/permissions; explicit owner approval of suggested permissions; non-overridable owner authority; delegated promotion/demotion; subordinate visibility of superiors' names/designations only; permission-limited personnel detail; salary and employment-detail restrictions; name changes preserving historical attribution; and owner notifications for significant personnel, finance, product, sales and inventory changes.
+- Recorded phased rollout preference: owner-only initially, advanced hierarchy/delegation/notification features later.
+- Clarified historical wording tension: active partner status does not itself confer unrestricted owner powers; actions require individually defined authority under the owner's ultimate authority. Silent partner is read-only with owner-like viewing breadth subject to explicitly confidential/restricted information. This is a design reconciliation, not a legal determination.
+- Notification thresholds, co-owner governance, sensitive-data defaults, exact permission vocabulary and agreement/ownership-change handling remain unresolved.
+- **Verification:** document update committed and fetched back from GitHub; no application code, schema, permission implementation or live system changed.
+- **Status:** record completeness improved; design remains documentation-only and not implementation-approved.
