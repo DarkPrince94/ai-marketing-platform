@@ -306,7 +306,7 @@ Required negative tests before accepting real client data:
 - Secret leakage in logs, errors, exports, backups and repository history.
 - Backup restore, key loss/rotation and workspace deletion propagation.
 
-Static code review, configuration inspection and runtime testing are separate evidence categories. A test is not passed until its expected and actual result are recorded against a build/commit.
+Static code review, configuration inspection and runtime testing are separate evidence categories. A test is not passed until its expected and actual result are recorded against a build/commit.\n\nThe detailed threat-to-control-to-test matrix, evidence record requirements and release gates are maintained in `docs/THREAT_CONTROL_TEST_TRACEABILITY.md`. That matrix is the test-planning companion to this architecture; it does not claim tests have run or controls are implemented.
 
 ## 15. Proposed first-MVP security baseline
 
