@@ -139,3 +139,8 @@ See also:
 - `docs/FUTURE_TECHNOLOGY_AND_FEATURE_CANDIDATES.md`
 
 This section supersedes the older statement that the framework/database were entirely unevaluated. It remains a proposed recommendation, not founder-approved technology or permission to install or implement.
+
+
+## Product-first scope clarification — 21 December 2026
+
+The standalone AI Marketing Platform is built before adding users and management. The first-client MVP uses one minimal authenticated product operator and isolated client business workspaces. It does not require client accounts, team invitations, workspace membership administration, role builders, partnership statuses, organisational hierarchy, reporting lines or multi-business consolidated dashboards. The named client approver may approve through an external communication method; the operator records explicit approval evidence against the exact immutable post version. A client portal and multi-user management are later, separable capabilities. Workspace isolation, operator authentication, auditability and exact-version approval remain mandatory.
