@@ -987,3 +987,13 @@ Initial documentation files were created on the default branch and fetched back 
 - This supports the view that TryPost is a useful technical reference for both Meta login routes, but does not demonstrate our app can obtain production permissions.
 - Existing blockers reconfirmed: Facebook's extra user token is plain metadata; Instagram/Facebook OAuth exception handlers log exception messages and traces. No live OAuth or provider request was made.
 - Detailed result appended to the research document. Tech Provider verification and Advanced Access remain multi-client launch dependencies.
+
+
+### 2026-12-21 — Material correction: Meta retired Access Verification on 9 October 2026
+
+- Rechecked current Meta developer news and found the official announcement “Retiring Access Verification for Tech Provider Apps” dated 9 October 2026.
+- **Correction to earlier research:** separate Tech Provider Access Verification is no longer required in the Tech Provider onboarding flow. Previous log/research statements calling it a multi-client launch gate are superseded.
+- Requirements that remain: Business Verification before accessing other businesses' Meta data; App Review and Advanced Access for relevant permissions used by non-role users; Data Handling Questions, Platform Terms, Developer Policies, annual Data Use Checkup and any applicable Data Protection Assessment.
+- App classification now defaults to Direct Integrator; Tech Provider classification follows explicit upgrade or the app requesting advanced permissions. The current Tech Providers documentation page contains legacy Access Verification wording; use the dated retirement announcement and current App Dashboard for the latest process.
+- Updated the preliminary research document with the correction and revised feasibility assessment.
+- No Meta app, permission request, OAuth connection or account connection was created/performed. Business verification status of the founder's business remains unknown.
