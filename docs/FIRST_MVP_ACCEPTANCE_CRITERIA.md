@@ -1,0 +1,251 @@
+# First MVP Acceptance Criteria
+
+**Status:** Proposed testable requirements — not approved for implementation  
+**Date:** 21 December 2026  
+**Related documents:** `docs/ARCHITECTURE_OPTIONS_AND_MVP.md`, `docs/DOMAIN_MODEL_AND_WORKFLOW.md`, `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`
+
+This document defines observable outcomes that must be true before the first-client MVP can be called usable. It is framework-neutral and does not imply that any feature has been built or tested.
+
+## 1. Release boundary
+
+The first-client MVP supports one isolated workspace for The SJ Academy, with a foundation that can support additional workspaces without redesigning tenant boundaries.
+
+Included:
+- Platform owner creates a workspace and invites its client owner.
+- Client supplies and confirms business information.
+- Operator records dated public research and evidence.
+- Operator maintains a basic brand library.
+- Operator proposes strategy and calendar for separate client decisions.
+- Operator creates versioned content drafts.
+- Client reviews and approves or requests changes to each exact post version.
+- Operator manually hands off approved content for native-platform publishing.
+- Client/operator records publication status with clear provenance.
+- Basic reports distinguish workflow records from measured performance.
+
+Excluded:
+- Social OAuth, automated publishing and automated scheduling.
+- Automatic retries, recurring publishing and autonomous agents.
+- Paid AI/model inference or any service requiring payment/billing activation.
+- Billing, subscriptions, public API/MCP, webhooks and complex role builder.
+- Advanced analytics or unsupported attribution.
+
+## 2. Acceptance criteria by journey
+
+### A. Workspace creation and access
+
+**AC-W01 — Create an isolated workspace**
+- Given an authorised platform owner, when they create a workspace with valid minimum details, then a new workspace is created with a unique identity and no client content from another workspace.
+- The initial client owner is invited to that workspace only.
+- The creation event and actor are recorded.
+
+**AC-W02 — Workspace membership controls access**
+- A user can access a workspace only with an active membership and appropriate permission.
+- Removing membership prevents subsequent requests from reading or changing that workspace's protected data.
+- A stale browser tab, guessed record ID or direct API request cannot bypass the check.
+
+**AC-W03 — Multiple workspace memberships**
+- A user who belongs to two workspaces can switch between them.
+- Each screen, search result, notification, media preview and report shows only data belonging to the active and authorised workspace.
+- A workspace switch does not change or weaken server-side authorisation.
+
+**AC-W04 — Platform support access is explicit**
+- Platform administration does not silently grant access to private client content.
+- Any support access is purpose-specific, scoped and recorded in the audit trail.
+
+### B. Business onboarding and evidence
+
+**AC-B01 — Unknown facts remain unknown**
+- A blank or unconfirmed field is displayed as missing/not supplied.
+- The system does not invent fees, results, testimonials, student numbers, credentials, service details or other business claims.
+
+**AC-B02 — Confirmed facts show provenance**
+- A business fact can be labelled client-confirmed and linked to who confirmed it and when.
+- A public observation records its source URL and capture date.
+- An assumption or recommendation is not displayed as a verified fact.
+
+**AC-B03 — Corrected facts preserve history**
+- When a confirmed fact is materially corrected, the new value and actor/time are recorded.
+- Where the old value has already been used in content or strategy, the operator can identify affected work where feasible.
+
+**AC-B04 — Research is tenant-scoped**
+- Evidence, competitor notes, source links and research observations cannot be viewed or searched from another workspace.
+
+### C. Brand library
+
+**AC-L01 — Assets have ownership and context**
+- An uploaded brand asset belongs to one workspace.
+- The asset can have a name, description, intended use and approval/confirmation status.
+- A user from another workspace cannot retrieve it by guessing its ID or file URL.
+
+**AC-L02 — Replaced media does not silently change an approved post**
+- If media is replaced or modified, the post version's media identity/hash no longer matches the approved snapshot.
+- The old approval cannot be used for handoff.
+
+### D. Strategy and calendar
+
+**AC-S01 — Strategy decisions are separate**
+- A strategy can be submitted for review, approved or returned for changes.
+- The decision records reviewer, time, version and comment where applicable.
+- Strategy approval does not approve a calendar or any post.
+
+**AC-C01 — Calendar decisions are separate**
+- A calendar can be submitted, approved or returned for changes.
+- The decision records reviewer, time, version and comment where applicable.
+- Calendar approval does not approve an individual post.
+
+**AC-C02 — Calendar can be used without drag-and-drop**
+- Calendar items can be inspected and managed through a list or agenda view.
+- Core planning actions are keyboard accessible.
+
+### E. Content and approval
+
+**AC-P01 — Content edits create a new version**
+- A material edit to caption, channel variant, media, destination or planned time creates a new version or otherwise invalidates the old approval.
+- Earlier versions and decisions remain inspectable.
+
+**AC-P02 — Client sees the exact approval candidate**
+- The review screen shows the exact caption, channel, destination, media and planned time/timezone being approved.
+- The reviewer can inspect the attached media itself, not only its filename.
+
+**AC-P03 — Approval binds to immutable content**
+- An approval identifies one immutable content version and a deterministic snapshot/hash.
+- Changing any material bound value causes the handoff check to fail until the new version is approved.
+
+**AC-P04 — Approval is an explicit action**
+- No post becomes approved because a strategy or calendar was approved.
+- No post becomes approved through opening, previewing, commenting, editing, bulk selection or a notification click.
+- Approval is recorded with the authorised reviewer and timestamp.
+
+**AC-P05 — Permission is enforced beyond the interface**
+- A contributor without approval permission cannot approve by calling a direct route/API or manipulating client-side controls.
+- Operator accounts cannot approve client posts unless separately and explicitly authorised.
+
+**AC-P06 — Request changes creates an actionable review loop**
+- A reviewer can request changes with a comment.
+- The post returns to an editable/revision state.
+- The operator can create a new version and resubmit it.
+- The prior approval, if any, does not carry forward to the changed version.
+
+### F. Manual publishing handoff
+
+**AC-H01 — Only an approved exact version can be handed off**
+- Handoff rechecks membership, permission, workspace ownership, version integrity and approval.
+- A draft, rejected version, changed version or cross-workspace destination is blocked.
+
+**AC-H02 — Handoff is not represented as publication**
+- Completing handoff records that approved material was passed to a person.
+- The UI does not claim the platform published the content.
+
+**AC-H03 — Publication confirmation shows its source**
+- A public URL may be recorded as a publication reference.
+- A client/operator statement without independent public verification is labelled self-reported, with actor and time.
+- The platform does not label a self-report as independently verified.
+
+**AC-H04 — No automated provider access in MVP**
+- No social account credentials, access tokens or provider OAuth grants are required to use the MVP.
+- No automated publishing or scheduling operation is available.
+
+### G. Reporting
+
+**AC-R01 — Reports separate four kinds of information**
+- Workflow counts (drafts, approvals, revisions and handoffs).
+- Confirmed publication records.
+- Performance observations with source and measurement time.
+- Interpretation and recommendations, clearly labelled as derived.
+
+**AC-R02 — Missing metrics are not fabricated**
+- If reliable reach, impressions, engagement, follower or conversion data is unavailable, the report says unavailable/not supplied.
+- It does not show invented values or imply that handoff equals publication.
+
+**AC-R03 — Reports are tenant-scoped**
+- A user can access only reports for workspaces they are authorised to view.
+- Export, if later included, follows the same ownership and permission rules.
+
+### H. Usability, accessibility and resilience
+
+**AC-U01 — Client review works on a phone**
+- Client can open a post, inspect text and media, read planned destination/time, request changes and approve without horizontal scrolling at a narrow mobile viewport.
+- Important controls remain visible and clearly labelled.
+
+**AC-U02 — Keyboard access**
+- Core navigation, forms, review decisions and calendar list actions can be completed using a keyboard.
+- Focus is visible and moves in a predictable order.
+
+**AC-U03 — Status is not colour-only**
+- Draft, pending review, changes requested, approved, handed off and confirmed states have text labels or accessible names in addition to visual styling.
+
+**AC-U04 — Dates and times are unambiguous**
+- Planned date, time and timezone are shown clearly.
+- The stored and displayed timezone behaviour is consistent and testable.
+
+**AC-U05 — Errors do not silently lose work**
+- A failed save or upload is clearly reported.
+- The user can retry safely without creating duplicate content versions or duplicate actions.
+- A user is not shown a success state until the server confirms the operation.
+
+**AC-U06 — Empty states are honest**
+- Empty research, calendar, content and report screens explain what is missing and what can be done next.
+- No sample data is presented as real client data.
+
+## 3. Security and tenant-isolation test matrix
+
+These are release-blocking test categories, not optional polish.
+
+| Test area | Required negative test |
+|---|---|
+| Workspace records | User from workspace A requests workspace B record by changing ID; access is denied |
+| Search | Search from A cannot return B names, snippets or counts |
+| Media | User from A cannot preview/download B media, including through guessed or stale URLs |
+| Membership | Revoked member cannot continue through stale session or direct request |
+| Role permissions | Contributor cannot perform owner-only membership or approval action |
+| Approval | Direct request cannot approve an unauthorised or stale content version |
+| Handoff | Unapproved, modified or cross-workspace content cannot be handed off |
+| Audit | User cannot alter or erase audit entries through normal client operations |
+| Export | Export contains only authorised workspace data |
+| Notifications | Notification content and links do not reveal another tenant's information |
+
+Security tests must cover server-side routes and data access, not only visible UI controls. Add database-level tenant integrity checks where the selected schema supports them.
+
+## 4. Test evidence required
+
+Before calling a criterion passed, record:
+- Criterion ID.
+- Test environment and build/commit.
+- Preconditions and test account roles.
+- Exact steps or automated test name.
+- Expected result.
+- Actual result.
+- Evidence reference (test output, screenshot or log excerpt with secrets removed).
+- Status: Not run, Passed, Failed, Blocked or Not applicable.
+- Date and tester.
+
+Do not mark a test passed because the code appears to contain a check. A static review can be recorded as reviewed, but it is not runtime verification.
+
+## 5. Release gates
+
+The MVP must not be declared ready for real client data until all applicable gates pass:
+
+1. **Product gate:** user approves the first-release scope, roles and open UX decisions.
+2. **Tenant gate:** cross-workspace isolation tests pass for records, search, media, reports and exports.
+3. **Approval gate:** exact-version approval and handoff checks pass, including direct-route negative tests.
+4. **Evidence gate:** claims retain provenance and unsupported business facts cannot be presented as verified.
+5. **Data gate:** export, retention, deletion, backup and recovery behaviour are documented and tested.
+6. **Accessibility gate:** core client review tasks pass keyboard and mobile checks.
+7. **Operations gate:** runtime components, secrets, logs, monitoring and restore/recovery are understood.
+8. **Cost gate:** every required runtime and inference component has a documented no-payment route within quotas; no payment card or billing activation is assumed.
+9. **Licence gate:** all selected dependencies and any reused source are reviewed for commercial use and copyleft obligations.
+10. **Client gate:** The SJ Academy confirms business facts, brand assets, approver identities and the manual handoff process.
+
+Automated social publishing has its own later gate and is not part of this MVP release.
+
+## 6. Decisions still requiring user approval
+
+- Whether only the client owner can approve posts initially (recommended safe default), or selected contributors may also approve.
+- Whether operator and client may both record publication confirmation, with provenance shown (recommended), or client confirmation is mandatory.
+- Whether downloadable reports are needed in the first release (recommended: defer until access/export controls are designed).
+- Whether English-only launch is acceptable while preparing for later Urdu/RTL support (recommended: confirm language scope before UI implementation).
+- Which no-cost invitation/notification route is acceptable after privacy and reliability checks.
+
+## 7. Current implementation status
+
+All criteria above are proposed. No application screens, routes, database, authentication, approval engine, media storage, reports, tests or integrations have been implemented by creating this document. No criterion has passed runtime testing.
