@@ -1340,3 +1340,23 @@ Initial documentation files were created on the default branch and fetched back 
 - `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — marks design coverage addressed while retaining founder approval and runtime proof as pending.
 
 **Status:** Documentation only. No host, backup/monitoring provider or support service selected; no backup, restore, monitoring or incident exercise performed. Founder must approve targets and support expectations.
+
+
+### 2026-12-21 — data classification and retention schedule
+
+**Purpose:** Define sensitivity levels, handling rules, retention triggers, disposal, legal/security holds, backup interactions and third-party processing controls.
+
+**Created:** `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md`.
+
+**Classification:** C0 Public, C1 Internal, C2 Confidential, C3 Restricted, C4 Secret. Combined records inherit the strictest class. The SJ Academy marketing MVP expressly excludes routine student/customer personal data; it is not a student information system, HR system, payroll system or general CRM.
+
+**Provisional retention defaults:** Category-specific periods include 30-day closure deletion for eligible active content, 24-month approval/audit/handoff and membership history proposals, 90-day support/security diagnostic windows, seven-day export link and rolling backup assumptions, and a 90-day optional telemetry ceiling. All are unapproved design defaults subject to legal and founder review. The schedule explicitly avoids claiming legal compliance and requires qualified review of applicable Pakistan/other jurisdiction obligations.
+
+**Supporting documents updated:**
+- `docs/CLIENT_DATA_LIFECYCLE_AND_RECOVERY.md` — links and aligns retention policy.
+- `docs/SECURITY_AND_PRIVACY_ARCHITECTURE.md` — adds classification dependency.
+- `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md` — adds classification, retention, deletion-ledger, hold and processor-register requirements.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — adds classification, deletion, secret exclusion and restore reconciliation tests.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — marks design coverage addressed; legal/founder approval and implementation remain pending.
+
+**Status:** Documentation only. No retention engine, deletion ledger, export, provider register, legal policy or automated deletion has been implemented or tested.
