@@ -346,3 +346,15 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** Business onboarding, website/social research, competitor analysis, strategy creation, AI-assisted content generation and performance reporting.
 
 **Current example:** The SJ Academy workflow must not invent fees, student numbers, outcomes, testimonials, credentials or other business claims. Public profile observations and client-confirmed information remain distinguishable in the evidence library.
+
+
+
+## GP-061 — Tailor each role's interface without relying on the interface for security
+
+**Problem:** Combining platform administration, operator production tools and client approvals in one interface creates confusion and can expose more client information than a role needs. Hiding a button or menu item is not an access-control mechanism.
+
+**Practice:** Design distinct role-oriented navigation and task views for platform administrators, assigned operators and client users. Keep the active workspace visible. Enforce membership, tenant ownership and action permissions on every server-side read and write, regardless of which screen or route initiated the request. Keep sensitive support access explicit and audited. Make client review mobile-friendly and accessible, and make approval screens show the exact content version, media, destination and planned time being approved.
+
+**When to apply:** UX architecture, multi-tenant navigation, client portals, approval workflows and permission-sensitive screens.
+
+**Current example:** The first-client design separates platform overview/workspace administration from the marketing operator workbench and the client review portal. The screen map is in `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`. Client review must work on mobile; role-specific menus do not replace tenant and permission checks.
