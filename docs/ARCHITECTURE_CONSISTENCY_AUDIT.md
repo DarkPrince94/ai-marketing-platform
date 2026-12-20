@@ -100,3 +100,62 @@ The audit did not resolve these because evidence or founder policy is still requ
 - This audit establishes internal document consistency only to the extent of the reviewed text. It does not certify completeness, security or production readiness.
 
 **Next review:** Founder review followed by independent Claude review. Reconcile Claude's findings against the recorded requirements and evidence; do not accept recommendations automatically.
+
+
+## 6. Second consistency pass — completed design-gap package (21 December 2026)
+
+The original consistency review above predates the completion of the 12 design gaps. The following documents have now been created or updated and must be included in the independent whole-package review:
+
+- `docs/ACTION_LEVEL_PERMISSION_CATALOGUE.md`
+- `docs/APPROVAL_INVALIDATION_AND_FINAL_GATE_RULES.md`
+- `docs/WORKFLOW_STATE_TRANSITION_TABLES.md`
+- `docs/THREAT_CONTROL_TEST_TRACEABILITY.md`
+- `docs/OPERATIONAL_SERVICE_OBJECTIVES_AND_INCIDENT_BASELINE.md`
+- `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md`
+- `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`
+- `docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md`
+- `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md`
+- `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md`
+- `docs/FOUNDER_DECISION_REGISTER.md`
+- `docs/EVIDENCE_FRESHNESS_AND_REVALIDATION_REGISTER.md`
+- Updated `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md`, `docs/GOOD_PRACTICES_REGISTER.md` and `MASTER_DEVELOPMENT_LOG.md`.
+
+### 6.1 Gap coverage status
+
+| Gap | Design/documentation outcome | Remaining status |
+|---|---|---|
+| 1. Action-level permissions | Action-level permission catalogue and role matrix | Founder approval, implementation and tests pending |
+| 2. Approval invalidation | Material-change rules and exact final handoff checks | Implementation and concurrency tests pending |
+| 3. Workflow state transitions | Explicit lifecycle/state-transition tables | Implementation and transition tests pending |
+| 4. Threat/control/test traceability | 22 threat scenarios mapped to controls and tests | Security implementation, test execution and penetration testing pending |
+| 5. Operational objectives | Provisional RPO/RTO, backup, incident and hosting gates | Founder decisions, host selection and restore evidence pending |
+| 6. Data classification/retention | C0–C4 classification and provisional retention schedule | Legal/founder approval and implementation pending |
+| 7. AI/provider gate | Provider/data/cost gate plus platform-owned input/output verification gateway | No provider approved; no gateway implemented |
+| 8. Social-provider readiness | Six-platform official API eligibility matrix and release checks | No apps/accounts connected; eligibility and integration remain unapproved |
+| 9. Accessibility/usability | WCAG 2.2 AA proposed target and task-based test plan | Founder target confirmation, UI and testing pending |
+| 10. Deployment/release | Provider-neutral release, migration, smoke-test and rollback runbook | Host selection and deployment/restore exercises pending |
+| 11. Founder decisions | Consolidated 36-item decision register | Decisions remain pending/deferred/external until explicit approval |
+| 12. Evidence freshness | Nine freshness classes and 18-item evidence index | Manual revalidation required; no automated monitoring |
+
+### 6.2 Cross-document controls now made explicit
+
+- AI input eligibility is checked before transmission; output is independently validated afterwards. This does not override provider terms or undo provider-side processing.
+- Social support is capability-specific by provider, account type, permission, access tier and media format; unknown capability remains unavailable.
+- Accessibility target and tests are explicit; no WCAG conformance claim is made.
+- Deployment is gated by environment separation, reviewed immutable release artifacts, migration safety, backup/restore, smoke tests and rollback evidence.
+- Founder decisions, external validation and fixed hardlocks are separated in one register.
+- Volatile evidence has a dated source, status and revalidation trigger; no automated evidence monitoring is claimed.
+
+### 6.3 Issues deliberately left unresolved
+
+1. Meta Instagram permission-name and Tech Provider verification-process conflicts require confirmation in the live Meta developer dashboard/support.
+2. Hosting and production storage remain unselected because the no-payment, persistence, backup and restore requirements must all be met.
+3. Pakistan and other applicable privacy/contractual obligations, retention periods and cross-border processing require qualified legal review.
+4. Stack, local setup, WCAG target, English/Urdu launch scope, role/approval defaults and operational ownership remain founder decisions.
+5. AI provider/model and all social integrations remain disabled/unapproved.
+6. Current provider, framework, pricing and quota research is a dated snapshot and must be revalidated at the point of use.
+
+### 6.4 Overall second-pass conclusion
+
+The 12 identified documentation gaps now have explicit design records and traceability/acceptance links. This means **documentation coverage is complete for this gap list**, not that the product is fully specified, founder-approved, implemented, tested, legally reviewed, secure or production-ready. The next substantive review is Claude's independent whole-package audit. Do not start implementation until that audit is reconciled and the founder explicitly approves the next phase.
+
