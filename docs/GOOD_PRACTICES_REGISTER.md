@@ -495,3 +495,28 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **Evidence:** `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md`, `docs/CLIENT_DATA_LIFECYCLE_AND_RECOVERY.md`, `docs/SECURITY_AND_PRIVACY_ARCHITECTURE.md`.
 
 **Status:** Design practice adopted in proposed documentation; implementation and tests pending.
+
+
+## GP-073 — Put independent input and output gates around AI providers
+
+**Problem:** Model output filtering alone cannot protect data already sent to a provider, and provider safety features do not enforce the platform's workspace permissions or business approval rules.
+
+**Practice:** Route every AI request through a platform-owned input gateway that authenticates the actor, enforces workspace/task permissions, classifies and minimises data, blocks prohibited classes, and checks provider/model/task approval and cost limits before transmission. Route every response through a separate output gateway that validates schemas, scans for secrets and cross-workspace leakage, checks factual claims against authorised evidence and preserves unverified-draft status. Models must not receive direct consequential-action tools in the first AI-enabled release. Provider contractual review remains independent; post-processing cannot undo provider retention or training use.
+
+**When to apply:** Every hosted or local AI model, agent, embedding, transcription, image/video generation or inference endpoint.
+
+**Evidence:** `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`.
+
+**Status:** Proposed design practice; no gateway or tests implemented.
+
+## GP-074 — Make provider failover obey the same data and cost policy
+
+**Problem:** Automatic fallback can silently send confidential data to a provider with weaker terms or trigger a paid service after a free quota is exhausted.
+
+**Practice:** Provider/model/task allowlists are explicit and dated. A fallback must pass the same data classification, provider approval, region, quota and output verification controls. Unknown or stale status denies the call. Never silently switch providers, regions or billing tiers; preserve a manual fallback.
+
+**When to apply:** Multi-provider inference, model routing, outage handling and quota management.
+
+**Evidence:** `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`.
+
+**Status:** Proposed design practice; no routing or quota controls implemented.
