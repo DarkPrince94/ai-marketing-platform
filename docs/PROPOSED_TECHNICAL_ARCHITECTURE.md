@@ -45,7 +45,7 @@ Client / Operator browser
           |
   Laravel application
   - Authentication & sessions
-  - Workspace / membership / policy
+  - Minimal operator authentication and workspace isolation
   - Business profile & evidence
   - Research
   - Brand assets
@@ -105,14 +105,14 @@ The official Laravel React starter kit uses React 19, TypeScript, Tailwind and I
 
 ## 6. Database: PostgreSQL
 
-Use one relational database as the source of truth for identity, workspace membership, business facts, research provenance, brand assets metadata, strategies, calendars, content versions, approvals, handoffs, reports and audit records.
+Use one relational database as the source of truth for minimal operator authentication, workspace boundaries, business facts, research provenance, brand assets metadata, strategies, calendars, content versions, approvals, handoffs, reports and audit records.
 
 ### Proposed practices
 - Use explicit workspace ownership on tenant-owned tables.
 - Use foreign keys, unique constraints, check constraints and composite ownership constraints where feasible.
 - Store important state transitions and approvals as durable records, not only mutable status fields.
 - Keep immutable content-version snapshots and approval decisions.
-- Use database transactions for approval, version creation, membership changes, export initiation and other multi-record operations.
+- Use database transactions for approval, version creation, workspace lifecycle changes, export initiation and other multi-record operations.
 - Add indexes based on actual query patterns and measured query plans.
 - Use migrations as the schema history; never manually change production schema without a migration/recovery plan.
 - Use separate database credentials for app runtime, migrations and backup/restore where feasible; runtime should not have superuser privileges.
@@ -195,7 +195,7 @@ The first MVP can use Laravel web routes + Inertia for authenticated application
 
 When needed, add a versioned API with:
 - explicit token scopes and expiry;
-- workspace binding and membership revalidation;
+- workspace binding and operator-access revalidation;
 - idempotency keys for state-changing operations;
 - pagination and rate limits;
 - stable error formats and audit events;
