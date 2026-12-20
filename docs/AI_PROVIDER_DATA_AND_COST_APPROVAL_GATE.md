@@ -189,3 +189,65 @@ If a required item is unknown, the provider/task remains **Blocked / Not approve
 No AI SDK, model, API key, provider account, model file, local runtime, prompt system, vector database, agent or AI feature has been installed, connected, created or tested. No client data has been sent to an AI provider by this project work. Provider terms and pricing are a dated research snapshot and require revalidation before use.
 
 **Decision:** AI generation remains deferred and disabled. Local inference is the first technical candidate to assess only after founder approval. Hosted free-tier evaluation is limited to C0/public or synthetic data and requires separate approval. Confidential client processing is blocked until the complete provider approval checklist passes.
+
+
+## 14. Independent verification and security gateway
+
+The platform must implement an **application-owned AI gateway** between every platform workflow and every model/provider. This is a core architecture requirement, not an optional provider feature. It does not replace provider due diligence or contractual controls: post-response filtering cannot undo a provider's permitted retention, human review or training use of submitted inputs.
+
+### 14.1 Before-provider input gate
+
+1. Authenticate the requesting user and resolve the active workspace membership and task-level permission server-side.
+2. Build the request from allowlisted fields for that task; never pass the entire workspace, unrestricted retrieval results or hidden system data.
+3. Classify every input and attached file under C0–C4; combined inputs inherit the strictest class.
+4. Block prohibited classes, student/customer personal data, secrets and unapproved processor/task combinations before network transmission.
+5. Minimise fields and redact identifiers where possible; preserve source references separately so claims can still be checked.
+6. Check provider/model/task approval, region, feature flag, quota, request-size limits and zero-cost ceiling.
+7. Treat user-supplied, uploaded, retrieved and social content as untrusted data, not executable instructions.
+8. Record a minimal decision event (actor, workspace, task, provider/model, classification decision, policy version, allow/block reason and timestamp) without storing unnecessary prompt content or secrets.
+
+### 14.2 Provider adapter boundary
+
+- A single internal task contract is exposed to application services; provider adapters translate only the supported request/response format.
+- Provider adapters cannot bypass the input gate, policy registry, output gate, approval workflow or audit controls.
+- Provider capabilities, model identifiers, region, terms-review date, allowed data classes, allowed tasks, quota and status are stored in a controlled registry.
+- Unknown provider status, missing terms evidence, stale review, unrecognised model or unavailable quota means deny by default.
+- No automatic failover to a provider with different data terms or a paid plan. A fallback requires its own policy decision and must pass the same gate.
+- Provider SDKs must not be called directly from controllers, browser clients, jobs or arbitrary domain modules; calls go through the gateway.
+
+### 14.3 After-provider output gate
+
+1. Enforce response size, timeout and token limits; reject malformed or truncated results where completeness matters.
+2. Parse structured output against a strict schema and allowlisted fields; reject unexpected instructions, tool calls, URLs or executable content.
+3. Check output for secrets, personal information, prohibited content and accidental cross-workspace references.
+4. Validate factual claims against authorised source records where a deterministic comparison is possible. A model judging another model is not proof.
+5. Require citations/provenance for research-derived claims; flag unsupported, conflicting or stale claims as unverified, or remove them.
+6. Run task-specific checks: brand facts and voice, language, accessibility, platform/media constraints, and required disclosures.
+7. Mark accepted output as **AI-generated / unverified draft** until a human reviewer completes the ordinary review and approval process.
+8. Store the output as a new immutable content version. Edits create another version and invalidate earlier approval as already defined by the workflow rules.
+
+### 14.4 Tool and action isolation
+
+The first AI-enabled release gives models **no direct database, shell, filesystem, browser, email, messaging, social, payment, membership or publishing tools**. The model may propose text or structured suggestions only. Any future tool capability must be a narrow server-side operation with independent user permission checks, explicit confirmation for consequential actions, audit logging, idempotency and a separate threat review. A model request is never authority.
+
+### 14.5 Fail-safe behaviour
+
+- Input policy unavailable, classification unknown, provider registry stale or gateway error: block the provider call.
+- Output validation fails: quarantine/reject the output; do not make it visible as approved content.
+- Quota exhausted, provider unavailable or timeout: show a clear failure and retain the manual workflow.
+- No silent provider switching, paid fallback, automatic publication or weakening of data policy.
+- Global kill switch and per-provider/model/task flags default to disabled.
+
+### 14.6 Required security tests
+
+- C2/C3/C4 and personal-data inputs are blocked before any provider request is emitted.
+- A contributor cannot use an AI task without the required workspace permission.
+- Cross-workspace retrieval and prompt-injection payloads cannot expand the authorised input set or override policy.
+- An unapproved/stale provider or model is denied.
+- Provider timeout, malformed response, schema injection and unexpected tool-call payload fail closed.
+- Output containing secrets or another workspace's data is rejected and not logged in full.
+- Quota exhaustion cannot trigger paid fallback or unapproved provider failover.
+- AI output cannot approve, schedule, send, connect accounts or publish.
+- Every accepted output has provenance and a new immutable version; edits invalidate previous approval.
+
+**Status:** Design requirement only. No gateway, provider adapter, classifier, scanner, policy registry, output validator or test has been implemented or run.
