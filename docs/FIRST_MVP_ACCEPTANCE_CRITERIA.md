@@ -559,11 +559,15 @@ These criteria preserve the complete product direction. Their phase labels preve
 - No ad account connection, paid campaign, boost, spend, bid or budget change occurs without explicit authority and a defined budget cap.
 - Organic workflows remain usable without paid advertising. This criterion does not authorise any paid activity.
 
-**AC-PM06 — Competitor monitoring is opt-in and locally relevant (later; manual research in MVP)**
+**AC-PM06 — Competitor monitoring is opt-in, public-information-only and locally relevant (later; manual research in MVP)**
 - MVP supports operator-recorded, dated manual competitor research with source, relevance and confidence.
-- A later monitoring feature must let the owner enable/disable monitoring, configure service/category and geographic radius, add/exclude competitors and mute alert types.
-- Automated alerts require both relevant service/category overlap and geographic relevance; they must link to permitted public evidence, show capture time and uncertainty, and never trigger automatic engagement or copying.
-- Do not promise automated monitoring until reliable, permitted source access is verified.
+- Later workflow: confirm business category/location; let the owner define the radius or service area; discover candidate competitors through permitted sources; show source and relevance; require owner review before adding candidates to the monitored list; then monitor only selected public websites/profiles through source-specific permitted methods.
+- Only information viewable by an ordinary member of the public without another person's login, private-group membership, credentials or restriction bypass may be considered. Public visibility does not itself grant permission to scrape, store, index, copy or reuse content; source terms, API rules, privacy requirements and applicable law still apply.
+- Later monitoring may detect permitted public posts/site changes, stated products/services, promotions/discounts/offers and publicly visible engagement counters. Catalogue matches must point to a client-confirmed catalogue item; promotion classifications must show evidence and uncertainty.
+- Every observation/alert links to its public source and records capture time, last-checked time, relevance, confidence and source coverage. Owners can correct, exclude, pause or remove competitors and mute/dismiss alerts.
+- Public engagement counters must never be represented as private reach, impressions, leads, sales, revenue or ad results. No complete-coverage or real-time guarantee; inaccessible sources and missed coverage must be disclosed.
+- No private account/group access, hidden analytics, credential use, prohibited scraping, circumvention, automatic copying, following, messaging, engagement or publishing.
+- Automated monitoring remains later-phase and is blocked until each connector's permitted access, terms, data retention, reliability, eligibility and cost have been reviewed and explicitly approved.
 
 **AC-PM07 — Business learning and competitor data remain private (MVP foundation; feature-specific tests by phase)**
 - Business facts, evidence, drafts and research are workspace-isolated in the MVP.
