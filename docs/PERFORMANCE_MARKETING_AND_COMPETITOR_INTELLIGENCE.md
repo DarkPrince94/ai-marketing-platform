@@ -161,3 +161,18 @@ Free-stack limits can change and are not guaranteed. The platform should expose 
 The following require later founder decision or external validation: free-tier daily allowance values; whether limits are per workspace, per user or per platform; daily timezone and reservation semantics; media-processing caps; competitor radius defaults and maximum; category taxonomy; alert types/frequency; supported public sources and lawful access; performance goals and conversion definitions; paid-ad scope and approval roles; retention of public competitor observations; and which features belong in MVP versus later releases.
 
 No numbers should be promised until hosting, provider quotas, operational capacity and costs are verified. No competitor monitoring source or paid advertising integration is approved by this document.
+
+
+## 13. Delivery phases and MVP boundary
+
+This document describes the **complete product direction**, not a commitment to deliver every capability in the first-client MVP. Use the phase assignments in `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` and `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` as the current delivery boundary.
+
+- **First-client MVP:** business-specific confirmed knowledge; manual market and competitor research; strategy and calendar; content drafts; exact-version post approval; manual native-platform handoff; basic performance records with provenance; and a simple configurable internal daily post allowance with used/remaining count and scheduled reservations.
+- **Next phases:** connected performance data where official access is available; evidence-led optimisation recommendations; more detailed processing/resource quotas; and opt-in automated competitor alerts only after permitted, reliable public sources and geographic/category matching have been validated.
+- **Later and separately authorised:** paid advertising account connections, campaign activation and spend; automated social publishing and scheduling.
+
+The MVP's daily allowance is an internal product planning limit. Do not claim it represents a social platform's own limit when there is no account connection. Do not choose or promise a numeric allowance until actual hosting and processing capacity is measured. Show platform/account and processing limits separately only when they are supported by current evidence.
+
+Manual competitor research remains useful in the MVP. Automated competitor monitoring is not promised until each source's access method, terms, reliability, freshness and legal constraints have been reviewed. Paid performance may be designed and measured from authorised client-supplied evidence later, but no paid campaign action is authorised by this document.
+
+These phase labels are delivery guidance, not a rejection of the wider product vision. Changes require an explicit founder decision and matching updates to acceptance criteria and traceability.
