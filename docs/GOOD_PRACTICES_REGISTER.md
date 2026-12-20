@@ -271,3 +271,12 @@ These clarifications are based on static source inspection of TryPost's pinned d
 
 
 | GP-053 | Enforce tenant ownership relationships in the database | Separate foreign keys to a tenant and to a tenant-owned record do not prove that the record belongs to that tenant. Application checks can be missed by future code paths or maintenance jobs. | Add a composite unique key on the owned table (tenant_id, id) and a composite foreign key from the referencing row (tenant_id, owned_record_id). Design nullable relationships explicitly; retain application authorization checks as a second layer. Migrate existing data with a preflight query and fail safely on mismatches. | Multi-tenant schemas where a row stores both tenant_id and an ID of a tenant-owned resource, including posts and social accounts. | Adopted in principle |
+
+
+### GP-054 — Keep nested integration credentials encrypted
+
+**Observed:** TryPost encrypts the primary social-account access and refresh token columns and hides the general `meta` field from ordinary serialization. However, Facebook stores a user access token in `meta.user_token`, and Mastodon stores an instance OAuth `client_secret` in `meta.client_secret`. The metadata column is an ordinary array cast, not an encrypted cast. Hiding a field from API serialization does not protect it at rest.
+
+**Practice:** Put every credential in a dedicated encrypted field or encrypt a narrowly defined credential object before persistence. Avoid mixing secrets with descriptive metadata. Test database contents, logs, exports, backups and serialization separately. Include key backup/rotation and recovery procedures.
+
+**When to apply:** Every integration storing provider tokens, client secrets, app passwords, webhook signing secrets or other reusable credentials.
