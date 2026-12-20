@@ -1371,3 +1371,26 @@ What remains:
 **Revised first-client feasibility:** Meta is a plausible integration route without the former separate Access Verification step. The real remaining gates are verified business ownership, correct app classification, exact permissions, Advanced Access/App Review, data-handling compliance, account eligibility and API policy/quotas. We have not verified the founder's business verification status or submitted an app for review. No Meta app was created and no account was connected.
 
 **Important cost note:** These are approval/compliance gates, not evidence of a paid API subscription. This does not establish zero total cost: hosting, storage, AI, domain and operations remain separate.
+
+
+### Practical Meta onboarding checklist after the October 2026 change
+
+For our own multi-client app, the remaining route should be planned as follows:
+
+1. **Our platform operator's business:** establish the legal business identity and create/use its own Meta Business Portfolio. Business Verification is for the business that owns/claims the app; it is not the same as asking each client to buy Meta Verified. The platform's current verification status and eligible document route must be checked in its own Business Suite Security Center. We have not checked this account.
+2. **App setup:** create the correct app/use case, connect it to the verified business portfolio, provide an app icon, working HTTPS website, privacy policy URL and data-deletion instructions/callback as required by Meta's app settings and review flow.
+3. **Build the actual feature before review:** complete Facebook Page and Instagram professional-account connection, publishing and any requested insights functions; use test assets and app-role users while in development.
+4. **Request only permissions actually used:** prepare a separate plain-language use explanation and screen recording for each permission/feature. Meta says the reviewer must be able to access the working app and reproduce the permission's functionality; missing recordings or an unfinished/inaccessible app can lead to rejection.
+5. **Advanced Access:** request the exact required permissions so users without app roles can connect their own business assets. Standard Access is limited to app-role users.
+6. **Ongoing compliance:** answer Data Handling Questions, follow Platform Terms/Developer Policies, complete annual Data Use Checkup when required, and complete a Data Protection Assessment where applicable.
+
+Official references:
+- [Meta's 9 October 2026 retirement announcement](https://developers.facebook.com/blog/post/2026/10/09/retiring-access-verification-for-tech-provider-apps/)
+- [Meta data-handling preparation and Business Verification](https://developers.facebook.com/docs/resp-plat-initiatives/individual-processes/data-handling-questions/tutorial)
+- [Meta App Review introduction](https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction)
+- [Meta App Review common mistakes](https://developers.facebook.com/docs/app-review/submission-guide/common-mistakes)
+- [Meta's Business Suite setup guide](https://ur-pk.facebook.com/business/learn/lessons/introduction-meta-business-suite)
+
+**Important distinction:** The platform operator's Business Verification is not the client's Facebook Page/Instagram professional-account eligibility, and neither is a paid Meta Verified badge. The client still needs to own/control the Page or professional account and grant the app the required permissions. The platform operator must verify its own business and pass the app's review for non-role access.
+
+**Pakistan-specific uncertainty:** Meta's public sources reviewed here do not establish which exact Pakistani registration/tax/utility documents will be accepted for this particular business. Do not assume a sole-proprietor, partnership or company document will qualify without checking the live country-specific verification flow. No documents have been uploaded.
