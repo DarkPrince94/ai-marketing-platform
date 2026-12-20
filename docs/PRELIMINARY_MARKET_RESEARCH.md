@@ -1419,3 +1419,44 @@ The official Instagram Login changelog lists professional-account permissions in
 - No credentials or account connection requested; no live API test performed.
 
 **Implementation implication:** design the first integration around one clear capability at a time: create media, obtain explicit client approval, publish to Facebook Page or Instagram professional account, then reconcile provider response. Keep unsupported formats and insights features out of the initial permission request until needed.
+
+
+## 2026-12-21 — Hosting and infrastructure: zero-cost feasibility review
+
+### Requirement profile
+
+TryPost's documented self-hosted stack is a conventional always-on application, not a static site: web application, PostgreSQL, Redis, queue workers, scheduler and real-time service, plus persistent media storage and backups. A production-like deployment must keep the scheduler and workers running, persist database/media, protect secrets, and provide recoverable backups. A host that sleeps, has ephemeral local storage, expires its database, or disallows background workers is a prototype host, not a reliable scheduled-publishing host.
+
+### Providers reviewed
+
+| Option | Free allowance / constraints found | Fit for TryPost | Assessment |
+|---|---|---|---|
+| Oracle Cloud Always Free VM | Up to 2 OCPUs + 12 GB RAM total on Ampere A1; 200 GB block storage; 20 GB object storage; 10 TB outbound transfer. Requires card for identity verification. Idle compute can be reclaimed if CPU/network/memory thresholds are all below 20% over 7 days. A1 capacity may be unavailable in the chosen home region. | **Potentially strong** for a single Docker Compose host; persistent VM, PostgreSQL, Redis, workers and scheduler can run together. Need validate ARM64 compatibility, capacity and operational security. | Best candidate for a genuinely free always-on prototype/early pilot, but currently blocked by hard rule against entering payment details without explicit approval. Not a guaranteed production SLA. |
+| Render Free | Web services sleep after 15 minutes idle; local filesystem is ephemeral; background workers/cron are not free; Free Postgres is 1 GB and expires after 30 days; no backups. | Poor. Cannot host complete persistent TryPost stack free. | Development/demo only. Do not use for scheduled client publishing. |
+| Supabase Free | PostgreSQL 500 MB, 1 GB file storage, 5 GB egress, 2 active projects; pauses after low database activity over 7 days. Pro starts at $25/month; backups on Pro. | Could host a small prototype database, but not Redis, Laravel workers, scheduler, Reverb or full persistent media. | Useful backend service for a separately designed prototype; not a free full-stack TryPost host. |
+| Fly.io Free | $5 monthly usage credit; up to 3 Machines and 3 Sprites; single user; managed Postgres usage comes out of the credit; card required to activate monthly $5 and usage beyond credit becomes billable. | Can potentially run a small split stack, but no hard zero-cost guarantee once usage exceeds credit. | Exclude under current no-payment/no-billing rule. |
+| Cloudflare Workers Free + D1 + Queues + R2 | Workers 100,000 requests/day and 10 ms CPU/request; D1 5 million rows read/day, 100,000 rows written/day and 5 GB total; Queues 10,000 operations/day and 24-hour retention; R2 10 GB-month, 1m Class A and 10m Class B operations/month, no egress charge. | Not compatible with TryPost's Laravel/PostgreSQL/Redis stack. Would require a purpose-built serverless backend and data-model/queue adaptation; 10 ms CPU limit and queue retention need design around. | Strong low-cost option for a future custom serverless design, but it is a rewrite, not a free deployment target for TryPost. |
+| GitHub Actions / Pages | Useful free CI/CD and static hosting, with monthly build minutes/artifact constraints; not an always-on application host. | Cannot host application workers, database or scheduler. | Keep for source control, CI and documentation; not runtime infrastructure. |
+
+### Current recommendation
+
+1. **Development now:** keep the platform local and use synthetic/test data. No hosting commitment required.
+2. **Deployment candidate to investigate:** Oracle Always Free Ampere A1, because it is the only reviewed option that plausibly runs the entire conventional self-hosted stack continuously with persistent storage inside a no-monthly-compute-charge allowance.
+3. **Blocking condition:** Oracle requires credit/debit card details for identity verification and may place a temporary authorisation hold. This conflicts with the project's hard rule: no payment details without explicit approval. Do not create an OCI account or enter card details unless the founder explicitly approves that exception.
+4. **Operational caveat:** Oracle may reclaim an idle free VM; regional capacity may be unavailable; free resources have no production SLA. Backups must be copied off-host, and free object storage/volume allowances must be monitored.
+5. **Alternative architecture:** a Cloudflare Workers/D1/Queues/R2 design may keep a small custom backend within free quotas, but it would be a new architecture. Do not retrofit TryPost into it without a deliberate cost/complexity comparison.
+6. **Production honesty:** zero-cost infrastructure is not the same as dependable production. Before real client scheduling, require tested backups/restore, monitoring, worker recovery, secure secret management, uptime expectations, data export/deletion and a plan for quota exhaustion. If reliable uptime is mandatory, the zero-payment constraint may eventually conflict with the service requirement.
+
+### Sources (official provider documentation)
+
+- Oracle Always Free resources and idle-instance reclamation: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+- Oracle Free Tier signup and card verification: https://www.oracle.com/cloud/free/faq/
+- Render free deployment limits: https://render.com/docs/free
+- Supabase pricing and inactivity pause: https://supabase.com/pricing and https://supabase.com/docs/guides/platform/free-project-pausing
+- Fly.io pricing: https://fly.io/pricing/
+- Cloudflare Workers pricing: https://www.cloudflare.com/plans/developer-platform-pricing/
+- Cloudflare D1 pricing: https://developers.cloudflare.com/d1/platform/pricing/
+- Cloudflare Queues limits/pricing: https://developers.cloudflare.com/queues/platform/limits/ and https://developers.cloudflare.com/queues/platform/pricing/
+- Cloudflare R2 pricing: https://developers.cloudflare.com/r2/pricing/
+
+**Research-only:** No account created, no payment details entered, no cloud resources provisioned, no deployment or runtime test performed. Provider limits/prices can change; recheck before any implementation.
