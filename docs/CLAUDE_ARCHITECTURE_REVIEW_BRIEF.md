@@ -1,0 +1,169 @@
+# Independent Architecture Review Brief for Claude
+
+**Status:** Review brief; no implementation approval.  
+**Prepared:** 21 December 2026  
+**Repository:** `DarkPrince94/ai-marketing-platform`, branch `main`  
+**Review stage:** Requirements and architecture design, before implementation.
+
+## 1. Purpose
+
+Perform an independent, critical review of the current AI Marketing Platform product and architecture documents. The goal is to identify material omissions, contradictions, security/privacy weaknesses, unnecessary complexity and decisions that could cause expensive rework later.
+
+This is a review assignment, not an instruction to implement, refactor, install dependencies, connect accounts, deploy, create paid resources or modify the repository.
+
+## 2. Review rules
+
+1. Read the relevant documents in the repository, not only this brief.
+2. Treat founder hardlocks and explicitly recorded decisions as constraints, not optional suggestions.
+3. Distinguish:
+   - recorded/approved requirements;
+   - proposed architecture or policy;
+   - unresolved decisions;
+   - your own recommendations.
+4. Do not silently resolve open questions by inventing policy.
+5. Do not assume that a platform role proves legal ownership or that active/silent partner labels automatically grant permissions.
+6. Do not assume one person belongs to only one business.
+7. Do not assume access to one workspace grants access to another.
+8. Do not recommend a paid service, payment details, billing activation or paid API usage as though it fits the zero-payment rule. If a paid option is technically relevant, clearly label it as blocked unless the founder later approves it.
+9. Do not treat a GitHub document or source-code analysis as proof of runtime security or production readiness.
+10. Do not change files or implement code during this review. Return findings for founder/ChatGPT reconciliation first.
+
+## 3. Core product constraints
+
+- Standalone multi-client AI Marketing Platform, initially for The SJ Academy.
+- Each business has an isolated workspace; users may belong to multiple workspaces.
+- Business-specific memberships, roles, partnership status, visibility and permissions.
+- A permission-aware consolidated dashboard may summarise multiple authorised businesses but must not leak restricted data through totals, counts, trends, notifications, search or exports.
+- Active partner status is not automatic owner-level authority. Actual actions require individually defined authority.
+- Silent partner is read-only with owner-like viewing breadth within the authorised business, subject to explicitly confidential/restricted information.
+- Organisational hierarchy, partnership status, read visibility, action permissions and approval authority are separate.
+- Client business information, brand assets and content are client-owned, subject to applicable law and third-party rights.
+- Strategy approval, calendar approval and individual post approval are separate.
+- Individual content approval binds to the exact immutable version and material publication context/hash.
+- No unapproved or materially altered content may be handed off or published.
+- First MVP uses manual publishing handoff; no social OAuth or automated publishing.
+- No invented business facts, performance, results, testimonials or claims. Preserve source/provenance and mark unknowns.
+- No payments, paid subscriptions, paid API calls, billing activation or payment details without explicit founder approval.
+- No account connection, social credential handling, publishing, deployment or changes to the founder's Mac without explicit approval.
+- Keep architecture maintainable and proportionate; do not introduce microservices or broad frameworks without evidence.
+
+## 4. Documents to review
+
+Start with:
+
+1. `MASTER_DEVELOPMENT_LOG.md` — chronology, hardlocks, recorded decisions and status.
+2. `docs/BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md` — recovered multi-business, dashboard, hierarchy and partnership concepts.
+3. `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md` — provisional technical direction.
+4. `docs/PROPOSED_APPLICATION_MODULE_BOUNDARIES.md` — module ownership, contracts and dependency direction.
+5. `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md` — logical data model and invariants.
+6. `docs/ROLE_AND_PERMISSION_MATRIX.md` — roles and access policy.
+7. `docs/SECURITY_AND_PRIVACY_ARCHITECTURE.md` — security baseline.
+8. `docs/SCREEN_MAP_AND_USER_JOURNEYS.md` — user-facing workflows.
+9. `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — observable MVP outcomes and future release gates.
+10. `docs/DOMAIN_MODEL_AND_WORKFLOW.md` — end-to-end workflow.
+11. `docs/CLIENT_DATA_LIFECYCLE_AND_RECOVERY.md` — ownership, export, retention, closure and recovery.
+12. `docs/ARCHITECTURE_OPTIONS_AND_MVP.md` — architecture route assessment and MVP scope.
+13. `docs/ARCHITECTURE_CONSISTENCY_AUDIT.md` — recent cross-document consistency findings.
+14. `docs/GOOD_PRACTICES_REGISTER.md` — relevant engineering/security practices.
+
+Read other project documents where needed to verify claims or identify missing context.
+
+## 5. Required review areas
+
+### A. Requirements completeness and contradictions
+- Are hardlocks represented accurately?
+- Are proposed, approved, deferred and unresolved items clearly distinguished?
+- Do the documents contradict each other?
+- Are first-client MVP requirements clearly separated from future platform requirements?
+- Is any requirement missing from the acceptance criteria?
+
+### B. Multi-tenant and multi-business architecture
+- Can one user belong to multiple workspaces safely?
+- Are workspace-specific roles and permissions independent?
+- Is consolidated dashboard aggregation safe against inference/leakage?
+- Are caches, search, exports, notifications, jobs and media access tenant-safe?
+- Are workspace authority and legal ownership correctly separated?
+
+### C. Roles, hierarchy and partnership
+- Is active/silent partner behaviour accurately represented?
+- Are owner authority and delegation enforceable without assuming every active partner has equal powers?
+- Is silent-partner read-only visibility sufficiently defined without contradicting confidentiality?
+- Are hierarchy, partner status, read visibility, action permission and approval authority independent?
+- Are departure, revocation and historical attribution safe?
+- Are unresolved co-owner rules correctly left open?
+
+### D. Approval and publishing integrity
+- Can any route, role, job, retry or future API bypass approval?
+- Is approval tied to exact immutable content/media/destination/schedule context?
+- Are simultaneous edit/approval and stale queued work handled?
+- Is manual handoff clearly distinguished from actual publication?
+- Are future provider eligibility and uncertain outcomes handled safely?
+
+### E. Module boundaries and dependency design
+- Does each module own a coherent business capability and its state?
+- Are boundaries too broad, too fine-grained or overlapping?
+- Are cross-module contracts sufficiently narrow?
+- Are dependency directions plausible and acyclic?
+- Are events/jobs used only where appropriate?
+- Is transaction ownership and failure handling clear?
+- Is the modular monolith appropriate for this stage?
+
+### F. Data model and integrity
+- Are entities, relationships, constraints and lifecycle states missing?
+- Are workspace-aware foreign keys and tenant ownership robust?
+- Are identity, membership, authority, hierarchy and partnership separated?
+- Are immutable content versions and approval snapshots correctly modelled?
+- Are provenance and source freshness sufficient?
+- Are audit and deletion requirements coherent?
+
+### G. Security, privacy and operational resilience
+- Identify plausible attack paths and missing mitigations.
+- Review authentication, sessions, invitations, permission changes and support access.
+- Review private media, exports, logs, secrets, backups, retention and deletion.
+- Review concurrency, idempotency, job retries and recovery.
+- Distinguish a design control from a control that still needs runtime verification.
+- Identify where qualified legal/privacy review is required without making unsupported compliance claims.
+
+### H. Technology, licensing and zero-cost feasibility
+- Review the provisional stack for compatibility, maintenance and proportionality.
+- Identify hidden runtime costs, account/card requirements, quotas, persistence and backup risks.
+- Check dependency licences and network-copyleft implications where relevant.
+- Do not assume that “free tier” means suitable for production or permanently free.
+- Do not select or install a stack; provide evidence-based options and blockers.
+
+### I. MVP practicality and acceptance criteria
+- Is the MVP small enough to build and operate safely?
+- Are any essential foundations incorrectly deferred?
+- Are acceptance criteria observable and testable?
+- Are there requirements that should be split into first-client launch vs multi-client expansion?
+- Are there manual operating procedures needed before automation?
+
+## 6. Required output format
+
+Return a structured report with:
+
+1. **Overall assessment:** sound / sound with corrections / major redesign needed, with concise rationale.
+2. **Critical findings:** security, tenant isolation, approval bypass, data loss or irreversible architecture risks.
+3. **High-priority findings:** significant contradictions, missing requirements or likely rework.
+4. **Medium/low findings:** clarity, maintainability and usability improvements.
+5. **Document-by-document review:** cite exact file and section/heading for each finding.
+6. **Missing requirements:** state why each is needed and propose a testable acceptance criterion.
+7. **Architecture recommendations:** minimal changes first; distinguish necessary from optional.
+8. **Open questions for founder:** ask only decisions that cannot safely be inferred.
+9. **What is already sound:** identify areas that should be retained rather than redesigned.
+10. **Confidence/evidence:** separate verified source facts, code/document observations, assumptions and recommendations.
+
+For every finding, include:
+- Severity: Critical / High / Medium / Low.
+- Evidence: exact document, heading and relevant wording.
+- Impact: what could go wrong or become expensive.
+- Recommendation: concrete and proportionate.
+- Decision type: hardlock conflict / factual correction / design recommendation / unresolved founder decision.
+
+Do not produce code or modify documents. Do not mark a recommendation “approved”.
+
+## 7. Review priority
+
+Focus first on tenant isolation, workspace authority, permission enforcement, immutable approval, publishing boundary, data integrity and recovery. Style, naming and optional feature ideas are secondary.
+
+The review should challenge the design rather than simply praise it. Equally, do not propose a large redesign where a small documented correction is sufficient.
