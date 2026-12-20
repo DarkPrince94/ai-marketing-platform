@@ -292,3 +292,26 @@ All criteria above are proposed. No application screens, routes, database, authe
 - The closure receipt distinguishes deleted records, restricted retained records and data awaiting backup expiry.
 
 See `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md` for the proposed policy and test cases.
+
+
+### AI gateway verification requirements (future AI-enabled release)
+
+**AC-AI06 — Input gateway blocks unsafe transfers**
+- Every provider request passes a server-side gateway that verifies workspace/task permission, C0–C4 classification, minimisation and provider/model/task approval before transmission.
+- Unknown classification, stale provider terms, missing approval or policy service failure blocks the call.
+- Tests prove blocked data never reaches the provider adapter.
+
+**AC-AI07 — Output gateway validates untrusted responses**
+- Every response passes size, schema, secret/personal-data, cross-workspace and task-specific validation before storage or display.
+- Unsupported factual claims are flagged or omitted and cannot be marked verified by model output alone.
+- Malformed output and unexpected tool/action payloads are rejected.
+
+**AC-AI08 — AI cannot bypass workflow authority**
+- No model has direct consequential-action tools in the first AI-enabled release.
+- AI output cannot approve, publish, schedule, connect accounts, change permissions or send messages.
+- Accepted output is stored as a new immutable draft version and remains subject to human review and normal approval invalidation.
+
+**AC-AI09 — Provider failover is policy-controlled**
+- No automatic paid fallback or unapproved provider/model switch is possible.
+- Every fallback provider independently passes the same input and output gateways and provider approval checklist.
+- Manual workflow remains available during provider outage or quota exhaustion.
