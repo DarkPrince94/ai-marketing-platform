@@ -50,14 +50,31 @@ The first useful slice should prove the full client-facing marketing workflow wi
 7. **Content calendar and drafts:** channel-specific copy, creative brief, image/carousel/story concepts and variants. Do not invent fees, results, testimonials, credentials or student numbers.
 8. **Revision and approval:** comments, change history and immutable content versions. Strategy/calendar approval is separate from each post's approval. Any material change to copy, media, destination or scheduled time invalidates the prior post approval.
 9. **Manual publishing handoff:** after approval, provide the final approved asset/copy and a clear handoff/checklist for the authorised client/operator to publish through the platform's native tools. Record who marked it published and the supplied link/evidence. This is not API publishing and must not be represented as automated.
-10. **Basic reporting:** record planned, approved, handed-off and client-reported published status; add measured performance only when a reliable source and capture method exist.
+10. **Basic reporting:** record planned, approved, handed-off and client-reported published status; add measured performance only when a reliable source and capture method exist.\n11. **Simple daily posting allowance:** show a configurable daily product allowance and used/remaining count for posters, images, carousels and videos; count each destination publication separately and show scheduled reservations. Set the actual number only after operating capacity is validated; do not pretend to know external platform quotas when publishing is manual.
+
+### Pilot before software implementation
+
+Before building the application, run the proposed marketing workflow manually with The SJ Academy for **four weeks** (extend to six weeks only if there is not enough activity to learn from). This is a workflow-validation exercise, not an app/security/hosting test.
+
+Use a simple spreadsheet or existing free workspace tools to record:
+- confirmed business facts, goals, target audience and service area;
+- dated research and a small, manually checked competitor set;
+- strategy and content calendar proposals;
+- each content item, format, planned date, version, client feedback and exact approval;
+- manual publishing handoff and the source of any publication confirmation;
+- available performance observations with source, date and definition;
+- planned vs actual posting volume and time spent on each activity.
+
+Review weekly with the client/operator: what was useful, what was confusing, what took too long, what was not used, and what evidence was missing. Do not invent metrics or use student personal data. Record changes to the workflow and distinguish a genuine requirement from a one-off preference.
+
+At the end, produce a short pilot findings note: workflows validated, features used/not used, recurring pain points, measured workload, missing evidence, proposed MVP changes and unresolved decisions. The founder reviews it before implementation planning. A manual pilot does not remove the later requirements for tenant, approval, security, backup, accessibility or hosting verification.
 
 ### Defer
 
 - Automated Facebook/Instagram OAuth and publishing until Meta app access, business verification, exact scopes, App Review/Advanced Access and account eligibility are verified.
 - Additional social networks, public REST/MCP, webhooks, RSS/repurpose, recurring posts and autonomous agents.
 - Billing, subscriptions, wallet, white-labeling, agency hierarchies and self-service signup.
-- Advanced analytics, attribution, competitor crawling at scale and automatic optimisation.
+- Automated competitor monitoring and alerts; retain manual, dated competitor research in the MVP.\n- Advanced analytics, connected-account attribution and automated optimisation/learning loops.\n- Paid advertising account connections, campaign activation and spend; these require separate founder approval and a defined budget cap.\n- Automatic discovery of provider limits and resource quotas; the MVP uses a transparent internal allowance only, with later verified limits shown separately.
 - Complex multi-stage approvals, live collaboration and broad automation.
 
 ### AI generation and the zero-cost rule
