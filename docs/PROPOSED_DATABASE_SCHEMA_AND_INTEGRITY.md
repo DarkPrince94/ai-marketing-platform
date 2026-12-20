@@ -239,7 +239,7 @@ Content item is the continuing identity of a post across revisions. It does not 
 - `version_number` (unique within content item)
 - `caption` and channel-specific variants
 - `material_settings_snapshot` (validated structured data; only required settings)
-- `snapshot_hash` (cryptographic hash over a deterministic canonical representation)
+- `snapshot_hash` (cryptographic hash over a deterministic canonical representation)\n- `snapshot_schema_version` (canonicalisation/payload schema version used to calculate the hash)
 - `created_by_user_id`, `created_at`
 - optional `change_summary`
 
@@ -251,7 +251,7 @@ Once created, a version is immutable. Editing creates a new version. Store media
 - unique order constraints as appropriate.
 - Composite FKs enforce same-workspace content version and media asset.
 
-The deterministic snapshot must include all material information that a client approves: exact caption/channel variant, ordered media asset IDs and content hashes, destination/channel intent, planned time/timezone and material settings. If a future provider destination is selected, bind its stable identity too.
+The deterministic snapshot must include all material information that a client approves: exact caption/channel variant and audience-facing metadata, ordered media asset IDs and content hashes, rendering/crop/trim/cover/audio settings, stable destination identity, audience/privacy/disclosure settings, planned local time/timezone and resolved UTC instant, and all material provider settings. Include the canonicalisation schema version. Do not include secrets or rely on mutable URLs.\n\nAny changed snapshot field requires a new immutable version and approval. Internal-only metadata does not invalidate approval unless it is later exposed to the audience/provider. A token refresh for the same account does not alter the content snapshot, but connection/scope/provider eligibility is rechecked at execution. See `docs/APPROVAL_INVALIDATION_AND_FINAL_GATE_RULES.md` for the complete rules.
 
 ### `content_feedback`
 - `id`, `workspace_id`, `content_item_id`, optional `content_version_id`
@@ -269,7 +269,7 @@ The deterministic snapshot must include all material information that a client a
 - optional reason/summary
 - optional decision context metadata that contains no secrets.
 
-Approval must be a durable decision record, not just `content_items.status = approved`. The status is a convenient current projection; the decision row is the evidence. Enforce that the approved version belongs to the same workspace and content item.
+Approval must be a durable decision record, not just `content_items.status = approved`. The status is a convenient current projection; the decision row is the evidence. Enforce that the approved version belongs to the same workspace and content item. A decision stores the exact version/hash and policy context; later withdrawal or correction is a new decision/event, never an overwrite. At use time, the latest effective decision must still be approved and the current version/hash must match.
 
 ### `publishing_handoffs`
 - `id`, `workspace_id`, `content_item_id`, `content_version_id`, `approval_decision_id`
