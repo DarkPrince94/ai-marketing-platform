@@ -137,4 +137,4 @@ One person may perform multiple roles in the early project, but evidence must id
 
 ## 8. Current limitations
 
-This register records the project's current research snapshot and revalidation process. It is not proof that every source has been continuously monitored, that a provider will approve the app, that any free tier remains available, that legal requirements are satisfied, or that the software is secure/accessibile in operation. No automated evidence-monitoring job has been created. Revalidation remains a manual release gate until an approved process is implemented.
+This register records the project's current research snapshot and revalidation process. It is not proof that every source has been continuously monitored, that a provider will approve the app, that any free tier remains available, that legal requirements are satisfied, or that the software is secure or accessible in operation. No automated evidence-monitoring job has been created. Revalidation remains a manual release gate until an approved process is implemented.
