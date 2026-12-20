@@ -370,3 +370,15 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** MVP definition, implementation planning, QA, security review, release decisions and project status reporting.
 
 **Current example:** `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` defines criterion IDs and release gates for the first-client MVP. All criteria are proposed; none is runtime-tested or passed.
+
+
+
+## GP-063 — Design client data export, deletion and recovery before accepting real data
+
+**Problem:** Multi-tenant products can lose client trust when ownership is unclear, exports omit assets or provenance, account disconnection destroys content, or deletion promises ignore backups and third-party processors.
+
+**Practice:** Classify data by owner, purpose, sensitivity and lifecycle. Define export scope and exclusions, retention triggers, legal/security holds, member departure, integration disconnection, workspace closure and backup expiry before production use. Make exports tenant-scoped, authorised, complete and auditable; exclude credentials. Preserve client content and history when a member or social connection is removed. Use a staged, confirmed deletion workflow and state honestly when encrypted backups expire rather than claiming immediate erasure. Test restore and deletion propagation across database, media, search, cache and processors.
+
+**When to apply:** Multi-tenant SaaS design, privacy and contract planning, storage architecture, workspace closure, backup/recovery and incident response.
+
+**Current example:** `docs/CLIENT_DATA_LIFECYCLE_AND_RECOVERY.md` defines proposed treatment for business facts, research, brand assets, content, approvals, handoffs, metrics, audit, credentials and backups. Exact retention periods and RPO/RTO remain undecided until legal review and infrastructure selection.
