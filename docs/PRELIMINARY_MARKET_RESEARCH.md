@@ -1518,3 +1518,76 @@ This is a substantive adaptation, not a small configuration exercise. Several it
 A smaller custom platform using independently designed modules and permissively licensed dependencies may better preserve ownership/control, but will require building and maintaining publishing adapters, OAuth, queues, media and provider-specific reconciliation. We should compare that against obtaining a commercial TryPost licence/exception and against a clean-room integration that uses TryPost only as an external service (with counsel confirming the boundary).
 
 **No licence was purchased, no author was contacted, no code was modified, no install/test/runtime/deployment occurred, and no legal conclusion is being offered. Obtain qualified open-source licensing advice before adopting or modifying AGPL software for a closed-source commercial SaaS.**
+
+
+## 2026-12-21 — Custom platform vs TryPost: component-by-component reuse assessment
+
+### What TryPost already provides (source-verified)
+
+TryPost's pinned `composer.json`, `package.json`, `Workspace`, `Post`, `SocialAccount`, `PublishToSocialPlatform`, OAuth controller and production Compose files show a broad Laravel/Vue application, not merely a posting API. It includes:
+- User/account/workspace membership and roles, workspace-scoped resources and policies.
+- Social identity connection/reconnection, OAuth state/session flow, encrypted primary token fields, account status and permission/scope metadata.
+- Post composer, per-platform content/media configuration, media storage/import and upload flows.
+- Platform publisher adapters and a central queued publishing job; Redis/Horizon, per-post unique job/overlap lock, retry/checkpoint logic and scheduler.
+- Calendar, queues, posting schedules, recurrence, labels, ideas, templates, signatures and collaboration notes.
+- Analytics collection and publication metrics, webhook integrations, RSS/repurpose automation.
+- REST API, MCP server, realtime events and notifications.
+- Docker production stack, health/operational tooling and test suites.
+
+The repository is large (pinned tree lists 3,185 PHP files, 1,119 TypeScript/Vue files and 1,092 test files). Those counts include all source/test files at that revision and are not estimates of code we need to adopt.
+
+### Product-specific modules we still need to build
+
+| Our module | Purpose | TryPost reuse? | Recommendation |
+|---|---|---|---|
+| Business onboarding/profile | Guided intake: business, services, audience, location, offers, constraints, goals and unknowns | Workspace/member model is reusable conceptually; business profile/intake workflow is not the same | Build our own |
+| Public presence research | Analyse website, public profiles, positioning and source-backed facts | RSS/repurpose and basic channel data are not a research engine | Build our own |
+| Competitor/market research | Competitor discovery, evidence, market/audience themes, freshness and confidence | No equivalent strategic research workflow identified | Build our own |
+| Brand knowledge/evidence store | Approved facts, claims, sources, assets, tone, prohibited claims, expiry/review | Workspace media/labels/templates are partial primitives only | Build our own |
+| Strategy and campaign planning | Goals, audience segments, pillars, positioning, campaign briefs and rationale | Ideas/templates may help UI concepts; no full marketing strategy system | Build our own |
+| Calendar/content orchestration | Monthly/campaign plan, channel-specific post variants, draft/revision workflow | Strong overlap: calendar, queues, posts, labels, templates, schedule | Reuse conceptually or integrate only if licence resolved |
+| AI generation | Caption, visual brief, carousel/story, scripts and variants with fact grounding | Laravel AI integration and AI composer are useful reference, not our policy layer | Build our own orchestration/prompt/evidence controls; provider adapters separately |
+| Client approval portal | Strategy/calendar approval distinct from individual post approval; exact content-version approval; comments/revisions | Existing workspace approvals are a partial base but have bypasses/version-binding gap | Build or replace approval domain service |
+| Social OAuth and account registry | Securely connect, identify, scope and disconnect provider assets | Strong feature coverage; security fixes and data ownership mismatch | Reuse only after licence decision; otherwise implement provider-specific OAuth |
+| Media pipeline | Upload, validate, transform, store, attach, export | Strong overlap; safe fetch/upload patterns are useful | Use a separately licensed media library or implement minimal secure pipeline |
+| Publishing adapters | Official API requests, provider-specific validation and result mapping | Significant existing value across many networks | Highest reuse value, but AGPL makes direct incorporation a legal decision; otherwise implement adapters independently against official APIs |
+| Job/retry/reconciliation engine | Scheduling, idempotency, provider checkpoints, uncertain outcome handling | Strong existing patterns | Reuse patterns, not code, unless licence cleared |
+| Analytics/learning | Collect metrics, attribute posts, compare periods, evaluate recommendations | TryPost has platform analytics primitives; our learning/recommendation logic is distinct | Start with only approved first-client metrics; build our own interpretation layer |
+| Tenant/admin/security | Client isolation, roles, audit, data export/deletion, approvals | Existing workspace patterns useful but must be hardened | Design as first-class domain from start |
+| API/MCP/automation | Controlled AI agent operations, tool scopes, audit and approval gates | TryPost has extensive API/MCP surface | Build later after core workflows; do not expose broad automation early |
+| Billing/usage/wallet | SaaS subscription, usage and payment | Not needed while no-payment rule applies | Defer completely |
+| RSS, repurpose, webhooks, Telegram, Discord, broad social networks | Additional automation/integrations | TryPost includes many | Defer until a verified business need exists |
+
+### What we should NOT build initially
+
+Avoid recreating the breadth of TryPost. For the first client, do not start with:
+- 10+ social networks, all media types and all provider analytics.
+- Public REST API, MCP server, webhook marketplace or third-party automation.
+- RSS ingestion, repurpose automation, recurring post series, wallet/billing, subscription plans.
+- Real-time collaboration, advanced queues, complex drag-and-drop calendar and multi-step approval chains.
+- Full self-service customer signup, white-labeling, agency billing or custom role builder.
+- Automatic publishing before the exact per-post approval, provider eligibility and retry safety are proven.
+
+### Smallest sensible first-client architecture
+
+1. **Tenant and business core:** business workspace, owner/team membership, business profile, brand facts/evidence, assets and audit trail.
+2. **Marketing intelligence:** source registry, website/social research snapshots, competitor observations, audience/market insights with citations, freshness and confidence.
+3. **Planning and content:** strategy, campaign, content pillar, monthly calendar, post draft, per-platform variants, media assets, feedback and immutable revisions.
+4. **Approval state machine:** separate strategy/calendar approval from post approval; approval binds to a content+media+destination+scheduled-time version; any material edit invalidates approval; publisher rechecks it immediately before provider request.
+5. **Minimal social integration:** start with Meta only after eligibility/permission review. OAuth identities and credentials belong to a tenant; use official APIs and explicit least-privilege scopes. Store provider account identity separately from the post target.
+6. **Publishing engine:** persistent job queue, scheduler, idempotency key/unique post job, per-account rate limiting, provider-specific result/reconciliation state, bounded retry; uncertain outcome must be reconciled before resend.
+7. **Metrics and reporting:** start with available, permitted metrics; record source, time, account and provider definitions; separate raw provider values from our derived measures.
+8. **Operator tools:** logs, job failures, reconnect prompts, backups, export/delete and security audit.
+9. **Later interfaces:** client dashboard first; internal admin next; REST/MCP only after stable permission/approval rules.
+
+### Stack direction (provisional, not selected)
+
+TryPost demonstrates a coherent Laravel 13 + PHP 8.2+ + PostgreSQL + Redis/Horizon + Vue 3/TypeScript/Inertia stack. It has mature first-party support for queues, policies, encrypted casts, migrations and tests. This stack is a reasonable candidate for a clean custom application, but it is not yet approved; confirm supported PHP/Node versions and current stable compatibility at build time. A clean implementation could use Laravel and independently licensed libraries without copying AGPL-covered TryPost code. Do not copy its source snippets, provider adapter implementation or substantial expressive structure until licence review resolves rights. General architectural ideas and facts are distinct from copying code, but get counsel where uncertain.
+
+A separate publishing service boundary can be evaluated, but do not assume it removes AGPL obligations. A clean-room adapter layer based on official provider documentation may preserve proprietary ownership better, at the cost of building/maintaining OAuth, API adapters, media handling and provider reconciliation.
+
+### Build-vs-reuse conclusion
+
+The best near-term route is **custom business-intelligence, strategy, content and approval domain + minimal first-provider integration**, not a full clone of TryPost. Use TryPost as a research/reference implementation for operational patterns. Reconsider direct code reuse only after (a) licensing advice/commercial permission, and (b) a written hardening plan with tests for every approval and tenant boundary.
+
+This is a design recommendation, not an implementation decision. No architecture, language, framework, database or provider adapter has been approved or built.
