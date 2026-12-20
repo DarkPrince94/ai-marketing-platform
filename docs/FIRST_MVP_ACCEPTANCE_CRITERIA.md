@@ -418,3 +418,9 @@ See docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md. These are future-release accep
 - If Urdu/RTL is in release scope, mixed-direction content, reading order, punctuation, forms and keyboard navigation are tested.
 
 See `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md`. Criteria are proposed; no UI or accessibility test has been implemented or run.
+
+
+**AC-A11Y08 — WCAG review is complete, not sample-only**
+- Before any accessibility conformance claim, the final UI receives a full applicable WCAG 2.2 AA criterion review; the plan's 15 core test areas are a risk-based minimum, not the complete standard.
+- Applicable WCAG 2.2 AA checks include redundant entry (3.3.7), accessible authentication minimum (3.3.8), and pause/stop/hide for moving content (2.2.2).
+- AAA criteria are clearly identified as optional enhancements and are not mislabelled as AA requirements.
