@@ -1,6 +1,6 @@
 # Proposed Technical Architecture
 
-**Status:** Proposed technical design — no stack selection or implementation approved  
+**Status:** Preferred stack recommendation documented in `TECH_STACK_DECISION_AND_IMPLEMENTATION_GUIDE.md`; awaiting founder approval and Claude's full-package audit. No implementation approved  
 **Date:** 21 December 2026  
 **Decision context:** Independent SaaS, first workspace The SJ Academy, zero-payment constraint, no real client accounts or credentials.
 
@@ -9,10 +9,10 @@
 Adopt a **modular monolith** for the first product: one deployable application with clear internal business modules, one primary relational database, and a separately runnable background worker using the same codebase.
 
 **Provisional stack for evaluation**
-- Backend: Laravel 13 (PHP 8.3+).
-- Frontend: React 19 + TypeScript + Inertia 3, built with Vite, in the same application repository.
-- Primary database: PostgreSQL; prefer a mature supported release such as PostgreSQL 18 initially, subject to compatibility checks at implementation time.
-- Local development queue: Laravel database queue; run a worker process separately. Evaluate Redis only when measured workload or concurrency requirements justify it.
+- Backend: Laravel 13 (preferred runtime PHP 8.5; framework minimum PHP 8.3).
+- Frontend: React 19.3 + TypeScript + Inertia 3, Tailwind CSS 4 and selectively adopted shadcn/ui components, built with Vite in the same application repository.
+- Primary database: PostgreSQL 18.x (current 18.7 maintenance line at review); do not move to newly released PostgreSQL 19.0 without a compatibility and maturity review.
+- Local development queue: Laravel database queue; run a worker process separately. Evaluate Redis only when measured workload or concurrency requirements justify it. Preferred Node build runtime: Node.js 24 LTS; exact patch versions pinned after environment check.
 - File/media storage: private local storage in development behind a storage interface; choose durable private object storage only after cost, encryption, access and backup review.
 - Scheduling: Laravel scheduler, initially for internal maintenance and research tasks; no automatic social publishing in the first MVP.
 - API: internal server-rendered/Inertia requests initially; add a versioned external REST API only when an actual integration/client requirement exists.
@@ -285,3 +285,14 @@ Each process, storage layer and backup has its own cost, availability, security 
 - PostgreSQL RLS can enforce row visibility/modification policies but table owners and BYPASSRLS roles can bypass it; it is not a substitute for application checks.
 - Next.js self-hosting introduces reverse-proxy and shared-cache/encryption-key considerations for multi-instance deployments; no separate Next.js app is recommended for this MVP.
 - **No stack is approved. No installation, code, local configuration, cloud deployment, account connection, paid service or provider API call was performed.**
+
+
+## 17. Updated technology selection reference
+
+The detailed preferred stack, version rationale, alternatives, developer-tooling safety rules, social-provider compatibility and current official sources are maintained in:
+
+- `docs/TECH_STACK_DECISION_AND_IMPLEMENTATION_GUIDE.md`
+- `docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md`
+- `docs/FUTURE_TECHNOLOGY_AND_FEATURE_CANDIDATES.md`
+
+Those documents supersede older provisional stack notes where they conflict. The modular-monolith and domain-module design remains compatible. The exact stack still requires founder approval and Claude's independent review.
