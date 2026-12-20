@@ -1185,3 +1185,15 @@ Recurrence, queue movement, uploads, notes/reactions, webhooks, labels/stages an
 - MCP registers the relevant post, approval, media, notes, recurrence, queue, ideas, labels, webhooks, analytics and social-account tools. Shared actions and request rules provide parity patterns; upstream parity tests exist but have not been run by us.
 
 Remaining blockers are unchanged: final publisher approval/version recheck, recurring-occurrence approval, Mastodon SSRF coverage, composite tenant constraints and remaining provider/API auxiliary route review.
+
+### 2026-12-21 — Auxiliary social-account and media path review
+
+- Social-account list is workspace-scoped and its API resource omits credentials. Cross-workspace account views are denied as 404.
+- Pinterest, TikTok, Instagram audio and Discord helper endpoints authorise account view and verify provider type. Pinterest board creation and Instagram audio lookup also require create-post permission; read-only metadata endpoints need view permission.
+- Channel insights checks workspace and channel view and scopes reporting by the account/workspace. Schedule management requires manageAccounts; copying a schedule resolves the source from the current workspace. Schedule changes and queue moves use channel locks and queue reflow.
+- Media URL attachment uses RemoteMediaImporter and SafeHttpFetcher: guarded/pinned DNS, per-hop redirect validation, bounded transfer, MIME sniffing and media size limits. This path has a good SSRF defence. It does not resolve the separate Mastodon instance URL issue, where later provider requests must also be guarded.
+- Upload creation requires create-post permission and validates type/size; signed callback uses signed URL, throttle and atomic one-use cache claim, then stores to the signed workspace. A shared atomic cache is an operational requirement.
+- Webhook management is restricted to manageWebhooks; replay checks log-to-webhook ownership. Webhook logs expose stored payload and response body to privileged webhook managers, so log access/retention needs explicit disclosure and data minimisation.
+- No cross-workspace exploit was demonstrated in the reviewed paths. This remains a static review, not runtime security testing.
+
+Remaining hardening blockers: final publisher approval/content-version recheck; recurrence worker approval bypass; Mastodon SSRF on every instance-directed call; composite workspace/social-account database constraint; and further provider-specific/OAuth/job audit.
