@@ -93,7 +93,7 @@ The source of truth for founder hardlocks is the Master Development Log and the 
 
 These are not all product blockers. Some are deliberate later-phase items, but the audit package must make them visible and consistently scoped.
 
-1. **Action-level permission catalogue:** The role matrix needs a complete list of sensitive actions and their required permissions, including delegation, revocation, exports, workspace closure, support access and approval delegation.
+1. **Action-level permission catalogue:** Addressed by `docs/ACTION_LEVEL_PERMISSION_CATALOGUE.md`, which defines workspace-scoped permission codes, actor rules, MVP/deferred boundaries, delegation/revocation, approval/publishing gates, export/closure/support controls, founder decisions and test obligations. **Design coverage recorded; implementation and founder approval remain pending.**
 2. **Approval invalidation rules:** Define the exact material fields and settings that invalidate an approval, and the final server-side publication preconditions.
 3. **Workflow state-transition tables:** Specify legal transitions, actor permissions, concurrency behaviour and recovery for strategy, calendar, content version, approval and publication records.
 4. **Threat-to-control-to-test traceability:** Map each major threat to prevention, detection, recovery and a testable security criterion.
@@ -160,4 +160,4 @@ The following supporting design/research records have been added:
 - `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md` and `docs/ARCHITECTURE_OPTIONS_AND_MVP.md` — aligned to the current stack recommendation.
 - `docs/PRELIMINARY_MARKET_RESEARCH.md` — dated technology/provider research addendum.
 
-This closes the documentation gap for recording a preferred stack and preserving useful deferred candidates. It does not close the implementation, provider approval, operational hosting, AI cost/privacy, accessibility test, deployment runbook, action-permission catalogue, or evidence-refresh gates. The stack remains a proposal pending founder approval and independent Claude review.
+This closes the documentation gap for recording a preferred stack and preserving useful deferred candidates. The action-level permission catalogue is now also documented. It does not close implementation, provider approval, operational hosting, AI cost/privacy, accessibility test, deployment runbook, or evidence-refresh gates. The stack remains a proposal pending founder approval and independent Claude review.
