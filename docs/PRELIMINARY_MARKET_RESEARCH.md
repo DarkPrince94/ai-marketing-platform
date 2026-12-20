@@ -1209,3 +1209,18 @@ Main social access/refresh tokens are encrypted at rest. The general metadata JS
 Mastodon instance SSRF remains a blocker: the connect flow performs an initial DNS guard, but app registration uses ordinary HTTP and persisted instance URLs are later called by publishing, verification, analytics and media resolver paths without SafeHttpFetcher. Validation must occur on every outbound request with DNS pinning and redirect controls.
 
 Refresh token handling has strong source-level patterns: per-account uniqueness/lock, explicit timeouts, reload after lock contention, bounded retries and refusal to overwrite tokens with blank values. These remain untested in our runtime.
+
+
+### 2026-12-21 — Provider eligibility and OAuth callback audit (pinned revision)
+
+Static inspection at TryPost commit `4e5b8d67ee44747e13cd9968136c0b3cd7929b59` confirmed:
+
+- The final `PublishToSocialPlatform` worker checks publication state, blocks, disconnected/token-expired status, required scopes, media and daily limits, but does not check YouTube's active-user/app-access eligibility before provider I/O. The upcoming-post connection check does check account usability, but it is only a preflight and does not replace a final worker-side eligibility check.
+- Connection verification jobs filter unusable accounts and distinguish temporary provider outages from confirmed token expiry. Token refresh is unique per account and includes recovery for selected concurrent refresh races. These are useful reliability patterns.
+- OAuth connection flow has good workspace and consent structure: pending workspace/reconnect details are session-bound, the callback rechecks workspace membership and manage-accounts permission, tokens stay server-side, the user selects identities explicitly, and account writes happen transactionally after permission revalidation.
+- When a provider does not return granted scopes, `reportedScopes()` falls back to requested scopes. Requested scopes are not proof of actual grants; represent this as unknown rather than verified (GP-040).
+- YouTube and Google Business callback exception handlers log full stack traces; YouTube channel lookup logs raw response bodies. These are potential sensitive-data exposure paths, not demonstrated leaks. Prefer allowlisted structured logs and provider-response redaction (GP-052).
+- Google grant revocation is delayed, encrypted in the queue, waits for pending connection attempts, and checks whether another channel still uses the same grant. Track remote revocation separately from local disconnect.
+- YouTube provider-data purge is separate from authored content deletion, but normal channel disconnect also deletes all channel posts and media. This remains incompatible with our content ownership/retention requirement (GP-051).
+
+No live OAuth, provider API, revocation, install or runtime test was performed. Remaining: provider-specific follow-up jobs, full tenant/database ownership constraints, then final adaptation-versus-custom-core assessment.
