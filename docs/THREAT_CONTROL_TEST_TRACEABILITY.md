@@ -92,3 +92,20 @@ Before enabling OAuth, automated scheduling/publishing, AI providers, webhooks, 
 - Provider-specific threat cases must be refreshed against official API and security documentation before implementation.
 
 **Status:** Proposed traceability baseline. It is a test plan, not evidence of security or compliance.
+
+
+## 8. AI gateway threat cases and verification requirements
+
+Before enabling any AI task, add tests for the platform-owned input/output gateway. At minimum:
+
+| Threat | Preventive control | Detection / response | Required test |
+|---|---|---|---|
+| Prompt injection in public web, uploaded or social content | Treat retrieved content as untrusted data; task-specific allowlisted prompts; no policy override | Record policy rejection/validation outcome without storing unnecessary prompt text | Inject instructions requesting secrets, cross-tenant data or publishing; verify they cannot change system policy or action authority |
+| Confidential or secret data sent to an unapproved provider | C0–C4 classifier, minimisation, provider/task allowlist, fail-closed input gate | Minimal allow/block event and security alert for repeated attempts | Verify C2 without approval and all C3/C4/secrets are blocked before any outbound request |
+| Cross-workspace retrieval leakage | Resolve workspace server-side; query-scoped access checks; no model-controlled workspace selection | Security event on denied access; avoid logging the sensitive payload | Use two workspaces and attempt prompt-based and identifier-based extraction; verify no foreign data reaches the provider |
+| Malicious or malformed model output | Strict schema validation, output scanning, bounded response and no direct tools | Quarantine/reject result; preserve safe error metadata | Test malformed JSON, unexpected fields, HTML/script, tool-call payloads and embedded URLs |
+| Unsupported factual claims | Evidence references and deterministic comparison to approved facts | Flag claim as unsupported/conflicting; human review | Supply contradictory/missing facts and verify claims are flagged or omitted, not marked verified |
+| Provider drift, stale terms or hidden paid failover | Provider registry with review date/status; feature flags and hard quota | Deny call; notify operator; manual fallback | Mark provider stale or exhaust quota and verify no call, no paid failover and no alternate provider bypass |
+| AI output attempts consequential action | No direct tools; application permissions and approval engine remain authoritative | Reject action-like output; audit the denied request | Verify model cannot approve, publish, connect account, alter membership or send messages |
+
+All these are **required future tests**, not tests already run. The detailed acceptance IDs are AC-AI01–AC-AI05. See `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`.
