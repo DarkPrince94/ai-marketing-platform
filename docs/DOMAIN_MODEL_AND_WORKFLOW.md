@@ -1,0 +1,219 @@
+# Domain Model and End-to-End Workflow (Conceptual)
+
+**Status:** Proposed design for review — not approved for implementation  
+**Date:** 21 December 2026  
+**Scope:** First-client MVP for The SJ Academy, with a path to multiple isolated client workspaces  
+**Framework/database:** Intentionally unspecified
+
+## 1. Design principles
+
+1. **Tenant-first:** Every client-owned record belongs to one workspace. A user can access it only through an active membership and an explicit role/permission.
+2. **Evidence before claims:** Business facts and research observations retain their source, capture date, confidence and review status. Unknown is a valid state; AI must not fill gaps with invented facts.
+3. **Separate planning from publishing:** Strategy approval, calendar approval and individual post approval are distinct decisions. None implies another.
+4. **Immutable approval:** An approval applies to one exact content version and its publication context. Editing creates a new version and invalidates the previous approval.
+5. **Human-controlled first release:** The MVP prepares an auditable publishing handoff. It does not connect social accounts or publish automatically.
+6. **Provider independence:** Core business, research, strategy and content records do not depend on Meta-specific identifiers or provider data models.
+7. **Auditable lifecycle:** Record who did what, when, to which version and the outcome. Do not log credentials or unnecessary personal data.
+8. **Portable client data:** Provide a path to export client-owned records and assets; disconnection must not erase authored work.
+
+## 2. Conceptual domain map
+
+```text
+Platform
+  └── Workspace (one client business)
+       ├── Memberships ── Users
+       ├── Business Profile
+       │    ├── Services / Offerings
+       │    ├── Audience & Goals
+       │    └── Brand Assets
+       ├── Evidence Library
+       │    ├── Sources
+       │    ├── Verified Facts
+       │    └── Research Observations
+       │         └── Competitor / Market Notes
+       ├── Marketing Strategy
+       │    ├── Objectives
+       │    ├── Audience Segments
+       │    ├── Content Pillars
+       │    └── Campaigns
+       ├── Content Calendar
+       │    └── Content Items
+       │         ├── Immutable Content Versions
+       │         │    ├── Channel Variants
+       │         │    └── Media Attachments
+       │         ├── Feedback / Revision Requests
+       │         └── Approval Decisions
+       ├── Publishing Handoffs (MVP)
+       ├── Performance Observations / Reports
+       └── Audit Events
+```
+
+This is a logical map, not a physical schema. Some concepts may later be represented as attributes or child records rather than separate tables.
+
+## 3. Core entities and responsibilities
+
+| Entity | Responsibility and important fields | Ownership / rule |
+|---|---|---|
+| **Workspace** | Client boundary, display name, status, timezone, locale and lifecycle state | Root tenant. The SJ Academy is one workspace; each future client gets a separate one. |
+| **User** | Login identity and security settings | Platform identity, not client-owned. |
+| **Membership** | User-to-workspace link, role, status, invitation and revocation dates | A user may belong to multiple workspaces; permissions are evaluated per membership. |
+| **Role / Permission** | Explicit allowed actions such as manage members, edit strategy, review content, approve posts, manage assets, view reports | Least privilege; do not infer approval rights from being able to draft or publish manually. |
+| **Business Profile** | Legal/public name, location, website, contact channels, business description, services, target audience, goals and constraints | Workspace-scoped; each field should indicate who supplied it and whether verified. |
+| **Evidence Source** | URL or source identifier, source type, title, publisher, captured-at date, access date and notes | Workspace-scoped where collected for that client; avoid storing unnecessary third-party personal data. |
+| **Fact / Research Observation** | Claim, category, source link(s), confidence, valid-from/to, review state, reviewer and notes | Distinguish client-confirmed fact, externally sourced observation, hypothesis and recommendation. |
+| **Brand Asset** | File reference, media type, dimensions, checksum, licence/usage note, approval state and alt text | Workspace-owned; validate upload and access. Do not assume an uploaded image has unrestricted usage rights. |
+| **Strategy** | Goals, positioning, audience, pillars, channel approach, rationale, status and version | Strategy review is separate from calendar and post approval. |
+| **Campaign** | Name, objective, audience, start/end dates, message and associated strategy | Workspace-scoped; no campaign-level approval should silently approve its posts. |
+| **Calendar Item** | Planned topic, date, channel intent, campaign/pillar, owner and status | A planning object; not itself permission to publish. |
+| **Content Item** | Stable identity for a post idea/draft, owner, campaign and lifecycle state | Tenant-scoped; changing the content creates a new version rather than overwriting approved history. |
+| **Content Version** | Exact text, channel-specific variants, media references/checksums, target, planned time/timezone, settings, author and creation time | Immutable after creation. New material changes create another version. |
+| **Feedback / Revision Request** | Reviewer, comment, requested change, timestamp and linked version | A request is not an approval; resolved feedback remains in history. |
+| **Approval Decision** | Approver, decision, exact version ID/hash, decision time, optional comment and policy context | Must be authorised, explicit and version-bound. Approval cannot be copied to another version. |
+| **Publishing Handoff** | Approved version, destination instructions, handoff actor/time, delivery status, optional proof/link and reported publish time | MVP manual record only. Must reference the exact approved version. |
+| **Performance Observation** | Metric name/value, source, account/post reference, measured-at time, period and definition | Record provenance; raw provider values separate from derived metrics. MVP can accept client-reported observations. |
+| **Audit Event** | Actor, workspace, action, object, object version, timestamp, outcome and safe metadata | Append-only where practical; no access tokens, passwords or raw provider payloads. |
+
+### Important modelling choices
+
+- Store the workspace ID on tenant-owned records and enforce ownership in both application authorisation and database relationships where feasible.
+- When a row references another tenant-owned row, validate that both belong to the same workspace. Prefer composite database constraints where supported; do not rely only on UI filtering.
+- User identity and workspace membership are different concepts. Removing a membership must immediately remove access without deleting the user's other workspace memberships.
+- A platform operator may have a support role, but cross-tenant access must be explicit, time-limited where practical and audited. No silent global browsing of client content.
+- Client-owned brand assets, content and research should remain exportable independently of social-account connection status.
+
+## 4. Content and approval state model
+
+```text
+Draft
+  └── Submit for review → In Review
+       ├── Request changes → Changes Requested → Draft (new version)
+       └── Approve exact version → Approved
+              └── Create handoff → Handed Off
+                     ├── Confirmed published → Published
+                     ├── Not published / issue → Action Required
+                     └── Withdrawn → Withdrawn
+```
+
+- A rejected or change-requested version is retained for history; edits create a new version.
+- “Approved” means the exact version was approved, not that a post is guaranteed to be published.
+- “Handed Off” means the content was provided to an authorised person for manual publication; it is not proof of publication.
+- “Published” requires a recorded confirmation source, such as a public post URL or an explicit client/operator confirmation. Label self-reported confirmation accordingly.
+- Later automated scheduling may add Scheduled, Publishing, Retry Pending and Failed states, but must not weaken the approval invariant.
+
+### What an approval binds to
+
+Create a deterministic approval snapshot from:
+- Exact caption and all channel-specific text/format variants.
+- Media asset IDs plus content hashes (not just filenames or mutable URLs).
+- Destination identity (workspace and selected page/account reference).
+- Planned date/time and timezone.
+- Material provider settings (for example, link or first-comment options, if used).
+
+Store a version identifier and cryptographic hash of a canonical representation. The approval record points to both. If any bound value changes, the content is no longer approved. Do not update a version's underlying media file in place.
+
+### Approval checks
+
+At approval time:
+1. Authenticate the user and check active membership.
+2. Check explicit permission to approve this content.
+3. Confirm the version belongs to the same workspace and is the current review candidate.
+4. Show the exact text, media, destination and planned time to the reviewer.
+5. Store the decision against that immutable version and its hash.
+
+At manual handoff time (and again before any future automated provider call):
+1. Recheck workspace membership and action permission.
+2. Recheck the version hash and approval decision.
+3. Recheck destination ownership and current connection/provider eligibility, if an integration exists.
+4. Confirm the handoff/publish request references the approved version.
+5. Record the outcome and actor. If any check fails, block the action and request review.
+
+No direct-publisher role, AI agent, bulk operation, retry, recurring series or administrative convenience may bypass these checks. The MVP has no recurring publishing.
+
+## 5. First-client end-to-end workflow
+
+| Step | Actor | Action | Output / control |
+|---|---|---|---|
+| 1. Create workspace | Platform operator | Create The SJ Academy workspace and invite the authorised owner | Tenant boundary and initial membership; no social credentials requested |
+| 2. Complete profile | Client owner / authorised team | Confirm services, location, contact, audience, goals, constraints and brand assets | Business profile with source/verification labels; unknowns remain marked |
+| 3. Research presence | Research operator | Review public website and profiles; record dated sources and observations | Evidence-backed baseline; distinguish fact, observation and hypothesis |
+| 4. Review market | Research operator | Identify a limited set of relevant competitors and audience themes | Small, traceable research set; no unsupported market claims |
+| 5. Build brand knowledge | Operator + client reviewer | Approve usable facts, tone guidance, visual assets and prohibited claims | Controlled knowledge base for content creation |
+| 6. Propose strategy | Marketing operator | Prepare goals, audience, pillars and campaign direction | Strategy version submitted for client review |
+| 7. Approve strategy | Client approver | Approve or request changes | Separate strategy decision and revision history |
+| 8. Plan calendar | Marketing operator | Propose topics, channels and dates | Calendar plan; no post is thereby approved |
+| 9. Review calendar | Client approver | Approve or request changes to plan | Calendar decision; individual posts still need approval |
+| 10. Draft content | Marketing operator | Create copy and creative brief/assets per planned item | Versioned drafts linked to evidence and brand rules |
+| 11. Review post | Client approver | Inspect exact text, media, target and planned time | Approve exact version or request changes |
+| 12. Revise if needed | Marketing operator | Make changes and create a new version | Prior approval no longer applies; resubmit |
+| 13. Handoff | Authorised operator | Provide approved content for native platform publishing | Handoff record tied to approved version |
+| 14. Confirm outcome | Client owner / operator | Record public link or clearly labelled self-report | Published status with evidence/provenance |
+| 15. Report and learn | Marketing operator + client | Review available metrics and feedback | Report separates measured data from interpretation and recommendations |
+
+## 6. Permissions — minimum first release
+
+| Action | Client owner | Client contributor | Marketing operator |
+|---|---:|---:|---:|
+| View workspace content | Yes | Yes, if granted | Only assigned workspace |
+| Edit business profile / brand knowledge | Yes | If granted | Propose edits; client confirmation for verified facts |
+| Create research / strategy / calendar | Yes | If granted | Yes |
+| Approve strategy/calendar | Yes | Only if explicitly granted | No, unless separately authorised by client |
+| Draft/edit content | Yes | If granted | Yes |
+| Approve individual post | Yes | Only if explicitly granted | No, unless separately authorised by client |
+| Create publishing handoff | Yes | Only if explicitly granted | Only if explicitly authorised |
+| Manage memberships | Yes | No | No by default |
+| Export workspace data | Yes | No by default | Only with explicit support authorisation |
+| Permanently delete workspace | Explicit owner confirmation and separate process | No | No |
+
+These are proposed defaults. A future permission model may be more granular, but avoid a complex custom role builder in the MVP.
+
+## 7. Research and AI evidence rules
+
+- Every externally sourced factual claim used in a strategy or post should point to a source record or an explicitly client-confirmed fact.
+- Record capture date and source URL; public pages can change or disappear.
+- Label content elements as verified, client-confirmed, observed, hypothesis, recommendation or unknown in the internal evidence model.
+- AI-generated text is a draft, never evidence. It cannot turn a hypothesis into a fact or invent a quote, result, fee, testimonial, credential or statistic.
+- If evidence is missing, either omit the claim or ask the client for confirmation.
+- Research recommendations should explain their rationale and uncertainty; do not imply that a competitor's public post proves their business performance.
+- Human review is required before an item enters client approval.
+
+## 8. Reporting model for the MVP
+
+Keep four categories separate:
+1. **Workflow measures:** drafts, review requests, approvals, revisions and handoffs.
+2. **Confirmed publishing records:** public URL, date and who confirmed it.
+3. **Performance observations:** metrics supplied by the client or captured from an explicitly authorised source, with source and measurement time.
+4. **Interpretation:** analysis and recommendations, clearly labelled as derived.
+
+Do not fabricate impressions, reach, engagement, follower growth or conversions. Do not compare metrics across platforms without explaining differences in definitions and measurement windows.
+
+## 9. Failure and exception handling
+
+- If a reviewer loses membership or approval rights, their pending decision cannot be accepted.
+- If a version changes after approval, block handoff and request new approval.
+- If media is missing, inaccessible or has a different checksum, block handoff.
+- If destination details are ambiguous, block handoff rather than choosing an account automatically.
+- If publication is reported but no evidence/link is available, label it “client-reported” rather than “verified”.
+- If an operator disconnects a social account in a later release, preserve authored content and audit history; track remote token revocation separately.
+- If a workspace is deleted, require owner confirmation, explain scope, provide export opportunity and record the deletion workflow. Retention exceptions must be documented.
+
+## 10. Not decided by this document
+
+- Framework, programming language, database and hosting.
+- Exact physical schema, indexes and migration strategy.
+- Identity provider, MFA and session/token design.
+- AI model/provider and inference route.
+- Meta app type, scopes, OAuth route and automated publishing design.
+- Detailed retention periods and jurisdiction-specific legal requirements.
+- Exact reporting metrics and future provider coverage.
+
+## 11. Review checklist before implementation
+
+- [ ] User approves the proposed domain boundaries and terminology.
+- [ ] User approves the separate strategy, calendar and post approval stages.
+- [ ] User approves manual publishing handoff as the first-client MVP.
+- [ ] Client roles and default permissions are confirmed.
+- [ ] Business facts/evidence labels and client confirmation process are agreed.
+- [ ] Export, retention and deletion requirements are defined.
+- [ ] Legal/licence and zero-cost infrastructure gates remain visible in the implementation plan.
+
+**No implementation has been performed by creating this document.** It is a conceptual model intended to be reviewed and corrected before choosing a framework or database.
