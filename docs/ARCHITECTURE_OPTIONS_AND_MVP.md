@@ -75,7 +75,10 @@ At the end, produce a short pilot findings note: workflows validated, features u
 - Automated Facebook/Instagram OAuth and publishing until Meta app access, business verification, exact scopes, App Review/Advanced Access and account eligibility are verified.
 - Additional social networks, public REST/MCP, webhooks, RSS/repurpose, recurring posts and autonomous agents.
 - Billing, subscriptions, wallet, white-labeling, agency hierarchies and self-service signup.
-- Automated competitor monitoring and alerts; retain manual, dated competitor research in the MVP.\n- Advanced analytics, connected-account attribution and automated optimisation/learning loops.\n- Paid advertising account connections, campaign activation and spend; these require separate founder approval and a defined budget cap.\n- Automatic discovery of provider limits and resource quotas; the MVP uses a transparent internal allowance only, with later verified limits shown separately.
+- Automated competitor monitoring and alerts; retain manual, dated competitor research in the MVP.
+- Advanced analytics, connected-account attribution and automated optimisation/learning loops.
+- Paid advertising account connections, campaign activation and spend; these require separate founder approval and a defined budget cap.
+- Automatic discovery of provider limits and resource quotas; the MVP uses a transparent internal allowance only, with later verified limits shown separately.
 - Complex multi-stage approvals, live collaboration and broad automation.
 
 ### AI generation and the zero-cost rule
