@@ -341,3 +341,19 @@ If any critical item cannot be delivered safely within the approved zero-payment
 ## 17. Current implementation status
 
 This document is a proposed architecture baseline. No authentication, MFA, sessions, encryption, key storage, tenant policy, audit logging, security headers, upload pipeline, monitoring or incident runbook has been implemented or tested. No provider or paid service has been selected. No client credentials or social accounts have been collected.
+
+
+## 18. Reference standards and implementation guidance
+
+These are reference materials, not a claim of certification or legal compliance. Recheck the stable versions when implementation begins.
+
+- OWASP Application Security Verification Standard (ASVS), stable 5.0.0: https://asvs.owasp.org/
+- OWASP Authentication Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+- OWASP Password Storage Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- OWASP Session Management Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+- OWASP CSRF Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+- OWASP Cross-Site Scripting Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+- OWASP SQL Injection Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+- OWASP Transport Layer Security Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html
+- OWASP Cryptographic Storage Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
+- NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management (published July 2025): https://csrc.nist.gov/pubs/sp/800/63/B/4/final
