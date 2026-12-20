@@ -2,7 +2,7 @@
 
 **Status:** Research recommendation only — no architecture or implementation approved  
 **Review date:** 21 December 2026  
-**Product:** AI Marketing Platform (standalone multi-client SaaS; intended eventual integration with be.eaze.ness)  
+**Product:** Standalone AI Marketing Platform (independent product; no be.eaze.ness hierarchy dependency)  
 **First client:** The SJ Academy
 
 ## 1. Decision context
@@ -41,7 +41,7 @@ The first useful slice should prove the full client-facing marketing workflow wi
 
 ### Include in the first slice
 
-1. **One isolated workspace:** The SJ Academy, owner access, minimal roles, tenant-scoped data and audit trail.
+1. **One isolated workspace:** The SJ Academy, minimal authenticated product-operator access, tenant-scoped data and audit trail. The client approver is named externally; no client login or role system is required.
 2. **Business onboarding/profile:** verified business facts, services, target audiences, geography, goals, tone, constraints and explicit unknowns.
 3. **Public-presence research:** review the academy website and public social presence; store source URL, capture date, claim, confidence and review status.
 4. **Competitor and audience research:** small, manually reviewable research set; distinguish sourced facts from hypotheses and recommendations.
@@ -98,7 +98,7 @@ A material change creates a new version and resets approval. The server must re-
 
 ## 6. Minimum data and service boundaries
 
-- **Tenant/business domain:** workspace, memberships, roles, business profile, brand facts, evidence, assets and audit events.
+- **Product access and business domain:** minimal operator authentication, workspace boundary, business profile, brand facts, evidence, assets and audit events. Client memberships/roles are deferred.
 - **Research domain:** source registry, observations, competitor records, confidence, freshness and review state.
 - **Marketing domain:** goals, strategy, campaigns, pillars, calendar items and content briefs.
 - **Content domain:** posts, channel variants, media, immutable revisions, feedback and approval events.
@@ -143,4 +143,4 @@ This section supersedes the older statement that the framework/database were ent
 
 ## Product-first scope clarification — 21 December 2026
 
-The standalone AI Marketing Platform is built before adding users and management. The first-client MVP uses one minimal authenticated product operator and isolated client business workspaces. It does not require client accounts, team invitations, workspace membership administration, role builders, partnership statuses, organisational hierarchy, reporting lines or multi-business consolidated dashboards. The named client approver may approve through an external communication method; the operator records explicit approval evidence against the exact immutable post version. A client portal and multi-user management are later, separable capabilities. Workspace isolation, operator authentication, auditability and exact-version approval remain mandatory.
+The standalone AI Marketing Platform is built before adding client users and management. The wider be.eaze.ness hierarchy, partnership and organisational-management model is explicitly outside this product's initial scope. The first-client MVP uses one minimal authenticated product operator and isolated client business workspaces. It does not require client accounts, team invitations, workspace membership administration, role builders, partnership statuses, organisational hierarchy, reporting lines or multi-business consolidated dashboards. The named client approver may approve through an external communication method; the operator records explicit approval evidence against the exact immutable post version. A client portal and multi-user management are later, separable capabilities. Workspace isolation, operator authentication, auditability and exact-version approval remain mandatory.
