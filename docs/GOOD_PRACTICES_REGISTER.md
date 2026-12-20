@@ -290,4 +290,4 @@ These clarifications are based on static source inspection of TryPost's pinned d
 
 **When to apply:** Before selecting a publishing provider, designing OAuth, estimating launch readiness or promising multi-tenant integrations to clients.
 
-**Current example:** Meta documents a Tech Provider verification gate for business-created/claimed apps accessing listed permissions for other businesses, with separate Advanced Access/App Review requirements. Owner/app-role testing is not evidence of multi-client readiness.
+**Current example (checked 21 December 2026):** Meta retired the separate Tech Provider Access Verification process on 9 October 2026. Business Verification and App Review/Advanced Access remain requirements for relevant multi-client permissions. The current Tech Providers documentation page still contains legacy Access Verification wording, so check dated announcements and the live App Dashboard rather than relying on stale documentation. Owner/app-role testing is not evidence of multi-client readiness.
