@@ -1571,3 +1571,6 @@ Initial documentation files were created on the default branch and fetched back 
 **Status and boundaries:** Documentation changes only. No founder decision was made about the stack, hosting, paid services, provider connections, code implementation or launch. The manual pilot has not started. No automated checker, application code, tests, installation, account connection, payment or deployment was performed.
 
 **Review handover:** After the changes are complete, a frozen review branch will be created from the exact main-branch commit. Claude should receive a ZIP from that branch plus `START_HERE.md` and `docs/CLAUDE_ARCHITECTURE_REVIEW_BRIEF.md`. Claude must verify the ZIP inventory and source branch before beginning the single read-only audit. Stage 1 remains on hold until the founder explicitly starts it.
+
+
+**Frozen review snapshot:** `design-review-2026-12-21-r1` — create this branch from the commit containing this entry. Use this branch, not moving `main`, for the next Claude ZIP handover. The branch is a review snapshot; later fixes belong on `main` and require a new snapshot name.
