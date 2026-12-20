@@ -543,6 +543,6 @@ These clarifications are based on static source inspection of TryPost's pinned d
 
 **When to apply:** Every user-facing web/mobile workflow, especially forms, dialogs, calendars, media previews and approval actions.
 
-**Evidence:** `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md` and AC-A11Y01–AC-A11Y07 in `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`.
+**Evidence:** `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md` and AC-A11Y01–AC-A11Y08 in `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`.
 
 **Status:** Proposed practice; no UI or accessibility test executed.
