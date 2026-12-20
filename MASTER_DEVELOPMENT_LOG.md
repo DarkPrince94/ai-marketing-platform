@@ -1307,3 +1307,19 @@ Initial documentation files were created on the default branch and fetched back 
 **Coverage:** Strategy, calendar, immutable content versions, approval decisions, first-MVP manual handoff and deferred automated publishing; includes allowed transitions, actor/permission guards, invalidation, idempotency, audit and founder decisions.
 
 **Status:** Documentation only. No workflow engine, database schema implementation, routes, UI, tests or publishing code were created.
+
+
+### 2026-12-21 — threat-to-control-to-test traceability
+
+**Purpose:** Link the security threat model to concrete preventive controls, detection/response expectations and test evidence.
+
+**Created:** `docs/THREAT_CONTROL_TEST_TRACEABILITY.md` — 22 threat scenarios covering tenant isolation, privileged access, escalation, revocation, approval integrity, concurrency, authentication, injection, uploads, SSRF, secrets, keys, backup/deletion, audit, third parties, dependencies, dashboards, future OAuth/publishing, support/export and reporting provenance.
+
+**Supporting documents updated:**
+- `docs/SECURITY_AND_PRIVACY_ARCHITECTURE.md` — links the threat matrix as the security verification companion.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — adds security verification acceptance criteria and evidence expectations.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — marks the design mapping addressed while keeping runtime verification pending.
+
+**Important limitation:** This is a threat/test plan only. No security control, test, penetration test or production safeguard was implemented or executed. OWASP ASVS requirement IDs will be selected after the stack and implementation are fixed; no mappings were invented.
+
+**Status:** Documentation created and pushed; fetch-back verification follows.
