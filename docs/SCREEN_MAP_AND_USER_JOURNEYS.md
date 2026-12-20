@@ -390,3 +390,12 @@ Notifications should reveal minimal information on lock screens and email previe
 ## 11. Accessibility acceptance reference
 
 The experience principles and responsive requirements in this screen map are converted into measurable tests in `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md`. That plan proposes WCAG 2.2 AA as the target and defines keyboard, screen-reader, contrast, focus, reflow, zoom, touch-target, form-error, status-announcement and task-based usability checks. The target remains subject to founder approval; no conformance claim or completed test is implied.
+
+
+## Product-first screen scope override — 21 December 2026
+
+The founder has directed that the standalone marketing product be built before adding users and management. The initial MVP screen map must therefore exclude client login/portal, workspace invitations, team/member administration, role assignment, partnership status, organisational hierarchy, consolidated multi-business dashboard and delegated permission management.
+
+The initial interface is for a minimally authenticated product operator working within isolated business workspaces. The operator can manage business knowledge, research, strategy, calendar, content, approval evidence, manual handoff and sourced reporting. Client review happens through an agreed external communication method during the MVP; the operator records the named client's explicit decision against the exact immutable content version. Show the approval state and evidence clearly. Never let the operator mark a post approved without recorded client confirmation.
+
+Keep the workspace boundary, operator authentication, audit history, exact-version approval and safe error states. A client portal and multi-user/team screens can be added later as a separate layer.
