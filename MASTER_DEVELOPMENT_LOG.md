@@ -1040,3 +1040,13 @@ Initial documentation files were created on the default branch and fetched back 
 - Passport keys must be configured as environment variables for durable deploys; otherwise container recreation can invalidate API/MCP tokens. Default compose contains example passwords/localhost/Reverb settings and requires secure production configuration.
 - No GHCR image pull, VM/container deployment, resource/load test, TLS, backup restore or runtime test performed. ARM64 support is not yet runtime verified.
 - Added the findings to preliminary market research.
+
+
+### 2026-12-21 — TryPost AGPLv3 licence and adaptation burden reviewed
+
+- Inspected pinned revision `4e5b8d67ee44747e13cd9968136c0b3cd7929b59` files `composer.json` and `LICENSE.md`. Composer declares `AGPL-3.0-only`; actual file is `LICENSE.md` (not `LICENSE`) and is GNU AGPLv3 dated 19 November 2007.
+- AGPLv3 allows commercial use and charging; it is not non-commercial-only and has no licence fee by itself. Section 13 requires a modified Program to prominently offer remote interacting users access to the modified version's Corresponding Source at no charge. Sections 5/6 add source/licensing duties when conveying covered modified works; section 5(c) licenses the covered work as a whole under AGPL, subject to aggregation rules.
+- **Material product risk:** adopting and modifying TryPost as a network SaaS core likely conflicts with a closed-source proprietary product expectation unless the actual architecture/licensing position is reviewed or a commercial exception is obtained. No commercial exception confirmed. Need qualified open-source counsel; no legal conclusion made.
+- High-priority hardening list documented: universal per-post approval (no direct publisher or recurrence bypass), immutable approval-to-content/media/destination/schedule version and final worker/retry recheck, DB tenant integrity, encryption of nested secrets, verified/unknown scope provenance, per-request Mastodon SSRF protection, final YouTube eligibility checks, structured redacted logs, non-destructive disconnect/retention, webhook secret/payload exposure, and operational recovery/backup tests.
+- TryPost remains a reference/possible base only, not approved foundation. Compare custom permissively licensed platform vs TryPost with a commercial exception vs external-service boundary reviewed by counsel.
+- Updated preliminary research. No licence purchased, author contacted, code changed, install/test/runtime/deployment performed or provider account connected.
