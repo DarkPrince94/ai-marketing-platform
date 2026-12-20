@@ -49,6 +49,8 @@ This brief defines two separate stages: (1) a read-only independent design audit
 
 ## 4. Documents to review
 
+Start with root `START_HERE.md` for the reading order and current MVP phase boundary. Also review `docs/SJ_ACADEMY_MANUAL_MARKETING_PILOT.md` as a proposed workflow-validation plan. Neither replaces the underlying source documents.
+
 Start with:
 
 1. `MASTER_DEVELOPMENT_LOG.md` — chronology, hardlocks, recorded decisions and status.
