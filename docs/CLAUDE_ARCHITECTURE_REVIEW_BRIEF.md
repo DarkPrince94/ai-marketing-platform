@@ -167,3 +167,16 @@ Do not produce code or modify documents. Do not mark a recommendation “approve
 Focus first on tenant isolation, workspace authority, permission enforcement, immutable approval, publishing boundary, data integrity and recovery. Style, naming and optional feature ideas are secondary.
 
 The review should challenge the design rather than simply praise it. Equally, do not propose a large redesign where a small documented correction is sufficient.
+
+
+## Newly added technology and provider research documents (21 December 2026)
+
+Include these in the same consolidated review when the founder confirms the full package is ready:
+- `docs/TECH_STACK_DECISION_AND_IMPLEMENTATION_GUIDE.md` — preferred clean-room stack, version choices, alternatives, coding-agent safety and implementation shape.
+- `docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md` — platform-by-platform API eligibility and manual fallback constraints.
+- `docs/FUTURE_TECHNOLOGY_AND_FEATURE_CANDIDATES.md` — tools and features preserved for later, with adoption triggers and licensing/cost notes.
+- Updated `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md`, `docs/ARCHITECTURE_OPTIONS_AND_MVP.md` and `docs/PRELIMINARY_MARKET_RESEARCH.md`.
+
+Review whether the proposed Laravel 13 / React 19.3 / Inertia 3 / PostgreSQL 18 stack is the easiest maintainable fit for this product and whether any existing domain, database, security, module or acceptance design needs changing. Check current official documentation and exact versions before recommending implementation. Do not replace the stack merely because another framework is popular; explain measurable product-fit benefits and migration consequences. Verify each social API independently; do not promise universal capability. Confirm that future-candidate tools are properly deferred rather than accidentally treated as approved dependencies.
+
+**Review remains on hold** until the founder explicitly says the full design/preparation package is complete and ready. Do not begin implementation.
