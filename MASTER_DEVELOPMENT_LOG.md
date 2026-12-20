@@ -1236,3 +1236,20 @@ Initial documentation files were created on the default branch and fetched back 
 - Fetched the newly created GitHub file and verified its content and key sections. This is a documentation baseline, not proof that requirements have been implemented or tested.
 - The independent Claude review is intentionally held until the remaining design, research and preparation work is completed, following the founder's sequencing decision.
 - **Status:** traceability matrix committed and content-verified; design remains proposed. No code, local machine, database, accounts, integrations, payment or deployment changed.
+
+
+## 21 December 2026 — Current technology, software and social API selection review
+
+- Rechecked official framework/runtime documentation, framework support policies, frontend tooling, database release/support status, browser testing, coding-agent tooling, automation/design/workflow candidates and official social-platform API documentation.
+- Created `docs/TECH_STACK_DECISION_AND_IMPLEMENTATION_GUIDE.md` with the preferred clean-room stack, version rationale, module fit, alternatives, provider architecture, developer-agent safety, test plan, deployment gates and official source list.
+- Preferred recommendation: Laravel 13 + PHP 8.5 + React 19.3 + TypeScript + Inertia 3 + Tailwind 4 + selective shadcn/ui + Vite + Node 24 LTS + PostgreSQL 18.x; Laravel database queue/worker and scheduler; Pest/PHPUnit, Playwright, Pint, GitHub Actions and Laravel Boost for local development-agent support.
+- PostgreSQL 19.0 is now supported but newly released; PostgreSQL 18.7 is preferred as the mature baseline at this review date. PHP 8.6 is also newly released; PHP 8.5 is preferred for first implementation unless compatibility evidence changes the decision.
+- Created `docs/FUTURE_TECHNOLOGY_AND_FEATURE_CANDIDATES.md` to preserve 35 useful tools/features and implementation patterns, including Canva APIs/MCP, n8n, Temporal, Redis/Horizon, Cloudflare serverless, AI SDK/providers, vector search, S3-compatible storage, Sentry/OpenTelemetry, REST/MCP/webhooks, provider adapters, media processing, accessibility, localisation and broader be.eaze.ness dashboard compatibility.
+- Created `docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md` documenting Facebook, Instagram, TikTok, LinkedIn, YouTube, Pinterest and X capabilities/eligibility constraints and manual fallback rules.
+- Updated `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md` and `docs/ARCHITECTURE_OPTIONS_AND_MVP.md` to align with the preferred stack proposal.
+- Added a dated current-technology addendum to `docs/PRELIMINARY_MARKET_RESEARCH.md`; older TryPost/Vue/PHP 8.2+ wording is explicitly historical reference, not the chosen clean-room stack.
+- Added GP-070 (provider-specific capability/eligibility), GP-071 (trigger-based future candidate register), and GP-072 (least-privileged local coding-agent access).
+- Updated the requirements traceability matrix and Claude review brief to include the new documents. Claude's consolidated review remains held until the founder confirms the entire preparation package is complete.
+- Cross-document assessment: existing modular-monolith, tenant isolation, multi-workspace membership, authority separation, immutable approval, provenance, audit and manual-handoff design remain compatible. Stack-related version/tooling details have been clarified. Hosting, object storage, AI provider, legal entity/provider access and external account integrations remain open gates.
+- **Evidence limitations:** official documentation and source-level policy checks only; no API credentials, live provider calls, developer app, code, runtime tests, account connection or production validation. Pricing/free-tier terms and permissions can change and must be rechecked before activation.
+- **Approval status:** preferred stack is a recommendation only, pending founder approval and the planned single consolidated Claude audit. No installation, Mac modification, payment, billing activation or deployment was performed.
