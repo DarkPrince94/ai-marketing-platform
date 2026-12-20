@@ -5,7 +5,7 @@
 **Last updated:** 18 December 2026  
 **Repository:** `DarkPrince94/ai-marketing-platform`  
 **Default branch:** `main`  
-**Visibility:** Private  
+**Visibility:** Public (verified on GitHub, 21 December 2026)  
 **Project stage:** Discovery and requirements definition; implementation not started
 
 > This is the authoritative, chronological record for the standalone AI Marketing Platform. Keep it current, beginner-friendly, evidence-based, and honest about what has and has not been done. Preserve failures and recovery history.
