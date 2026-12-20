@@ -65,6 +65,8 @@ Start with:
 12. `docs/ARCHITECTURE_OPTIONS_AND_MVP.md` — architecture route assessment and MVP scope.
 13. `docs/ARCHITECTURE_CONSISTENCY_AUDIT.md` — recent cross-document consistency findings.
 14. `docs/GOOD_PRACTICES_REGISTER.md` — relevant engineering/security practices.
+15. `docs/SJ_ACADEMY_MANUAL_MARKETING_PILOT.md` — proposed manual workflow-validation exercise.
+16. Root `START_HERE.md` — project scope, reading order, MVP phases and handover instructions.
 
 Read other project documents where needed to verify claims or identify missing context.
 
