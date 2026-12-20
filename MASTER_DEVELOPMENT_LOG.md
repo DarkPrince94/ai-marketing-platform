@@ -1112,3 +1112,19 @@ Initial documentation files were created on the default branch and fetched back 
 - Recorded the remaining user decisions about post approvers, publication confirmation, report exports and first-release language.
 - Added GP-062 to the good-practices register: release claims must be tied to testable acceptance criteria and recorded evidence.
 - **No feature was implemented or tested.** All criteria remain proposed; no framework, database, hosting, authentication, notification route or provider integration was selected. No paid service, payment details or client/social account was used.
+
+
+
+### 2026-12-21 — Role permissions and client data lifecycle documented
+
+- Created `docs/ROLE_AND_PERMISSION_MATRIX.md` defining separate platform-admin, client-owner, client-contributor and marketing-operator roles, with a future time-limited support role kept out of the first MVP.
+- Defined proposed permissions for workspace administration, profile/fact confirmation, research, brand assets, strategy/calendar, content drafting, comments, exact post approval, manual handoff, publication confirmation, reports, membership, export and closure.
+- Recommended safe first-release defaults: client owner alone approves posts; contributors comment/request changes; operators draft but do not approve; operator handoff requires explicit client-owner enablement; platform admin has no routine access to private client content.
+- Added server-side permission enforcement, tenant ownership, stale-session revocation and audit requirements. UI hiding is explicitly not an access-control mechanism.
+- Created `docs/CLIENT_DATA_LIFECYCLE_AND_RECOVERY.md` classifying business profiles/facts, research, brand assets, strategy/content, media, feedback/approvals, handoffs, metrics, audit, credentials, security data, backups, support and telemetry.
+- Defined proposed client export contents and safeguards; recommended designing for export now but deferring self-service download until secure packaging and delivery can be implemented/tested. Exports exclude credentials.
+- Defined retention principles and staged workspace closure: owner request and verification, export opportunity, freeze, revoke, delete eligible active data, backup expiry, verification and closure receipt. Exact time periods are deliberately not invented.
+- Clarified member removal and future social disconnect must preserve client-authored content/history; token revocation is separate from data deletion.
+- Listed backup/restore, RPO/RTO, key recovery, deletion propagation and third-party processor checks required before accepting real client data.
+- Added GP-063 on designing export, deletion and recovery before production data is accepted.
+- **No implementation or tests were performed.** Exact retention periods, legal requirements, closure grace period, backup RPO/RTO and notification/export delivery remain open. No framework, hosting or third-party processor was selected; no paid service or client account was connected.
