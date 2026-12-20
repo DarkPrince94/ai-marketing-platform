@@ -307,3 +307,8 @@ All links below were checked for this review date; versions, permissions, terms 
 **Not yet approved:** final stack, exact patch versions, local installation method, hosting, production storage, provider access, AI provider and publishing.
 
 **Not performed:** code changes to the application, installations, database creation, Mac changes, cloud setup, account connections, payment, provider API calls, deployment or runtime tests.
+
+
+### AI provider boundary and independent verification
+
+AI remains deferred and disabled. When enabled in a later release, all AI calls must pass through the platform-owned input and output gateways defined in `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`. Provider SDKs must not be called directly from controllers, jobs or domain modules. The input gateway enforces workspace/task permission, C0–C4 classification, minimisation, provider/model/task approval and cost/quota limits before transmission. The output gateway validates schemas, screens for secrets and cross-workspace leakage, checks claims against authorised evidence and preserves unverified-draft status. Models have no direct consequential-action tools in the first AI-enabled release. This application layer does not override provider retention/training terms or replace processor due diligence. No provider is approved and no gateway has been implemented.
