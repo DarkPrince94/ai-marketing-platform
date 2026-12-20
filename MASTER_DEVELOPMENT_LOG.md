@@ -946,3 +946,12 @@ Initial documentation files were created on the default branch and fetched back 
 - **Scope provenance:** `reportedScopes()` substitutes requested scopes when a provider reports none. The persisted list therefore cannot always distinguish verified grants from unknown grants. This confirms the GP-040 concern across several OAuth controllers; a safer design stores verified/refused/unknown provenance and fails closed for sensitive operations.
 - **Database integrity:** `social_accounts.workspace_id` has a foreign key and the table has a unique key on workspace/platform/provider identity. The reviewed schema does not establish a composite parent key that can enforce that a post's social_account_id belongs to its workspace. GP-053 remains an improvement required for our design.
 - **Limits:** no live OAuth, provider API, credential dump, database mutation, concurrency or penetration tests were performed. The source review is not a complete audit of every provider controller.
+
+
+### 2026-12-21 — OAuth provider-specific credential and error-log follow-up
+
+- Further controller inspection confirmed Bluesky encrypts its saved app password before placing it in metadata; that credential is ciphertext at rest (still benefits from a dedicated encrypted field and explicit key-management policy).
+- Facebook's additional user token is plain metadata. Mastodon's per-instance client secret is plain metadata. The main SocialAccount access/refresh token columns are encrypted. The earlier GP-054 finding is therefore provider-specific, not a claim that every credential is stored in plaintext.
+- OAuth error handling remains inconsistent: Mastodon app registration/token exchange logs raw response bodies; Threads profile lookup logs a raw body and some provider controllers log exception traces. Threads token-exchange bodies use a redactor, but the profile path does not. These are potential secret/PII exposure paths, not demonstrated leaks. GP-041/GP-052 remain applicable.
+- Threads token-scope lookup falls back to requested scopes when debug-token lookup fails or returns no scopes. This reinforces that requested/unknown scopes must not be stored as verified grants (GP-040).
+- No provider responses or credentials were collected from live accounts. Findings are source-level only.
