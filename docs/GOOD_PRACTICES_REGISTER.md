@@ -572,3 +572,16 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **Evidence:** `docs/FOUNDER_DECISION_REGISTER.md` and `MASTER_DEVELOPMENT_LOG.md`.
 
 **Status:** Register created; founder decisions remain pending unless explicitly marked approved.
+
+
+## GP-079 — Revalidate volatile evidence at the point of use
+
+**Problem:** API permissions, quotas, prices, model terms, software support and hosting tiers can change after research; stale facts can create security, legal, cost or product failures.
+
+**Practice:** Maintain a dated evidence register with official source, applicable account/region/version, reviewer, status, dependent decisions and revalidation trigger. Recheck volatile provider and pricing evidence immediately before implementation, account connection, data transfer or release. Treat conflicts and stale evidence as unknown and block dependent actions. Preserve superseded evidence and do not imply continuous monitoring unless it exists.
+
+**When to apply:** Provider selection, software versions, licences, hosting, privacy/legal review, client facts and release readiness.
+
+**Evidence:** `docs/EVIDENCE_FRESHNESS_AND_REVALIDATION_REGISTER.md`.
+
+**Status:** Proposed practice; no automated evidence-monitoring process implemented.
