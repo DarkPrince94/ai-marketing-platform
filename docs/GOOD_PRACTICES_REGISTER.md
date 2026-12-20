@@ -382,3 +382,15 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** Multi-tenant SaaS design, privacy and contract planning, storage architecture, workspace closure, backup/recovery and incident response.
 
 **Current example:** `docs/CLIENT_DATA_LIFECYCLE_AND_RECOVERY.md` defines proposed treatment for business facts, research, brand assets, content, approvals, handoffs, metrics, audit, credentials and backups. Exact retention periods and RPO/RTO remain undecided until legal review and infrastructure selection.
+
+
+
+## GP-064 — Treat identity, tenant authorisation and data protection as separate controls
+
+**Problem:** A valid login does not prove workspace access, encryption at rest does not protect leaked application secrets, and a hidden UI control does not enforce permission. Security failures often occur where these boundaries are conflated.
+
+**Practice:** Authenticate the user, then independently check active workspace membership, resource ownership and action permission on every protected server-side operation. Use secure, revocable sessions; MFA for privileged accounts; password hashing rather than reversible encryption; authenticated encryption for retrievable secrets; managed key lifecycle; tenant-scoped storage/search/jobs/exports; CSRF and output-encoding protections; parameterised queries; safe upload and SSRF controls; and redacted, access-controlled audit/logging. Verify controls with negative tests and recorded evidence. Use a stable security verification baseline such as OWASP ASVS rather than relying on a WAF or visual UI restrictions.
+
+**When to apply:** Authentication design, multi-tenant SaaS, client portals, API design, secrets management, storage, deployment and security testing.
+
+**Current example:** `docs/SECURITY_AND_PRIVACY_ARCHITECTURE.md` defines the proposed baseline and threat model. It references OWASP ASVS 5.0.0 and NIST SP 800-63B-4. No controls are implemented or tested yet.
