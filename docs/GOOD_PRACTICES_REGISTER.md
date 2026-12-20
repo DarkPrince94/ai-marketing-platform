@@ -302,3 +302,14 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** Before choosing hosting, deploying any background-job product, promising scheduled publishing, or accepting client data.
 
 **Current example:** Render Free sleeps and has expiring Postgres/no free workers; Supabase Free pauses after inactivity; Oracle Always Free can run a conventional VM stack but requires card verification and may reclaim idle instances; Cloudflare's free serverless components require a custom architecture rather than running TryPost unchanged.
+
+
+## GP-057 — Check network-copyleft obligations before adopting SaaS foundations
+
+**Problem:** An open-source licence can permit commercial use while still requiring source disclosure or other obligations when software is modified, conveyed or operated as a network service. “Free to download” does not mean “safe to embed in a proprietary SaaS without conditions.”
+
+**Practice:** Before selecting a foundation, identify the exact licence expression and version from repository metadata and the actual licence file. Review network-use clauses, modification/conveyance triggers, corresponding-source scope, UI notices, dependencies and any commercial exception. Map the intended architecture (fork, modifications, linked modules, separate services, distribution and remote users) to the licence obligations. Obtain qualified legal review where copyleft scope affects product ownership. Do not assume a separate service boundary avoids obligations.
+
+**When to apply:** Before adopting, modifying, embedding, distributing or operating open-source software as a hosted service, especially AGPL/GPL/SSPL/copyleft code.
+
+**Current example:** TryPost declares AGPL-3.0-only. AGPLv3 section 13 requires an operator who modifies the Program to offer remote interacting users access to the modified version's Corresponding Source at no charge. This may conflict with a closed-source SaaS model; the actual integration boundary needs legal review.
