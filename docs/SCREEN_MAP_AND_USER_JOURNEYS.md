@@ -121,6 +121,19 @@ Platform overview must not expose client post content or private business data m
 - If a user belongs to multiple workspaces, offer a clear switcher.
 - Switching workspace changes the visible context, not the underlying authorisation rules.
 - A user who loses membership must lose access immediately on subsequent authorised requests, even if an old browser tab remains open.
+
+### Account-level consolidated business overview
+
+A user authorised for more than one business may have an account-level overview above the individual workspace dashboards. This is distinct from the platform administrator dashboard and does not merge business records.
+
+- Show only businesses where the user currently has active, authorised membership.
+- Show a short business summary and only those status indicators, totals and notifications the user may read in that workspace.
+- Combined totals are shown only when every contributing value is permitted and the aggregate cannot reveal restricted information. Otherwise omit or safely qualify the aggregate.
+- Selecting a business opens its separate workspace; access is rechecked on navigation and every subsequent request.
+- Do not show partner identities, ownership shares, profit information, personnel details or other restricted fields merely because the user can see a business tile.
+- The account-level overview is a future multi-business experience; it is not required as a full UI for the first SJ Academy one-workspace MVP. The identity, membership and query boundaries must nevertheless support it.
+
+This overview must not be confused with the platform owner's operational overview, which is separately permission-limited and must not reveal client content.
 - Never show one client's names, search results, media thumbnails, notifications or report data in another client's workspace.
 
 ### Client home
