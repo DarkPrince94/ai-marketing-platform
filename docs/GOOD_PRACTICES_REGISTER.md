@@ -533,3 +533,16 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **Evidence:** `docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md` and AC-SOC01–AC-SOC08 in `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`.
 
 **Status:** Research/design practice recorded; no social integration or live account test performed.
+
+
+## GP-076 — Accessibility requires task evidence, not just a visual checklist
+
+**Problem:** A visually polished interface or automated scan can still leave keyboard, screen-reader, mobile and form workflows unusable.
+
+**Practice:** Define an explicit accessibility target and observable tests. Combine automated checks with keyboard-only, screen-reader, contrast, zoom/reflow, touch-target and task-based usability testing. Test the actual approval and review journeys for each role. Record build, device, assistive technology, evidence, defects and retest. Do not claim WCAG conformance from automated scans alone.
+
+**When to apply:** Every user-facing web/mobile workflow, especially forms, dialogs, calendars, media previews and approval actions.
+
+**Evidence:** `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md` and AC-A11Y01–AC-A11Y07 in `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`.
+
+**Status:** Proposed practice; no UI or accessibility test executed.
