@@ -301,3 +301,8 @@ Those documents supersede older provisional stack notes where they conflict. The
 ## AI gateway and independent verification boundary
 
 All future AI requests must pass through a platform-owned AI gateway. Application modules must not call provider SDKs directly. The gateway enforces identity, workspace/task permission, C0–C4 classification, data minimisation, provider/model/task allowlisting, region/terms status, quotas and the current $0 spend ceiling before transmission. A separate output gate validates schemas, screens for secrets/personal data, checks claims against authorised source records, applies task-specific brand/language/platform rules and marks results as unverified drafts. Provider adapters are replaceable and cannot own approval or publishing authority. Models receive no direct action tools in the first AI-enabled release. Provider terms remain independently binding: our output checks cannot undo a provider's retention, human review or training use of inputs. See `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md` for the complete controls and tests. No gateway or AI feature has been implemented.
+
+
+## Deployment and release control
+
+Deployment, environment separation, migration safety, release authority, smoke tests, rollback/forward-fix, backup/restore and evidence recording are specified in `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md`. This runbook is provider-neutral because no host or deployment target is selected. No production deployment is authorised; the zero-payment and founder-approval gates remain controlling.
