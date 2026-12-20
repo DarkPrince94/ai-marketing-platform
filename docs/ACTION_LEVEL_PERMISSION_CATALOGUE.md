@@ -2,8 +2,8 @@
 
 **Status:** Proposed policy baseline — not approved for implementation.  
 **Prepared:** 21 December 2026  
-**Applies to:** First-client MVP and future multi-workspace releases.  
-**Purpose:** Turn the role matrix and be.eaze.ness authority principles into explicit, workspace-scoped actions that can later be implemented and tested. This catalogue is a policy design, not a claim that permissions exist in code.
+**Applies to:** Future user/team-management layer only; excluded from standalone first-client MVP by founder direction on 21 December 2026.  
+**Purpose:** Preserve a possible future action-level permission design. It is not an MVP implementation checklist and must not import be.eaze.ness hierarchy or partnership rules into the marketing product.
 
 ## 1. Rules that apply to every action
 
@@ -217,3 +217,10 @@ Before implementation approval, translate this catalogue into:
 - Accessibility/usability tests for permission-denied states without exposing restricted resource existence.
 
 **Status:** Proposed. This closes the documentation gap by making the action inventory explicit; it does not implement or test any permission system. Founder decisions and Claude's full-package audit remain pending.
+
+
+## Product-first scope override — 21 December 2026
+
+The initial AI Marketing Platform is to be built before adding users and management. Therefore, the role bundles, membership/invitation administration, partnership attributes, hierarchy actions, delegated grants, custom role definitions and multi-business access controls in this catalogue are future-layer reference material only. Do not implement them as first-MVP dependencies.
+
+The MVP still requires a minimal authenticated product operator, strict business-workspace data isolation, audit history and exact-version approval. A named client approver may be an external person; the operator records that person's explicit approval evidence against the immutable version. The operator cannot approve on the client's behalf without explicit recorded confirmation. Future user management must be designed as a separable layer and must not weaken these controls.
