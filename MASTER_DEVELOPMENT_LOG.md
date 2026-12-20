@@ -1174,3 +1174,13 @@ Initial documentation files were created on the default branch and fetched back 
 - Defined data classification, MVP subset, security negative tests and open decisions.
 - Added GP-066: enforce tenant ownership in database relationships, not only application queries.
 - **No database/framework selected or approved. No SQL, migrations, ORM models, database, seed data or runtime tests created.** Laravel and PostgreSQL remain proposed only. No real client or student data used.
+
+## 21 December 2026 — be.eaze.ness multi-business and partnership model recorded
+
+- **Purpose:** preserve prior founder-discussed be.eaze.ness concepts and their implications for the AI Marketing Platform so they can be retrieved during later architecture and product design.
+- **Recorded:** created `docs/BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md`.
+- **Concepts captured:** one person may be associated with multiple businesses; each business has a separate workspace, data, settings, personnel, permissions and finances; an authorised owner may use a permission-filtered consolidated dashboard; active/silent partner status is business-specific; silent partners are read-only with owner-like viewing subject to confidentiality; active partners receive individually defined action authority; ownership/profit-share/agreement details may remain undisclosed; partner visibility is owner-controlled; status and hierarchy can change; access revocation preserves history and attribution.
+- **Architecture correction:** previous module-boundary thinking deferred multi-business dashboards and partnership distinctions too broadly. The marketing platform should support multi-workspace identity, isolated workspaces, business-specific membership/authority and a permission-aware consolidated-view architecture from the outset. Full partnership finance and management interfaces may remain outside the first MVP.
+- **Important separation:** hierarchy, partnership status, read visibility, action permissions, workspace membership and marketing approval authority are distinct. Strategy/calendar approval is not individual-post approval; publishing requires approval of the exact content version and explicit permission.
+- **Open questions:** co-owner governance, sensitive-data visibility defaults, detailed permission vocabulary, notification rules and consolidated-dashboard aggregation remain unresolved.
+- **Status:** documentation recorded; design recommendations proposed, not implementation-approved. No code, schema, account connection, deployment or payment action performed.
