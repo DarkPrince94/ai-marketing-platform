@@ -94,7 +94,7 @@ The source of truth for founder hardlocks is the Master Development Log and the 
 These are not all product blockers. Some are deliberate later-phase items, but the audit package must make them visible and consistently scoped.
 
 1. **Action-level permission catalogue:** Addressed by `docs/ACTION_LEVEL_PERMISSION_CATALOGUE.md`, which defines workspace-scoped permission codes, actor rules, MVP/deferred boundaries, delegation/revocation, approval/publishing gates, export/closure/support controls, founder decisions and test obligations. **Design coverage recorded; implementation and founder approval remain pending.**
-2. **Approval invalidation rules:** Define the exact material fields and settings that invalidate an approval, and the final server-side publication preconditions.
+2. **Approval invalidation rules:** Addressed by `docs/APPROVAL_INVALIDATION_AND_FINAL_GATE_RULES.md`, with material snapshot fields, non-material metadata, blockers, lifecycle, concurrency and final execution gates. Supporting domain, schema and MVP acceptance documents updated. **Design coverage recorded; implementation and founder approval remain pending.**
 3. **Workflow state-transition tables:** Specify legal transitions, actor permissions, concurrency behaviour and recovery for strategy, calendar, content version, approval and publication records.
 4. **Threat-to-control-to-test traceability:** Map each major threat to prevention, detection, recovery and a testable security criterion.
 5. **Operational service objectives:** Define backup frequency, recovery point/time targets, incident severity, monitoring and manual fallback. Values must be realistic for the selected free/zero-payment environment and remain founder decisions where they affect cost or service promises.
