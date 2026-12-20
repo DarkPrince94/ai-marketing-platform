@@ -1477,3 +1477,6 @@ Initial documentation files were created on the default branch and fetched back 
 - `docs/GOOD_PRACTICES_REGISTER.md` — GP-079 for point-of-use evidence revalidation.
 
 **Status:** Documentation/process only. No automated evidence-monitoring job has been created. Provider facts remain a 21 December 2026 research snapshot and must be manually revalidated before implementation, connection, data transfer or release. No claim of continuous monitoring or legal compliance is made.
+
+
+**Good Practices numbering correction — 21 December 2026:** The register contained a duplicate GP-070 heading after the data-classification practice was added. The provider-capability practice remains GP-070; the data-classification practice is now GP-080. Earlier chronological entries are preserved as historical records; the current register has unique GP identifiers.
