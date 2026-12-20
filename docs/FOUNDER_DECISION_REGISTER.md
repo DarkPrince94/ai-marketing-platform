@@ -113,3 +113,18 @@ When an item is decided:
 6. Preserve prior decisions rather than silently overwriting history.
 
 This register is a consolidation of open questions from the architecture, database, screen map, operational, data, AI, social and multi-business records. It does not create new permissions or approve implementation.
+
+
+
+## 11. Performance marketing, quotas and competitor intelligence decisions
+
+| ID | Decision required | Recommendation / alternatives and consequence | Trigger | Status |
+|---|---|---|---|---|
+| FDR-037 | What daily post allowance should each workspace receive, and how is it assigned? | Recommendation: start with a transparent conservative allowance based on verified free-stack capacity; show used/remaining and scheduled reservations. Do not publish a number until actual resource and provider limits are validated. Decide per workspace vs user and any future tiers. | Before quota UI or client pilot. | Deferred |
+| FDR-038 | How should daily post units be counted? | Recommendation: one destination publication counts as one post whether poster, image, carousel or video; each cross-post destination counts separately. Track storage, video processing and AI usage as separate resource units. | Before calendar/quota implementation. | Proposed; founder confirmation pending |
+| FDR-039 | What geographic radius and service taxonomy should competitor monitoring use? | Recommendation: require both category/service overlap and configured geographic relevance; provide owner-set radius/service area, editable competitor list and false-match controls. Avoid a single universal radius. | Before competitor monitoring design/implementation. | Deferred |
+| FDR-040 | Which competitor sources and alert types are allowed? | Recommendation: opt-in public-source monitoring only, with source terms/legal review, freshness, links and uncertainty; no private access, prohibited scraping or automatic engagement. | Before selecting a monitoring source. | External validation / Deferred |
+| FDR-041 | What performance goals and conversion events should be tracked per business? | Recommendation: define client-specific goals (awareness, engagement, leads, visits, sales where measurable); preserve source/definition/window and avoid unsupported attribution claims. | Before performance dashboard acceptance. | Deferred |
+| FDR-042 | Is paid advertising included, and who can authorise spend? | Recommendation: support planning/reporting separately from activation; no ad account connection or spend without explicit client/founder authority, named roles and a hard budget cap. Organic optimisation must work independently. | Before any paid-ad integration or campaign launch. | Blocked until separate approval |
+| FDR-043 | What competitor alert frequency and quiet hours should apply? | Recommendation: owner-configurable digest/instant alert, mute and pause controls; avoid noisy notifications and expose why each alert matched. | Before notification implementation. | Deferred |
+
