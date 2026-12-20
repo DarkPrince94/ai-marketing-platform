@@ -269,3 +269,26 @@ Automated social publishing has its own later gate and is not part of this MVP r
 ## 7. Current implementation status
 
 All criteria above are proposed. No application screens, routes, database, authentication, approval engine, media storage, reports, tests or integrations have been implemented by creating this document. No criterion has passed runtime testing.
+
+
+### Data classification and retention
+
+**AC-DATA01 — Data is classified and access-controlled**
+- Records and files follow the approved C0–C4 classification.
+- Combined records inherit the most restrictive classification.
+- Workspace role, action permission and field/category visibility are all enforced server-side.
+
+**AC-DATA02 — Retention and deletion are category-specific**
+- Retention jobs use approved category policy and trigger, are workspace-scoped, idempotent and audited.
+- Deletion covers primary records, media derivatives, indexes, caches and export packages where applicable.
+- Legal/security holds are scoped, reviewed and released; they do not silently retain whole workspaces.
+
+**AC-DATA03 — Secrets are excluded**
+- C4 secrets are not shown again after issuance and are excluded from logs, ordinary audit payloads and client exports.
+- Credential revocation and deletion are recorded without exposing the credential.
+
+**AC-DATA04 — Restore does not resurrect deleted data**
+- A restored backup is reconciled against deletion and hold records before user access is restored.
+- The closure receipt distinguishes deleted records, restricted retained records and data awaiting backup expiry.
+
+See `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md` for the proposed policy and test cases.
