@@ -1314,3 +1314,31 @@ Before choosing, complete a controlled checkout and local validation of the lead
 ### Confidence and limitations
 
 This assessment is based on source-level review of pinned snapshots and repository documentation, not a complete security audit. No source was executed; no live provider requests, OAuth connections, database mutation, penetration tests or end-to-end publication were performed. Findings identify code paths and design risks, not proof of exploitation. Estimates of effort and production cost remain open until a supported environment and required channels are confirmed.
+
+
+## 2026-12-21 — First-client Meta API feasibility (official documentation check)
+
+### Facebook Page publishing
+
+Meta's current Page Feed reference documents publishing to Pages through the Graph API. For a person with the Page's CREATE_CONTENT task, the documented requirements include a Page access token and the permissions `pages_manage_posts`, `pages_read_engagement` and `pages_show_list`. This supports publishing as a Page, not as a personal Facebook profile. See the official [Page Feed reference](https://developers.facebook.com/docs/graph-api/reference/page/feed/).
+
+### Instagram publishing
+
+Meta documents an Instagram API with Instagram Login; its changelog says a Facebook Page is no longer required for that login route and lists the newer `instagram_business_basic` and publishing permission family. The official changelog's displayed permission spelling is `instagram_business_content_publishing`; current content-publishing integration references and SDK collections commonly use `instagram_business_content_publish`. **Do not hardcode either spelling from secondary material:** verify the exact currently accepted scope in the live Meta App Dashboard and current Content Publishing guide before implementation. See [Meta's Instagram API changelog](https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/). This route is for professional accounts (Business/Creator), not ordinary personal accounts.
+
+### The critical SaaS / multi-client gate
+
+Meta's official Tech Providers documentation states that a business-created or business-claimed app cannot receive the listed business permissions for users from other businesses unless the app's business is verified as a Tech Provider, or the connecting user has a role on the app. It further says Tech Provider access verification is separate from App Review and the relevant permissions still need Advanced Access approval for non-role users. The list includes Instagram publishing/basic permissions and Facebook Page permissions such as `pages_manage_posts`, `pages_read_engagement` and `pages_show_list`. See [Meta Tech Providers](https://developers.facebook.com/docs/development/release/tech-providers).
+
+Meta's App Review documentation says unapproved permissions are restricted to app-role users; approved permissions can be requested by any app user. Review requires a working app and evidence/screen recordings demonstrating the requested use. See [Meta App Review](https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction).
+
+### Practical impact for our zero-cost rule
+
+- **Development / owner-only proof of concept:** may be possible with app-role users and Standard Access, using assets the app-role user is authorised to manage. This is a limited development arrangement, not proof that a customer-facing SaaS can onboard arbitrary client businesses.
+- **Serving independent client businesses:** plan for business verification as a Tech Provider plus Advanced Access/App Review for each required permission. Meta's documentation does not identify a fee for these approval gates, but they are eligibility/review gates, not something we can assume will be granted. Business verification may require the relevant business documentation.
+- **Cost status:** Meta API access is not documented as a per-post fee in these references, but that does not prove zero total cost. Infrastructure, public media storage, domain, security operations and AI generation remain separate. Provider quotas, current eligibility and any feature-specific commercial terms must be checked before launch.
+- **First-client decision:** confirm whether The SJ Academy's Instagram account is Business/Creator and whether the Facebook Page user has the CREATE_CONTENT task. Do not request credentials here or connect accounts yet. We can develop the integration with test assets and app-role users only after the founder approves that work.
+
+### Preliminary conclusion
+
+Meta is a plausible first publishing integration, but **multi-client onboarding is gated by Meta's Tech Provider verification and Advanced Access process**. This is a product launch dependency, not merely a coding task. It is not yet verified that our business meets Meta's Tech Provider eligibility requirements or that requested permissions would be approved. No app has been created, no permission requested, and no account connected.
