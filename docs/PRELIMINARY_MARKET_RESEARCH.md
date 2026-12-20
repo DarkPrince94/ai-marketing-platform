@@ -1394,3 +1394,28 @@ Official references:
 **Important distinction:** The platform operator's Business Verification is not the client's Facebook Page/Instagram professional-account eligibility, and neither is a paid Meta Verified badge. The client still needs to own/control the Page or professional account and grant the app the required permissions. The platform operator must verify its own business and pass the app's review for non-role access.
 
 **Pakistan-specific uncertainty:** Meta's public sources reviewed here do not establish which exact Pakistani registration/tax/utility documents will be accepted for this particular business. Do not assume a sole-proprietor, partnership or company document will qualify without checking the live country-specific verification flow. No documents have been uploaded.
+
+
+## 2026-12-21 — First-client publishing capability and account prerequisites
+
+### Facebook Page
+
+Meta's current Page Feed reference (Graph API v27.0) confirms Page publishing is supported. The connecting person must have the Page's `CREATE_CONTENT` task and the integration needs a Page access token plus `pages_manage_posts`, `pages_read_engagement` and `pages_show_list`. Posts are published in the Page's identity. The API supports scheduled Page posts between 10 minutes and 75 days ahead. This is Page publishing, not publishing to a personal profile. Source: [Page Feed reference](https://developers.facebook.com/docs/graph-api/reference/page/feed/).
+
+### Instagram
+
+Meta provides two login approaches:
+- **Instagram Login:** no Facebook Page is required; TryPost's direct login implementation targets this route.
+- **Instagram via Facebook Login:** discovers professional Instagram accounts connected to Pages and uses the Page authorisation/token route.
+
+The official Instagram Login changelog lists professional-account permissions including `instagram_business_basic` and the older displayed publishing-scope spelling `instagram_business_content_publishing`. Meta's current Tech Providers permission list and TryPost's pinned implementation use `instagram_business_content_publish`. Because the official references currently show inconsistent spellings, scope names must be confirmed in the live Meta App Dashboard and the exact selected API product's current guide before implementation; do not blindly copy a source constant.
+
+### What this means for The SJ Academy
+
+- We can target its Facebook Page independently if the authorised person has the required Page task and our app has the correct approved permissions.
+- Instagram must be an eligible professional account for the publishing integration. The account type for The SJ Academy has not been verified.
+- The Facebook-linked Instagram route requires the relevant Page/Instagram asset relationship; direct Instagram Login avoids the Page-link requirement.
+- We have not verified who has the required Page task, account type, app business verification, Advanced Access, or Meta permissions.
+- No credentials or account connection requested; no live API test performed.
+
+**Implementation implication:** design the first integration around one clear capability at a time: create media, obtain explicit client approval, publish to Facebook Page or Instagram professional account, then reconcile provider response. Keep unsupported formats and insights features out of the initial permission request until needed.
