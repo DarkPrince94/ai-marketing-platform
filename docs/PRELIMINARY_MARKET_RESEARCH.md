@@ -1170,3 +1170,18 @@ Additional background-workflow findings:
 - Idea bulk deletion scopes IDs to the current workspace and locks rows before deleting owned media. Repurpose policy and list operations are workspace-scoped, with source/destination validation against the current workspace.
 - When enabled, PostHog usage sync sends account/workspace identifiers, names, plan/subscription state and usage counts. No post body was seen in the inspected payload, but this is still third-party business metadata. External telemetry should be off by default unless the owner explicitly approves the provider and fields (GP-046).
 - This is a focused API/analytics review, not a complete endpoint audit. Recurrence, queue movement, upload tokens, notes/reactions, labels/stages, webhooks, social-account feature endpoints and API/MCP parity remain to be checked.
+
+### 2026-12-21 — API edge routes and MCP parity follow-up
+
+Recurrence, queue movement, uploads, notes/reactions, webhooks, labels/stages and MCP tool registration were reviewed at the pinned TryPost revision.
+
+- Recurrence set-up requires direct-publish permission through API and MCP, but generated occurrences still bypass per-post approval in the worker. This remains a hard blocker for our approval-first model; disable recurrence initially or require per-occurrence approval.
+- Queue reorder locks the channel and accepts only the exact current queued prefix. Moving a post to a slot checks channel/workspace ownership and uses the shared UpdatePost action, which applies approval policy. MCP shares the same queue actions.
+- Signed uploads are workspace-bound and single-use through an atomic cache claim; failure releases the claim. Deployment needs a shared atomic cache backend and correct signed URL expiry handling.
+- Notes and reactions verify nested post/note ownership and parent workspace permissions. API and MCP use shared actions and there are upstream parity tests (not executed in our environment).
+- Outgoing webhook payloads can include post text, media URLs/metadata, author/workspace identifiers, labels and social account/provider details. This must be treated as an explicit client-authorised data export, with payload minimisation and event disclosure (GP-048).
+- Webhook secrets are encrypted at rest, but TryPost's API detail endpoint and MCP get-webhook tool intentionally reveal them on every read. Our design should reveal credentials once at creation/rotation and keep routine detail responses redacted (GP-049).
+- Idea stage reorder validates the exact current workspace stage set under locks; deleting a stage transactionally moves its ideas to the unassigned stage. Reviewed label/stage paths are workspace-scoped.
+- MCP registers the relevant post, approval, media, notes, recurrence, queue, ideas, labels, webhooks, analytics and social-account tools. Shared actions and request rules provide parity patterns; upstream parity tests exist but have not been run by us.
+
+Remaining blockers are unchanged: final publisher approval/version recheck, recurring-occurrence approval, Mastodon SSRF coverage, composite tenant constraints and remaining provider/API auxiliary route review.
