@@ -1535,3 +1535,18 @@ Initial documentation files were created on the default branch and fetched back 
 **Important boundaries:** Daily quota values are not yet known and must not be invented; verify actual free-stack capacity and provider limits. Competitor monitoring is opt-in and depends on permitted, reliable public sources. Paid advertising is not authorised and requires separate explicit approval and a budget cap. No API, social account, ad account, competitor monitor, AI provider, paid service or publishing capability was connected or activated. No application code or runtime tests were performed.
 
 **Status:** Product requirements/design documentation updated; pending independent Claude audit, founder decisions and later feasibility validation.
+
+
+### 2026-12-21 — Claude brief clarified for product scope, staged responsibilities and ZIP handover
+
+**Founder instruction:** Update the Claude brief because Claude cannot reliably access repository file contents and the founder will download and upload ZIP files.
+
+**Updated:** `docs/CLAUDE_ARCHITECTURE_REVIEW_BRIEF.md` now:
+- explicitly limits Claude's assignment to the standalone AI Marketing Platform, not the wider be.eaze.ness ecosystem;
+- retains only relevant multi-business/workspace, membership, hierarchy, delegated-authority and permission concepts from the wider model;
+- separates Stage 1 (one read-only consolidated design audit) from Stage 2 (coding and verification only after explicit founder approval);
+- defines coding-agent expectations, tests, evidence reporting and stop conditions;
+- explains how to use the latest GitHub ZIP as the audit source, check inventory/readability, report missing or conflicting files and avoid mixing versions;
+- warns the founder not to include secrets, credentials or private client/student data in ZIP uploads.
+
+**Verification:** The updated brief was fetched back from GitHub and confirmed to contain the new scope, staged-role and ZIP-handover sections. The review remains on hold until the founder explicitly starts Stage 1. No audit, code, installation, account connection, payment or deployment was performed.
