@@ -1460,3 +1460,17 @@ TryPost's documented self-hosted stack is a conventional always-on application, 
 - Cloudflare R2 pricing: https://developers.cloudflare.com/r2/pricing/
 
 **Research-only:** No account created, no payment details entered, no cloud resources provisioned, no deployment or runtime test performed. Provider limits/prices can change; recheck before any implementation.
+
+
+### TryPost on Oracle ARM64: source-level compatibility check
+
+Pinned TryPost revision `4e5b8d67ee44747e13cd9968136c0b3cd7929b59` was checked against its production Compose and Docker build files.
+
+- `compose.prod.yaml` uses a published GHCR production image and runs the app, PostgreSQL 16, Redis 7, with persistent named volumes for app storage, database and Redis. The app container's Supervisor config runs PHP-FPM, Nginx, Reverb, Horizon queue workers and Laravel scheduler.
+- The release workflow explicitly builds both `linux/amd64` and `linux/arm64` on native GitHub runners and combines them into a multi-architecture image manifest. This is positive evidence that the published production image is intended to run on ARM64, including Oracle Ampere A1.
+- The image uses PHP 8.5.12 Alpine, Node 22 in the asset-build stage, and Composer production dependencies. The release workflow is evidence of the intended multi-arch build, not proof that the current GHCR tag was successfully pulled/run on an A1 instance.
+- The default compose config persists uploaded app storage, PostgreSQL data and Redis AOF data using named volumes. The app comments warn that Passport keys must be explicitly persisted/configured or API/MCP tokens will be invalidated on container recreation. Backups to an external private object bucket are optional and require credentials/configuration.
+- The Compose file defaults to example passwords, localhost URLs and development-oriented Reverb values; all must be changed and HTTPS/reverse proxy configured before any exposed deployment. The published image also bakes Reverb client settings at build time, so a custom domain may require rebuilding with the documented Vite build args.
+- **Assessment:** the Oracle A1 candidate is no longer blocked by an obvious CPU-architecture mismatch. Resource sizing, image pull, ARM runtime, memory/CPU under load, network exposure, TLS, backup/restore and recovery remain untested. Do not call this deployable/production-ready yet.
+
+Files inspected: `compose.prod.yaml`, `docker/Dockerfile`, `docker/supervisord.prod.conf`, `.github/workflows/release-docker.yml`. No image was pulled and no container or VM was run.
