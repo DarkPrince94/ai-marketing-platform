@@ -1642,3 +1642,22 @@ Initial documentation files were created on the default branch and fetched back 
 
 
 **Follow-up consistency reconciliation — 21 December 2026:** The product-first direction was also applied to the module-boundary, technical-architecture, security, and MVP acceptance documents. `docs/PROPOSED_APPLICATION_MODULE_BOUNDARIES.md`, `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md`, `docs/SECURITY_AND_PRIVACY_ARCHITECTURE.md`, `docs/ARCHITECTURE_CONSISTENCY_AUDIT.md` and `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` now explicitly defer client memberships, invitations, partnership/hierarchy, role administration and consolidated dashboards. The architecture consistency audit records that its earlier multi-user/hierarchy conclusions are superseded for the marketing product's initial scope and must be reassessed before the Claude audit. The initial MVP remains secured by minimal operator authentication, workspace data isolation, exact external client approval evidence, immutable content versions and audit history. Documentation only; no code/schema/runtime changes.
+
+### 2026-12-21 — standalone product design reconciliation
+
+**Founder instruction:** Continue building the marketing product itself first. Keep the wider be.eaze.ness hierarchy, partnership model, organisational management and advanced user administration outside the product's initial design. User/team management can be added later as a separate layer.
+
+**Files reconciled on main:**
+- `docs/PROPOSED_APPLICATION_MODULE_BOUNDARIES.md` — replaced hierarchy/membership-centred module assumptions with core marketing-product modules and end-to-end flow.
+- `docs/DOMAIN_MODEL_AND_WORKFLOW.md` — clarified single-operator MVP, external named client approver and workspace-first access.
+- `docs/ARCHITECTURE_OPTIONS_AND_MVP.md` — clarified no client login, roles or membership administration in the first slice.
+- `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md` — explicitly marked multi-user identity/membership tables as future-only; no such tables are required for the initial MVP.
+- `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md` and `docs/SECURITY_AND_PRIVACY_ARCHITECTURE.md` — aligned access/security language with minimal operator authentication and workspace isolation.
+- `docs/SCREEN_MAP_AND_USER_JOURNEYS.md` — removed client team-management screens from the initial product journey.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — labelled partnership, hierarchy and multi-user management requirements as excluded/deferred rather than product foundations.
+
+**Product module sequence:** Business learning → research and market intelligence → strategy and campaigns → content and calendar → exact-version approval → publishing handoff → performance measurement and learning. Brand/media, daily allowance, audit/data lifecycle and minimal workspace access support this flow.
+
+**Retained mandatory controls:** isolated workspace data, operator authentication, business-fact provenance, privacy/security, immutable content versions, explicit external client approval, audit history and a blocked handoff when approval is absent or ambiguous.
+
+**Status:** Documentation reconciliation only. No application code, executable database schema, authentication system, social account, AI provider, connector, payment, hosting, deployment or runtime test was created or activated. Claude's consolidated audit remains on hold. The stack remains unapproved. This entry supersedes earlier log entries that treated be.eaze.ness hierarchy, partnership or multi-user management as foundational to this product's initial architecture.
