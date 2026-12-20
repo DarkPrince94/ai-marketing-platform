@@ -1462,3 +1462,18 @@ Initial documentation files were created on the default branch and fetched back 
 - `docs/GOOD_PRACTICES_REGISTER.md` — GP-078 for explicit, triggered and traceable decisions.
 
 **Status:** Documentation only. No founder decisions were made by creating this register; all statuses remain as recorded in the register.
+
+
+### 2026-12-21 — evidence freshness and revalidation register
+
+**Purpose:** Prevent dated research, remembered permissions, old prices, provider terms or unsupported assumptions from being treated as current facts.
+
+**Created:** `docs/EVIDENCE_FRESHNESS_AND_REVALIDATION_REGISTER.md` — defines nine evidence classes and review triggers; specifies the evidence record fields; indexes 18 current claims across stack/runtime, database, Meta, TikTok, LinkedIn, YouTube, Pinterest, X, AI providers, hosting, licences, privacy/legal, operations, accessibility, client facts and founder decisions; and defines pre-implementation and pre-production gates.
+
+**Freshness policy:** Rapidly changing API scopes, quotas, prices, free tiers and provider eligibility are rechecked immediately before use; service terms/data processing before client-data transfer; software support/security before installation and every release; licences on selection/change; legal obligations with qualified review before real data or new jurisdiction; hosting/restore before pilot; client facts before publication. Conflicts and stale evidence are treated as unknown and block dependent actions.
+
+**Supporting documents updated:**
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — Gap 12 design/process coverage linked.
+- `docs/GOOD_PRACTICES_REGISTER.md` — GP-079 for point-of-use evidence revalidation.
+
+**Status:** Documentation/process only. No automated evidence-monitoring job has been created. Provider facts remain a 21 December 2026 research snapshot and must be manually revalidated before implementation, connection, data transfer or release. No claim of continuous monitoring or legal compliance is made.
