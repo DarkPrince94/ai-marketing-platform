@@ -1197,3 +1197,15 @@ Remaining blockers are unchanged: final publisher approval/version recheck, recu
 - No cross-workspace exploit was demonstrated in the reviewed paths. This remains a static review, not runtime security testing.
 
 Remaining hardening blockers: final publisher approval/content-version recheck; recurrence worker approval bypass; Mastodon SSRF on every instance-directed call; composite workspace/social-account database constraint; and further provider-specific/OAuth/job audit.
+
+### 2026-12-21 — Provider lifecycle and disconnect review
+
+A critical upstream behaviour conflicts with our content-retention requirement: TryPost's normal social-account disconnect deletes all posts linked to the channel (drafts, scheduled, pending approval, failed, published and imported) and their owned media. It does so quietly. Analytics publication records remain unlinked for re-import on reconnect. We must not copy this behaviour: disconnect should detach credentials/channel association and preserve client-authored content/history; permanent deletion should be a separate explicit action (GP-051).
+
+The reviewed disconnect path schedules provider-side revocation only for Google grants, with a delayed usage check so another channel using the same grant is not revoked. For other providers, local deletion is not proof of remote grant revocation. Our product should track local disconnect and provider revocation independently.
+
+Main social access/refresh tokens are encrypted at rest. The general metadata JSON is hidden from serialization but not encrypted as a whole; Mastodon per-instance client_secret is stored there. Dedicated encrypted credential fields/secret storage are safer.
+
+Mastodon instance SSRF remains a blocker: the connect flow performs an initial DNS guard, but app registration uses ordinary HTTP and persisted instance URLs are later called by publishing, verification, analytics and media resolver paths without SafeHttpFetcher. Validation must occur on every outbound request with DNS pinning and redirect controls.
+
+Refresh token handling has strong source-level patterns: per-account uniqueness/lock, explicit timeouts, reload after lock contention, bounded retries and refusal to overwrite tokens with blank values. These remain untested in our runtime.
