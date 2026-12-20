@@ -80,20 +80,17 @@ Read other project documents where needed to verify claims or identify missing c
 - Are first-client MVP requirements clearly separated from future platform requirements?
 - Is any requirement missing from the acceptance criteria?
 
-### B. Multi-tenant and multi-business architecture
-- Can one user belong to multiple workspaces safely?
-- Are workspace-specific roles and permissions independent?
-- Is consolidated dashboard aggregation safe against inference/leakage?
-- Are caches, search, exports, notifications, jobs and media access tenant-safe?
-- Are workspace authority and legal ownership correctly separated?
+### B. Workspace isolation and standalone product architecture
+- Are business workspaces correctly used as data-isolation boundaries without requiring user memberships or organisational hierarchy?
+- Are caches, search, exports, notifications, jobs and media access workspace-safe?
+- Is the minimal operator authentication model appropriately protected?
+- Can the product add client accounts and team management later without changing marketing-domain ownership?
 
-### C. Roles, hierarchy and partnership
-- Is active/silent partner behaviour accurately represented?
-- Are owner authority and delegation enforceable without assuming every active partner has equal powers?
-- Is silent-partner read-only visibility sufficiently defined without contradicting confidentiality?
-- Are hierarchy, partner status, read visibility, action permission and approval authority independent?
-- Are departure, revocation and historical attribution safe?
-- Are unresolved co-owner rules correctly left open?
+### C. External client approval and future management separation
+- Can the named external client approver's explicit decision be recorded against the exact immutable content version without a client login?
+- Is approval evidence attributable, timestamped and auditable?
+- Does the operator remain unable to assume or self-grant approval?
+- Are user/team management, roles, invitations, partnership and hierarchy correctly deferred as separable future layers?
 
 ### D. Approval and publishing integrity
 - Can any route, role, job, retry or future API bypass approval?
@@ -346,3 +343,6 @@ The project also proposes a small documentation-quality checker for duplicate ID
 ## Product-first scope override — 21 December 2026
 
 The founder has explicitly separated the marketing product from the be.eaze.ness hierarchy. The audit must assess the product as a standalone marketing system. Do not recommend implementing organisational hierarchy, active/silent partners, reporting lines, multi-business consolidated dashboards, client invitations, team management or advanced role/permission administration as MVP requirements. Assess only minimal operator authentication, workspace data isolation, named external client approval evidence, exact-version approval integrity, auditability and the ability to add a separate user-management layer later. The audit remains read-only and on hold until the founder explicitly starts it.
+
+
+**Scope correction for audit checklist:** Any other review question elsewhere in this brief that assumes multi-user membership, active/silent partners, reporting hierarchy, delegated team roles or a consolidated multi-business dashboard is to be treated as a future-layer consideration only. The authoritative current product boundary is `docs/PRODUCT_FIRST_SCOPE_AND_SEPARATION_DECISION.md`.
