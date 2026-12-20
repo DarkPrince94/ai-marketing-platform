@@ -585,3 +585,65 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **Evidence:** `docs/EVIDENCE_FRESHNESS_AND_REVALIDATION_REGISTER.md`.
 
 **Status:** Proposed practice; no automated evidence-monitoring process implemented.
+
+
+
+## GP-081 — Treat marketing as a measured learning loop
+
+**Problem:** A content generator can produce posts without helping a business understand whether marketing is working.
+
+**Practice:** Connect business knowledge, market research, strategy, calendar, exact-version approval, publication evidence, performance metrics and future recommendations. Preserve metric source, definition, time window and uncertainty. Separate organic and paid results. Use controlled, explainable experiments where possible; do not confuse correlation with causation or promise reach.
+
+**When to apply:** Marketing strategy, content calendar, analytics, reporting and AI optimisation.
+
+**Evidence:** `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` and AC-PM01–AC-PM05.
+
+**Status:** Proposed product requirement; no implementation or performance test.
+
+## GP-082 — Make quotas visible and never hide paid overages
+
+**Problem:** Free-tier and provider limits can be exceeded unexpectedly, interrupting service or creating unwanted charges.
+
+**Practice:** Show product/workspace allowance, provider/account limits and processing/resource quotas separately. Explain counting rules, reservations, timezone and reset. Warn before limits and block/defer clearly at the boundary. Never activate billing, paid fallback or overage without explicit approval; never invent provider limits.
+
+**When to apply:** Calendar, media processing, AI usage, storage and all provider integrations.
+
+**Evidence:** `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` and AC-PM02.
+
+**Status:** Proposed product control; no quota implementation.
+
+## GP-083 — Competitor alerts must match both business and place
+
+**Problem:** Nearby but unrelated businesses create irrelevant alerts and noise.
+
+**Practice:** Match competitor observations using service/category overlap and a configured geographic area. Let the owner opt in/out, edit radius, exclude false matches and choose alert types. Use permitted public sources with links, timestamps and uncertainty. Never access private data, copy content or engage automatically.
+
+**When to apply:** Local competitor research, monitoring and notifications.
+
+**Evidence:** `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` and AC-PM06–AC-PM07.
+
+**Status:** Proposed product control; no source or monitoring service selected.
+
+## GP-084 — Separate organic optimisation from paid advertising authority
+
+**Problem:** Performance marketing can involve spending money, which must not be confused with free organic recommendations.
+
+**Practice:** Keep organic performance and paid campaign data distinct. Planning/reporting does not authorise ad account connection, campaign activation, bid or spend. Require explicit authority and a budget cap for every paid activation/change. Preserve source, attribution limits and currency for paid metrics.
+
+**When to apply:** Performance dashboards, advertising integrations and campaign workflows.
+
+**Evidence:** `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` and AC-PM03–AC-PM05.
+
+**Status:** Proposed control; paid advertising not approved.
+
+## GP-085 — Make business-specific AI learning correctable and tenant-bound
+
+**Problem:** AI can learn from wrong assumptions or accidentally reuse private information across clients.
+
+**Practice:** Keep business knowledge and learning workspace-isolated, attach evidence/provenance to facts and observations, allow authorised correction/removal, and show which recommendations depend on uncertain assumptions. Never treat AI output as evidence or share private learning across tenants.
+
+**When to apply:** Business profiles, research, strategy, recommendations and analytics learning.
+
+**Evidence:** `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md`, security architecture and tenant-isolation tests.
+
+**Status:** Proposed control; no AI learning system implemented.
