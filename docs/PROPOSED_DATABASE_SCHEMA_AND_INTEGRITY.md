@@ -3,7 +3,7 @@
 **Status:** Proposed logical schema — not approved for implementation  
 **Date:** 21 December 2026  
 **Scope:** First-client MVP and future multi-workspace SaaS  
-**Related:** Domain model, role/permission matrix, client data lifecycle, security architecture, proposed technical architecture.
+**Related:** Domain model, product-first scope decision, client data lifecycle, security architecture, proposed technical architecture.
 
 ## 1. Design goals
 
@@ -511,3 +511,19 @@ Proposed schema support:
 The policy engine must be server-controlled. Retention jobs and deletion operations must be tenant-scoped, idempotent and audited. Backup restore must reapply deletion/hold records before restored data is made available.
 
 These are proposed design requirements, not an approved final schema. Exact table/column names and indexes remain for implementation design and founder/legal approval.
+
+
+## 20. Product-first schema scope override — 21 December 2026
+
+The founder has directed that the marketing product be built independently before adding users and management. The earlier schema sections describing multi-user workspace memberships, invitations, partner status, role/permission grants, hierarchy and multi-business identity are future-layer proposals, not first-MVP requirements.
+
+For the initial MVP:
+- retain business workspaces as strict data-isolation boundaries and keep workspace ownership on all business-owned records;
+- use only the minimum authenticated product-operator account/session model needed to secure the application;
+- do not require client user accounts, workspace membership rows, invitation flows, team/role administration, partner attributes, reporting-line tables or cross-business identity;
+- store the client's authorised approver as a named external contact/reference, not necessarily as an application user;
+- store approval as an immutable decision linked to the exact content version/hash, with approver identity, confirmation method, timestamp and evidence/reference; operator entry is permitted only after explicit client confirmation;
+- preserve audit events, provenance, tenant-aware foreign keys and cross-workspace isolation;
+- keep future user identity, membership, roles and permissions in a separable layer so they can be added without changing the marketing-domain ownership model.
+
+The earlier multi-business/partnership compatibility section is retained as historical future-design context only and is not a reason to build those tables now. This override does not weaken authentication, workspace isolation, exact-version approval, auditability or deletion/recovery safeguards. No schema or code has been implemented.
