@@ -361,3 +361,8 @@ These are reference materials, not a claim of certification or legal compliance.
 - OWASP Transport Layer Security Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html
 - OWASP Cryptographic Storage Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
 - NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management (published July 2025): https://csrc.nist.gov/pubs/sp/800/63/B/4/final
+
+
+## AI provider and gateway security boundary
+
+Before any AI integration, implement the platform-owned input and output gateways defined in `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`. The input gateway must enforce authenticated workspace/task permission, C0–C4 classification, minimisation, secret/personal-data blocking, provider/model/task allowlisting and cost/quota checks before network transmission. The output gateway must validate strict schemas, reject unexpected actions/tool calls, screen for secrets and cross-workspace data, and check claims against authorised evidence. Models receive no direct consequential-action tools in the first AI-enabled release. Prompt injection in web pages, files and social content is treated as untrusted input. These controls do not override provider terms or cure an unsafe data transfer; provider review is a separate mandatory gate. No AI gateway or controls have been implemented or tested.
