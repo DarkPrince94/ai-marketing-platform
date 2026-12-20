@@ -109,7 +109,7 @@ Constraints:
 - unique active membership for a user/workspace pair (implementation pattern to be chosen);
 - composite unique `(workspace_id, id)`;
 - indexes for user-to-workspace lookup and workspace membership listing.
-- Enforce exactly one active client owner or a deliberate owner-transfer workflow; never allow accidental ownerless workspaces.
+- Enforce that every active workspace has at least one currently authorised owner-authority/administrative principal; never allow an accidental ownerless workspace. Do not equate this policy invariant with exactly one legal owner or exactly one membership row carrying a `client_owner` label. The first SJ Academy workspace may be configured with one designated client owner/admin. Multiple formally recognised co-owners and their authority remain unresolved; model workspace authority separately enough that this policy can evolve without rewriting global identity or tenant boundaries.
 - Platform owner/admin identity and platform privileges should be separate from client workspace roles. Do not infer platform-admin power from a client membership.
 
 ### `workspace_invitations`
