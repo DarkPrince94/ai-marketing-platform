@@ -296,3 +296,8 @@ The detailed preferred stack, version rationale, alternatives, developer-tooling
 - `docs/FUTURE_TECHNOLOGY_AND_FEATURE_CANDIDATES.md`
 
 Those documents supersede older provisional stack notes where they conflict. The modular-monolith and domain-module design remains compatible. The exact stack still requires founder approval and Claude's independent review.
+
+
+## AI gateway and independent verification boundary
+
+All future AI requests must pass through a platform-owned AI gateway. Application modules must not call provider SDKs directly. The gateway enforces identity, workspace/task permission, C0–C4 classification, data minimisation, provider/model/task allowlisting, region/terms status, quotas and the current $0 spend ceiling before transmission. A separate output gate validates schemas, screens for secrets/personal data, checks claims against authorised source records, applies task-specific brand/language/platform rules and marks results as unverified drafts. Provider adapters are replaceable and cannot own approval or publishing authority. Models receive no direct action tools in the first AI-enabled release. Provider terms remain independently binding: our output checks cannot undo a provider's retention, human review or training use of inputs. See `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md` for the complete controls and tests. No gateway or AI feature has been implemented.
