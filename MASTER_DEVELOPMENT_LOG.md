@@ -1061,3 +1061,16 @@ Initial documentation files were created on the default branch and fetched back 
 - Recommended first-client scope: custom tenant/business/evidence/research/strategy/content/revision/approval domain; minimal Meta integration only after eligibility and app permission checks; robust queue/idempotency/reconciliation; basic permitted reporting. Defer broad provider set, public API/MCP, webhooks, RSS/repurpose, recurrence, billing, wallet, advanced collaboration and full automation.
 - Provisional stack candidate: Laravel 13/PHP 8.2+ with PostgreSQL, Redis/Horizon and Vue 3/TypeScript/Inertia; not approved. Use independently licensed dependencies and do not copy TryPost source until licensing is resolved.
 - No architecture/framework/database/provider was approved or built. No TryPost code copied, modified, installed, executed or tested. Research document updated.
+
+
+### 2026-12-21 — Architecture route comparison and first-client MVP scope
+
+- Compared three routes: (A) adopt/fork TryPost, (B) independently build the product and minimal provider integration, and (C) custom marketing core with an external publishing service.
+- Route A has broad publishing coverage but remains gated by TryPost's AGPL-3.0-only obligations and substantial approval/tenant/security hardening. No commercial exception or legal clearance is confirmed.
+- Route B best preserves product ownership and custom workflow control, but requires building and maintaining OAuth, provider adapters, media, scheduling, retries and reconciliation. Recommended provisionally as the design default, not yet approved as an implementation choice.
+- Route C may reduce provider engineering but no external service has been verified as meeting multi-client approval, data, API and zero-cost requirements. A separate service boundary does not automatically avoid AGPL obligations.
+- Defined The SJ Academy MVP around one isolated workspace; business intake; public-presence and limited competitor research with evidence; brand knowledge; strategy/campaign plan; content calendar and drafts; immutable revisions and per-post approval; manual native-platform publishing handoff; and basic sourced reporting.
+- Automated Meta OAuth/publishing is deferred until Business Verification, exact scopes, App Review/Advanced Access, client asset roles and provider eligibility are verified. AI inference is also gated: no paid model/API or billing activation is authorised; manual AI-assisted drafting outside the platform is the interim fallback.
+- Specified approval invariant: immutable approval binds exact text, media, target identity and planned time; material edits reset approval; final handoff/provider workers and retries must re-check approval, tenant ownership and current provider eligibility.
+- Created `docs/ARCHITECTURE_OPTIONS_AND_MVP.md` with the comparison, scope, boundaries, exclusions and open gates.
+- No framework, database or provider was selected; no code copied, installed, built or tested; no Meta app, OAuth, social connection, cloud deployment or payment details used.
