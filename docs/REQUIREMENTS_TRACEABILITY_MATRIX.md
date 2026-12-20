@@ -161,3 +161,8 @@ The following supporting design/research records have been added:
 - `docs/PRELIMINARY_MARKET_RESEARCH.md` — dated technology/provider research addendum.
 
 This closes the documentation gap for recording a preferred stack and preserving useful deferred candidates. The action-level permission catalogue is now also documented. It does not close implementation, provider approval, operational hosting, AI cost/privacy, accessibility test, deployment runbook, or evidence-refresh gates. The stack remains a proposal pending founder approval and independent Claude review.
+
+
+### AI/provider gate coverage detail
+
+Requirement 7 is documented by `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md` and its platform-owned input/output gateway design. Supporting architecture, security, threat traceability, future-candidate and acceptance documents are linked to the same control boundary. Provider research and policy are not provider approval. **Status: design documented; no AI provider, gateway, model, account, API key or AI feature approved, implemented or tested.**
