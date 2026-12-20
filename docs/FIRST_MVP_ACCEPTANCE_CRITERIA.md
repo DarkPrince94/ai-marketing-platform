@@ -43,10 +43,11 @@ Excluded:
 - Removing membership prevents subsequent requests from reading or changing that workspace's protected data.
 - A stale browser tab, guessed record ID or direct API request cannot bypass the check.
 
-**AC-W03 — Multiple workspace memberships**
+**AC-W03 — Multiple workspace memberships (future multi-workspace release gate; not required to launch the first SJ Academy workspace)**
 - A user who belongs to two workspaces can switch between them.
 - Each screen, search result, notification, media preview and report shows only data belonging to the active and authorised workspace.
 - A workspace switch does not change or weaken server-side authorisation.
+- Before enabling multiple client workspaces in production, the account-level consolidated overview must show only permission-allowed summaries and must not leak restricted information through totals, counts, notifications, search or cached data.
 
 **AC-W04 — Platform support access is explicit**
 - Platform administration does not silently grant access to private client content.
