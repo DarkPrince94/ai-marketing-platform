@@ -69,6 +69,7 @@ Start with:
 14. `docs/GOOD_PRACTICES_REGISTER.md` — relevant engineering/security practices.
 15. `docs/SJ_ACADEMY_MANUAL_MARKETING_PILOT.md` — proposed manual workflow-validation exercise.
 16. Root `START_HERE.md` — project scope, reading order, MVP phases and handover instructions.
+17. `docs/DOCUMENTATION_MAINTENANCE_CHECKS.md` — proposed structural documentation checks; no script exists yet.
 
 Read other project documents where needed to verify claims or identify missing context.
 
@@ -341,4 +342,4 @@ Review the proposed manual SJ Academy pilot in `docs/SJ_ACADEMY_MANUAL_MARKETING
 
 Claude should assess whether the phase split is coherent and whether the MVP remains useful without AI automation, connected social accounts or production hosting. Keep the exact-version approval invariant; do not recommend removing hash/snapshot protection merely because first-release publishing is manual.
 
-The project also proposes a small documentation-quality checker for duplicate IDs, broken internal references and numbering. It is not implemented. Recommend a proportionate approach; do not write or commit a script during Stage 1.
+The project also proposes a small documentation-quality checker for duplicate IDs, broken internal references, numbering and review-inventory completeness. Its scope is in `docs/DOCUMENTATION_MAINTENANCE_CHECKS.md`; no script exists. Recommend a proportionate approach; do not write or commit a script during Stage 1.
