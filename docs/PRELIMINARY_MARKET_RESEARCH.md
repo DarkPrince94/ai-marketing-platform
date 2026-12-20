@@ -1353,3 +1353,21 @@ A targeted review of the pinned TryPost source at `4e5b8d67ee44747e13cd9968136c0
 Its Facebook Page connection separately enumerates managed Pages and stores the Page access token. This is a useful implementation reference for both login patterns. The direct Instagram provider's scope spelling `instagram_business_content_publish` is also explicitly present in Meta's official Tech Providers permission list; use that exact current permission spelling rather than the inconsistent older changelog wording noted above.
 
 **Remaining caveats:** TryPost's Facebook controller stores an additional Facebook user token in ordinary metadata, and the Instagram/Facebook OAuth exception handlers log exception messages and stack traces. These are already tracked as credential/logging blockers. Source inspection does not prove that a real account can connect under our future app's access level; Meta Tech Provider verification and Advanced Access remain separate launch gates. No live OAuth flow was run.
+
+
+## 2026-12-21 — CORRECTION: Meta retired Tech Provider Access Verification (9 October 2026)
+
+**This supersedes the earlier statements in this document that a separate Tech Provider Access Verification approval is a multi-client launch gate. Those statements were based on documentation that is now outdated.**
+
+Meta's official Developer News page now lists its 9 October 2026 announcement, **“Retiring Access Verification for Tech Provider Apps.”** The announcement says Access Verification is no longer required in the Tech Provider onboarding flow. The previous separate access review/form/status gate is being retired. Source: [Meta Developer News — Retiring Access Verification for Tech Provider Apps](https://developers.facebook.com/blog/post/2026/10/09/retiring-access-verification-for-tech-provider-apps/).
+
+What remains:
+- **Business Verification remains required** before an app accesses Meta business data owned by other businesses. Meta's current data-handling tutorial says apps requesting Advanced Access must be connected to a verified Meta Business Account.
+- **App Review and Advanced Access remain required** for relevant permissions used by people who are not app-role users. Standard Access remains limited to app-role users.
+- **Data Handling Questions, Platform Terms, Developer Policies, annual Data Use Checkup and any applicable Data Protection Assessment remain in force.**
+- App classification has changed: Direct Integrator is now the default; Tech Provider classification follows explicit upgrade or the app requesting advanced permissions. Do not treat the old Access Verification process as an additional approval gate.
+- The current Tech Providers documentation page still contains legacy Access Verification wording and should not override the dated October 2026 retirement announcement. Recheck the current App Dashboard and latest announcement before implementation.
+
+**Revised first-client feasibility:** Meta is a plausible integration route without the former separate Access Verification step. The real remaining gates are verified business ownership, correct app classification, exact permissions, Advanced Access/App Review, data-handling compliance, account eligibility and API policy/quotas. We have not verified the founder's business verification status or submitted an app for review. No Meta app was created and no account was connected.
+
+**Important cost note:** These are approval/compliance gates, not evidence of a paid API subscription. This does not establish zero total cost: hosting, storage, AI, domain and operations remain separate.
