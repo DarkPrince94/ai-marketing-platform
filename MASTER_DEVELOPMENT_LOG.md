@@ -1007,3 +1007,12 @@ Initial documentation files were created on the default branch and fetched back 
 - Pakistan-specific accepted documentation for the founder's legal business form has not been established from current official sources. Must inspect the live country-specific verification flow; do not assume any particular Pakistani registration/tax/utility document will qualify.
 - No Meta Business Suite or developer account inspected; no app created, documents uploaded, permissions requested or client assets connected.
 - Details and official references appended to preliminary research.
+
+
+### 2026-12-21 — Facebook Page and Instagram publishing prerequisites
+
+- Checked Meta's current Page Feed reference: Facebook Page publishing requires Page access token, `pages_manage_posts`, `pages_read_engagement`, `pages_show_list`, and the authorising person needs the Page's `CREATE_CONTENT` task. Scheduled publish time is limited to 10 minutes–75 days ahead in the documented endpoint.
+- Instagram supports direct Instagram Login without a Facebook Page and an alternative Facebook Login route using linked Page/Instagram professional assets. TryPost's pinned source implements both routes.
+- Official Meta references currently show inconsistent publishing scope spelling: Instagram Login changelog says `instagram_business_content_publishing`; Tech Providers permission list and TryPost source say `instagram_business_content_publish`. Must confirm exact scope in the live App Dashboard and selected API product's current guide before coding.
+- Unknown for The SJ Academy: Instagram account type, Facebook Page task assignment, platform operator's business verification status and approved permissions. No credential request, connection or live API call.
+- Research details appended to preliminary market research.
