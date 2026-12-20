@@ -1291,3 +1291,19 @@ Initial documentation files were created on the default branch and fetched back 
 **Key rules:** Audience-facing content and material delivery context are snapshot-bound; material changes require a new version and approval; internal-only metadata does not; connection/provider eligibility can block execution without necessarily altering the content approval; all delayed work rechecks current authority and exact approval; uncertain provider outcomes require reconciliation.
 
 **Status:** Documentation only. No code, schema, tests, provider connections or runtime publishing were implemented.
+
+
+### 2026-12-21 — workflow state-transition tables
+
+**Purpose:** Close the gap between high-level lifecycle descriptions and explicit legal transitions, actors, preconditions, concurrency and recovery behaviour.
+
+**Created:** `docs/WORKFLOW_STATE_TRANSITION_TABLES.md`.
+
+**Supporting documents updated:**
+- `docs/DOMAIN_MODEL_AND_WORKFLOW.md` — points to the state-machine reference.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — adds transition legality, concurrency and approval-separation tests.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — marks the state-transition design gap addressed while keeping implementation and founder approval pending.
+
+**Coverage:** Strategy, calendar, immutable content versions, approval decisions, first-MVP manual handoff and deferred automated publishing; includes allowed transitions, actor/permission guards, invalidation, idempotency, audit and founder decisions.
+
+**Status:** Documentation only. No workflow engine, database schema implementation, routes, UI, tests or publishing code were created.
