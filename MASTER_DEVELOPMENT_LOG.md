@@ -1624,3 +1624,18 @@ Initial documentation files were created on the default branch and fetched back 
 **Design controls:** Digital price comparisons retain original currency, billing unit, package/tier inclusions, qualification and capture date. Hidden, quote-only or unavailable prices are labelled as such; no quote forms, logins or private interactions are used to obtain them. Unlike packages are not presented as equivalent. Any currency conversion must identify its source and timestamp. Price is a high-priority factor for digital businesses, not a universal sole ranking criterion. Geography remains relevant where it changes the served market or customer choice (language, currency, time zone, regulation, fulfilment), not simply as physical distance.
 
 **Status:** Documentation/design only. Digital competitor research and automated monitoring remain later-phase capabilities; manual research remains the MVP approach. No pricing data was collected, no competitor connector or API was activated, no scoring engine or runtime code was implemented, and no tests or legal review were performed. FDR-045 is a recorded design recommendation, not final approval of scoring weights. Claude's consolidated audit remains on hold.
+
+
+### 2026-12-21 — founder direction: standalone product first, hierarchy separated
+
+**Founder decision:** The AI Marketing Platform must be designed and built as a standalone product first. The wider be.eaze.ness organisational hierarchy, partnership structure and management system are not dependencies. Users and management may be added later as a separate layer.
+
+**New authoritative design record:** `docs/PRODUCT_FIRST_SCOPE_AND_SEPARATION_DECISION.md`.
+
+**Documentation reconciled:** `START_HERE.md`, `docs/ARCHITECTURE_OPTIONS_AND_MVP.md`, `docs/DOMAIN_MODEL_AND_WORKFLOW.md`, `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md`, `docs/ROLE_AND_PERMISSION_MATRIX.md`, `docs/ACTION_LEVEL_PERMISSION_CATALOGUE.md`, `docs/BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md`, `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`, `docs/CLAUDE_ARCHITECTURE_REVIEW_BRIEF.md` and `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md`.
+
+**MVP operating model:** One minimal authenticated product operator; isolated client business workspaces; named external client approver; explicit client approval recorded against the exact immutable content version, including identity, method, time and evidence/reference. The client does not need a product account in the MVP. No client login, invitations, memberships, team administration, partnership statuses, reporting hierarchy, advanced role management or consolidated multi-business dashboard is required initially.
+
+**Controls retained:** Workspace isolation, operator authentication, business-data provenance, immutable content versions, exact-version approval, approval evidence, audit history, privacy and security remain mandatory. The operator cannot assume or self-grant client approval. If confirmation is missing or ambiguous, the content remains unapproved.
+
+**Status:** Documentation and product-scope decision only. No application code, database schema, authentication, client portal, user-management feature, integration, account connection, payment, deployment or runtime test was implemented. Claude's consolidated audit remains on hold; no implementation approval is implied.
