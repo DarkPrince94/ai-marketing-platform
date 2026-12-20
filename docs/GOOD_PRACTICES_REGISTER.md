@@ -313,3 +313,14 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** Before adopting, modifying, embedding, distributing or operating open-source software as a hosted service, especially AGPL/GPL/SSPL/copyleft code.
 
 **Current example:** TryPost declares AGPL-3.0-only. AGPLv3 section 13 requires an operator who modifies the Program to offer remote interacting users access to the modified version's Corresponding Source at no charge. This may conflict with a closed-source SaaS model; the actual integration boundary needs legal review.
+
+
+## GP-058 — Build the product-specific value; reuse commodity infrastructure selectively
+
+**Problem:** Rebuilding every feature of a broad open-source platform creates unnecessary work, while adopting the entire platform can import licensing obligations, security defects, complexity and features the product does not need.
+
+**Practice:** Split requirements into (1) product-specific domain capabilities, (2) commodity infrastructure, (3) provider adapters, and (4) deferred features. Build the differentiating domain workflow; reuse independently licensed, maintained components for commodity needs after checking licence, security, data portability, operational cost and exit path. Treat architectural patterns as references separately from copying source code. Start with one narrow end-to-end vertical slice and expand only when a verified user need requires it.
+
+**When to apply:** Before selecting a foundation, framework, major dependency or open-source application; during MVP scope planning.
+
+**Current example:** Our business intake, market/competitor research, evidence-backed brand knowledge, marketing strategy and client learning workflow are product-specific. TryPost has strong calendar, media, OAuth, publishing and queue patterns, but its AGPL-3.0-only licence makes direct code reuse a separate legal decision. The first-client scope should not clone its broad provider/API/automation surface.
