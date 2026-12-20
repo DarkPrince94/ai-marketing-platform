@@ -108,3 +108,16 @@ The AI provider register and policy are maintained in `docs/AI_PROVIDER_DATA_AND
 - **OpenAI API / Anthropic API:** preserve as quality candidates if future budget is approved; API usage is separately billed and documented retention conditions apply.
 
 All future candidates must pass the same platform-owned input and output gateway. The gateway does not cure an unsuitable provider contract or data transfer. AI SDKs, embeddings, image/video generation and agents remain deferred. No account, key, download, installation, API call, data transfer or provider approval occurred.
+
+
+
+## 7. Additional product candidates — 21 December 2026
+
+| ID | Candidate | Purpose / potential benefit | Why not core now | Revisit trigger | Status |
+|---|---|---|---|---|---|
+| FUT-036 | Performance marketing and optimisation engine | Connect goals, content calendar, organic/paid measurements, experiments and explainable recommendations to improve future content and timing | Requires reliable metric sources, goal definitions, enough data and careful attribution; paid activity has separate budget/authority gate | Performance dashboard and authorised metrics are available | Preserve as major product capability |
+| FUT-037 | Local competitor intelligence and alerts | Detect relevant public promotions/content signals from same-service competitors in the client's configured area and notify owner | Public source access, terms, freshness, matching accuracy, notification noise and legal/privacy need validation | Client opts in and an allowed reliable source is verified | Preserve; no monitoring active |
+| FUT-038 | Daily post and resource quota manager | Show daily post allowance across poster/image/carousel/video and separate storage, video processing and AI limits; warn/block before overuse | Actual allowance depends on verified hosting/provider capacity and counting rules; no fixed number can yet be promised | Before calendar/client pilot and after capacity verification | Product requirement candidate |
+| FUT-039 | Local SEO and regional discoverability assistant | Recommend region/service-specific search phrases and adapt website/social metadata and content | Must use real service coverage, platform-specific discovery rules and current regional evidence | Business profile and service-area confirmation are available | Preserve as core marketing capability |
+
+Full product requirements and acceptance proposals: `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md`.
