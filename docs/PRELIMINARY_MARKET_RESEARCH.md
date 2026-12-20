@@ -1591,3 +1591,45 @@ A separate publishing service boundary can be evaluated, but do not assume it re
 The best near-term route is **custom business-intelligence, strategy, content and approval domain + minimal first-provider integration**, not a full clone of TryPost. Use TryPost as a research/reference implementation for operational patterns. Reconsider direct code reuse only after (a) licensing advice/commercial permission, and (b) a written hardening plan with tests for every approval and tenant boundary.
 
 This is a design recommendation, not an implementation decision. No architecture, language, framework, database or provider adapter has been approved or built.
+
+
+---
+
+# 21 December 2026 — Technology selection and platform API revalidation addendum
+
+**Status:** Current research addendum; supersedes earlier provisional stack wording where inconsistent. Does not approve implementation.
+
+## Preferred clean-room stack
+
+The preferred recommendation is now recorded in `docs/TECH_STACK_DECISION_AND_IMPLEMENTATION_GUIDE.md`: Laravel 13, PHP 8.5, React 19.3, TypeScript, Inertia 3, Tailwind 4, selective shadcn/ui, Vite, Node 24 LTS, PostgreSQL 18.x, database-backed Laravel queue, worker and scheduler, Pest/PHPUnit, Playwright, Pint, GitHub Actions and Laravel Boost for development-only agent support.
+
+Older references to a TryPost-derived Vue 3 stack or PHP 8.2+ are historical research notes, not the selected recommendation. No TryPost source is to be copied into the clean-room product; AGPL-3.0-only network obligations remain a legal concern.
+
+## Newly rechecked technology facts
+
+- Laravel 13 is current; its release/support table records PHP 8.3–8.6 support and a two-year security-fix window. PHP 8.5 is preferred over the newly released PHP 8.6 for the first implementation unless compatibility evidence favours otherwise.
+- Laravel's official React starter uses React 19, TypeScript, Tailwind and Inertia. Current Laravel documentation identifies Inertia 3 and the React 19 starter; the preferred UI baseline is React 19.3.
+- PostgreSQL 19.0 is now listed as supported, but is newly released. PostgreSQL 18.7 is the preferred mature major/minor line at this review date.
+- Laravel database queues are supported; Redis is not required for the first small workload.
+- Laravel Boost is a free/open-source development aid for version-aware documentation, agent rules and application context. It must remain local-development-only and must not expose production secrets or data.
+- n8n Community Edition uses the Sustainable Use License. Running internal workflows for clients may be permitted, but embedding a customer-configurable workflow builder, hosting n8n as a service or exposing workflow configuration requires a commercial licence. It is not the platform's core workflow engine.
+- Canva's developer suite provides REST APIs, an Apps SDK and MCP; API feature entitlement depends on subscription. Preserve as a future integration, not a first-MVP dependency.
+- Temporal provides durable workflow execution and can be self-hosted, but introduces a separate service and operational burden; retain as a future candidate for complex long-running workflows.
+- Cloudflare Workers free limits are real and can be useful for a custom serverless architecture, but they do not host the proposed Laravel runtime unchanged.
+- Sentry has a free developer plan but hosted telemetry is still a third-party data processor and requires data minimisation and privacy approval.
+
+## Platform API updates
+
+The separate `docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md` records current provider requirements and source links. Important findings:
+- TikTok Content Posting API supports Direct Post and upload-to-draft, but unaudited apps are restricted to private viewing and strict user limits. TikTok's intended-use guidelines reject a tool limited to internal account management.
+- LinkedIn Community Management API has Development and Standard tiers; Standard requires vetting, and current documentation states the API is for registered legal organisations and commercial use cases.
+- YouTube's 2026 revision history says unverified API projects are no longer automatically forced to private uploads from 2 November 2026. The upload method may default to public if privacy is omitted; our product must require an explicit privacy choice.
+- Pinterest Create Pin requires connected app access and specific board/pin scopes.
+- X's current API is pay-per-use, so it is blocked under the zero-payment rule.
+- Meta Instagram Login removes the universal Facebook Page requirement for that route; exact current permission strings must be confirmed in the live app dashboard before coding.
+
+## Current assessment
+
+The existing modular-monolith, tenant isolation, workspace membership, exact-version approvals, provenance, audit and manual-handoff architecture remains compatible with the preferred stack. The previous provisional version assumptions have been tightened. Provider integration readiness is now explicitly separated by platform. Full comparison and future candidates are preserved in the three documents listed above.
+
+No code, software installation, app creation, API request, account connection, payment, deployment or live provider test occurred.
