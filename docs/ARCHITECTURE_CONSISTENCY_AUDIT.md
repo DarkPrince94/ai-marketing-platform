@@ -183,3 +183,17 @@ The founder added requirements for end-to-end performance marketing, daily posti
 8. Business learning, competitor watchlists and performance records remain tenant-isolated.
 
 **Conclusion:** Requirements have been recorded consistently at the documentation level. No quota capacity, competitor-source legality/coverage, social metrics availability, ad capability or runtime behaviour has been verified. Add this scope to the single independent Claude audit. It does not authorise implementation.
+
+
+## 7. Founder scope correction — standalone product first (21 December 2026)
+
+The founder has subsequently clarified that the marketing product must be designed and built independently before adding users and management. The wider be.eaze.ness hierarchy and partnership model are not product requirements or architecture dependencies. The prior conclusions in sections 3.2 and 3.3 that assume global user identities, multi-workspace memberships, partner statuses, hierarchy and a consolidated dashboard are superseded for the marketing product's initial scope.
+
+Current authoritative scope is `docs/PRODUCT_FIRST_SCOPE_AND_SEPARATION_DECISION.md`:
+- one minimal authenticated product operator;
+- isolated business workspaces as data boundaries;
+- no client accounts, invitations, memberships, partnership statuses, hierarchy, team management or consolidated multi-business dashboard in the MVP;
+- named external client approver, with explicit approval evidence recorded against the exact immutable content version;
+- mandatory workspace isolation, operator security, auditability, provenance and exact-version approval remain.
+
+The older hierarchy/partnership material is retained only for the separate wider be.eaze.ness ecosystem. The architecture consistency audit must be rerun against the corrected scope before the independent Claude audit is authorised. No implementation or runtime verification is implied.
