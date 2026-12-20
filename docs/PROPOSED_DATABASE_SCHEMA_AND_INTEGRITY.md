@@ -494,3 +494,20 @@ The logical model must preserve:
 The schema does not decide whether a workspace has one owner, multiple formally recognised co-owners, or a designated primary administrator distinct from legal ownership. That policy must be resolved before finalising owner uniqueness constraints, transfer workflows or owner-only foreign-key assumptions.
 
 **Status:** Logical compatibility correction only. No tables, migrations, models or constraints have been implemented.
+
+
+## Data classification and retention fields — design dependency
+
+Use the policy in `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md` as the source for classification and retention behaviour. Do not rely on an unvalidated user-editable classification string.
+
+Proposed schema support:
+- Controlled classification code (C0–C4) for data-bearing records or categories, with stricter classification inherited when fields are combined.
+- Retention policy identifier/version, category, trigger timestamp, next review/expiry timestamp and hold state.
+- Deletion request/ledger records scoped to workspace, category and record reference, with status and verification evidence; avoid copying deleted content into the ledger.
+- Legal/security hold records with purpose, approving actor, scope, review date and release condition.
+- Export package classification, generated/expiry timestamps and delivery status.
+- Provider-processing register linking provider, purpose, data categories, region, retention/deletion terms and approval state.
+
+The policy engine must be server-controlled. Retention jobs and deletion operations must be tenant-scoped, idempotent and audited. Backup restore must reapply deletion/hold records before restored data is made available.
+
+These are proposed design requirements, not an approved final schema. Exact table/column names and indexes remain for implementation design and founder/legal approval.
