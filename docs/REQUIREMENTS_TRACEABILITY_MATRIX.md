@@ -1,0 +1,151 @@
+# Requirements Traceability Matrix
+
+**Status:** Proposed design-control document; requirements are recorded, but the architecture and implementation are not approved.  
+**Prepared:** 21 December 2026  
+**Repository:** `DarkPrince94/ai-marketing-platform` (`main`)  
+**Purpose:** Connect the founder's product requirements and hard constraints to the proposed design and observable MVP acceptance criteria. This matrix is a coverage check, not proof that a feature exists or has passed testing.
+
+## 1. Status and interpretation
+
+- **Covered:** A relevant design and/or acceptance criterion exists. It remains subject to independent review.
+- **Partial:** Some design exists, but the requirement needs a sharper rule, decision, or acceptance test.
+- **Deferred by scope:** Explicitly outside the first MVP; the exclusion must not be mistaken for a permanent product rejection.
+- **Open decision:** A founder decision or external fact is required. Do not invent a default.
+- **Research gate:** Current external evidence or provider eligibility must be confirmed before implementation.
+
+The source of truth for founder hardlocks is the Master Development Log and the recorded project decisions it consolidates. This matrix does not convert proposed designs into approved decisions.
+
+## 2. Product purpose and end-to-end workflow
+
+| ID | Requirement | Design coverage | MVP coverage | Status / remaining control |
+|---|---|---|---|---|
+| REQ-001 | Understand each business, offerings, audience, location, brand and goals before recommending content. | Domain Model; Business Profile and Brand modules; SJ Academy pilot facts in Master Log. | Business onboarding and confirmed facts in MVP criteria. | **Covered.** Unknown facts must remain unknown; client confirmation is required. |
+| REQ-002 | Research the business website and public digital presence. | Research domain/module boundaries; evidence and provenance rules. | Dated manual research is in first MVP. | **Covered.** Automated crawling is not required for first release. |
+| REQ-003 | Analyse connected social accounts and performance data where authorised. | Social Integration and Analytics module concepts; security architecture. | OAuth and connected-account analysis excluded from first MVP. | **Deferred by scope / Research gate.** Confirm official API eligibility, scopes and account type before later implementation. |
+| REQ-004 | Research competitors, audience interests and market context. | Research workflow and provenance in domain model. | Operator-recorded dated research. | **Covered.** Source, date, confidence and assumptions must be visible. |
+| REQ-005 | Produce evidence-based strategy and campaign recommendations. | Strategy/Campaign modules and domain workflow. | Strategy proposal and separate client decision. | **Covered.** No unsupported claims or fabricated market facts. |
+| REQ-006 | Create monthly and campaign-specific content calendars. | Calendar module and domain workflow. | Basic calendar creation and client review. | **Covered.** Calendar approval is not post approval. |
+| REQ-007 | Create captions, posts, graphics, carousels, stories, promotions and video scripts. | Content and Media modules. | Versioned drafts and media workflow; exact media-generation provider remains constrained. | **Partial.** AI/model and image-generation costs, licensing and data policy require a zero-cost feasibility gate. |
+| REQ-008 | Present work for client review, accept feedback and revise. | Review, comments, content version and approval design. | Per-post review, revision request and resubmission. | **Covered.** Feedback must be tied to the relevant content/version. |
+| REQ-009 | Publish only after explicit approval for each individual post. | Immutable version approval and publication guard in domain, DB, module and security docs. | Manual handoff only; individual post approval required. | **Covered as a critical invariant.** Must be enforced server-side and rechecked at execution time in any future publisher. |
+| REQ-010 | Strategy/calendar approval must not imply individual post approval. | Explicitly separated approval objects and states. | Separate acceptance criteria. | **Covered.** Test independently. |
+| REQ-011 | Schedule and publish through supported official APIs when later enabled. | Publishing module and provider boundary. | Automated publishing and scheduling excluded. | **Deferred by scope / Research gate.** No unofficial automation or platform-policy bypass. |
+| REQ-012 | Monitor performance, report results and learn from them. | Analytics/reporting domain and evidence rules. | Basic reports distinguish recorded workflow from measured performance. | **Partial.** Metrics, attribution, retention windows and provider-specific availability must be defined per source before automated analytics. |
+| REQ-013 | Prevent duplicate publishing and expose failures. | Idempotency, state transitions and audit concepts. | Manual publication status recording; no automated retry/publisher. | **Covered for design; deferred operational behaviour.** Future publisher needs provider idempotency strategy and reconciliation. |
+
+## 3. Multi-client, workspace and partnership requirements
+
+| ID | Requirement | Design coverage | MVP coverage | Status / remaining control |
+|---|---|---|---|---|
+| REQ-020 | Each business has an isolated workspace for data, settings, people, brand, social accounts and reports. | Multi-business model; tenant-aware schema; security architecture; module boundaries. | One SJ Academy workspace with tenant-safe foundations. | **Covered.** Needs adversarial cross-tenant tests before release. |
+| REQ-021 | A person may belong to multiple businesses with different access in each. | Identity/membership separation and multi-business model. | Future multi-workspace membership is a release gate, not a first-workspace prerequisite. | **Covered with phased scope.** Test when multi-workspace access is enabled. |
+| REQ-022 | A consolidated dashboard summarises authorised businesses without merging records or leaking inaccessible data. | Multi-business model and module boundaries. | Future multi-business capability. | **Covered / Deferred by scope.** Permission filtering must happen server-side before aggregation. |
+| REQ-023 | Active and silent partner status is business-specific. | Multi-business and partnership model. | Advanced partnership administration deferred. | **Covered conceptually.** Exact representation and founder governance remain open. |
+| REQ-024 | Silent partner has broad read visibility within an authorised business but cannot change records. | Partnership model; permission matrix separates visibility and action permissions. | Not required in one-owner MVP. | **Partial / Deferred.** Confidentiality exceptions and exact read scope need founder decision. |
+| REQ-025 | Active partner may act only within individually delegated authority. | Partnership model; custom permission/delegation concepts. | Complex role builder excluded. | **Partial / Deferred.** Delegation, approval, expiry and revocation semantics need final policy. |
+| REQ-026 | Ownership shares, profit-sharing, decision authority and financial visibility may be separately configured or kept confidential. | Partnership model. | Financial/partnership module excluded. | **Deferred by scope / Open decision.** This marketing product must not imply legal ownership or calculate entitlements without an approved specification. |
+| REQ-027 | Owner controls custom roles, responsibilities and permissions; managers receive only delegated authority. | Recovered hierarchy model and permission matrix. | Complex role builder excluded. | **Partial / Deferred.** Need a permission catalogue and delegation lifecycle before implementation of advanced roles. |
+| REQ-028 | Personnel see superior names/designations but not private personnel details. | Partnership model. | Not in first MVP. | **Partial / Deferred.** Define field-level visibility categories and exceptions before HR/personnel features. |
+| REQ-029 | Sensitive financial, salary and employment details are restricted to owner and expressly authorised people. | Partnership model; least-privilege/security principles. | Not in first MVP. | **Partial / Deferred.** Data classification and permission tests needed if such data is ever stored. |
+| REQ-030 | Personnel changes preserve historical attribution; departed members lose access but historical records remain. | Multi-business model; lifecycle and audit design. | Membership and audit foundations. | **Covered conceptually.** Define retention/deletion interactions and test revoked-member access. |
+| REQ-031 | Owner receives notifications for significant business changes. | Notification module and partnership model. | Basic workflow notifications only. | **Partial.** Event categories, thresholds, delivery channels and preferences remain open. |
+| REQ-032 | Platform administration is separate from client workspace authority and does not grant routine unrestricted access to client content. | Permission matrix and security architecture. | Platform owner and one client owner roles. | **Covered.** Support access needs explicit, time-bound, audited authorisation and must not be assumed. |
+
+## 4. Approval, content integrity and AI trust
+
+| ID | Requirement | Design coverage | MVP coverage | Status / remaining control |
+|---|---|---|---|---|
+| REQ-040 | Approval binds to exact content version and material publication settings. | Domain model, schema and module boundaries. | Version-specific post approval. | **Covered.** Define precisely which fields/settings invalidate approval. |
+| REQ-041 | Any material edit after approval invalidates prior approval. | Immutable versions and approval binding. | Acceptance criteria require exact version approval. | **Covered in principle.** Enumerate material vs non-material changes before implementation. |
+| REQ-042 | AI cannot silently change confirmed business facts or approved content. | Provenance, immutable version and human review design. | Human review workflow. | **Covered.** Any generated change creates a new version and remains unapproved. |
+| REQ-043 | Website/social content is untrusted input and must not override system or user instructions. | Security threat model and AI boundary. | Manual research and no autonomous agent. | **Covered in principle.** Add prompt-injection test cases to future AI feature acceptance. |
+| REQ-044 | Distinguish verified facts, user-provided facts, assumptions, hypotheses, recommendations and unknowns. | Domain provenance and research rules. | Research record and business fact confirmation. | **Covered.** Use explicit evidence/status fields in UI and exports. |
+| REQ-045 | Preserve approval, revision, rejection, publishing attempt, outcome and actor history. | Audit log, immutable versions and publication records. | Basic approval and manual publication history. | **Covered.** Define audit event catalogue and retention. |
+| REQ-046 | AI capabilities should be separated from deterministic application controls; no unnecessary agent proliferation. | Proposed modular monolith and AI/provider boundaries. | AI generation excluded until feasibility approval. | **Covered as design direction.** Agent vs service allocation remains provisional. |
+
+## 5. Cost, legal, platform and client-specific constraints
+
+| ID | Requirement | Design coverage | MVP coverage | Status / remaining control |
+|---|---|---|---|---|
+| REQ-050 | No payment, paid subscription, billing activation or payment details without explicit approval. | Zero-cost constraint in Master Log and architecture research. | Paid inference, paid services and billing excluded. | **Hardlocked.** Recheck all dependencies and operational paths, not just download price. |
+| REQ-051 | Evaluate commercial-use rights, licence obligations, free-tier caps, inactivity, data and API restrictions. | Preliminary market research and technical architecture. | No production hosting chosen. | **Partial.** Must be refreshed immediately before adoption; legal interpretation is not supplied by this matrix. |
+| REQ-052 | No social credentials or account connections without explicit approval. | Security architecture and integration boundary. | No OAuth or social connections. | **Hardlocked.** No credentials requested or connected. |
+| REQ-053 | Use official, authorised social APIs and respect platform restrictions. | Social scope and provider boundary. | Manual native-platform publication. | **Covered / Research gate.** Verify current provider requirements before later integration. |
+| REQ-054 | First pilot is The SJ Academy and its known brand facts must be accurate. | Master Log pilot record; business profile domain. | Pilot workspace and fact-confirmation flow. | **Covered.** Missing information remains unknown; never invent fees, results, testimonials, schedules or credentials. |
+| REQ-055 | Do not alter the founder's Mac or local environment without explicit approval. | Master Log collaboration rules. | No local changes in discovery. | **Hardlocked.** Any future local setup requires explicit permission and explanation. |
+| REQ-056 | No implementation, deployment, account creation or paid resource without explicit approval. | Master Log development workflow and technical architecture. | No code/runtime implementation. | **Hardlocked.** This design package is not implementation approval. |
+
+## 6. Security, privacy, reliability and operations
+
+| ID | Requirement | Design coverage | MVP coverage | Status / remaining control |
+|---|---|---|---|---|
+| REQ-060 | Server-side authorisation on every protected operation; deny by default. | Security architecture and role matrix. | Owner-only approval baseline. | **Covered.** Requires negative tests, not only happy-path tests. |
+| REQ-061 | Every tenant-owned query and relationship is workspace-scoped. | DB schema, module boundaries and security architecture. | Single workspace initially. | **Covered in design.** Composite tenant-aware constraints and cross-tenant tests required. |
+| REQ-062 | Protect credentials, tokens, secrets and sensitive configuration. | Security architecture. | No provider credentials in MVP. | **Covered.** Secret-management solution remains tied to hosting choice; no secrets in Git or frontend. |
+| REQ-063 | Protect against CSRF, XSS, injection, SSRF, malicious uploads, session abuse and dependency compromise. | Security threat model and application protections. | Standard web application controls. | **Partial.** Threat-specific test plan and framework configuration review needed before release. |
+| REQ-064 | Audit security-sensitive and business-significant actions. | Security architecture, schema and lifecycle. | Workspace, membership, approval and publication-status events. | **Covered conceptually.** Final event catalogue, integrity and retention need definition. |
+| REQ-065 | Support data export, deletion, retention, backup and recovery. | Client lifecycle and recovery design. | Export/closure expectations documented. | **Partial.** Retention periods, backup objectives, restore testing and deletion exceptions need founder/operational decisions. |
+| REQ-066 | Show job state, errors and recovery paths; retries must be safe. | Module boundaries and technical architecture. | No automated publisher or retry engine. | **Partial.** Queue/job failure matrix and operational runbook required for deployment. |
+| REQ-067 | Keep client data private from unauthorised third-party processors and minimise collection. | Security and lifecycle docs. | No AI provider processing yet. | **Partial.** Provider-specific terms, region, retention, training use and transfer basis need review before sending client data. |
+| REQ-068 | Design for growth without premature microservices or avoidable operational complexity. | Modular monolith proposal and architecture options. | Single-workspace pilot. | **Covered as provisional direction.** Capacity and scaling assumptions require measured validation later. |
+
+## 7. Traceability gaps to close before the independent audit
+
+These are not all product blockers. Some are deliberate later-phase items, but the audit package must make them visible and consistently scoped.
+
+1. **Action-level permission catalogue:** The role matrix needs a complete list of sensitive actions and their required permissions, including delegation, revocation, exports, workspace closure, support access and approval delegation.
+2. **Approval invalidation rules:** Define the exact material fields and settings that invalidate an approval, and the final server-side publication preconditions.
+3. **Workflow state-transition tables:** Specify legal transitions, actor permissions, concurrency behaviour and recovery for strategy, calendar, content version, approval and publication records.
+4. **Threat-to-control-to-test traceability:** Map each major threat to prevention, detection, recovery and a testable security criterion.
+5. **Operational service objectives:** Define backup frequency, recovery point/time targets, incident severity, monitoring and manual fallback. Values must be realistic for the selected free/zero-payment environment and remain founder decisions where they affect cost or service promises.
+6. **Data classification and retention schedule:** Resolve retention periods, deletion exceptions, audit retention, media lifecycle and third-party processor handling.
+7. **AI/provider decision gate:** Define which data may be sent to which model/provider, required disclosure/consent, no-cost limits, licensing and output verification. AI generation remains blocked until this gate passes.
+8. **Social-provider readiness gate:** Maintain a dated matrix of supported account types, permissions, review requirements, publishing formats, quotas, insights and revocation behaviour from official sources.
+9. **Accessibility and usability acceptance:** Convert the screen-map principles into observable keyboard, focus, contrast, mobile and error-message tests.
+10. **Deployment and release runbook:** Document environment separation, secrets, migrations, backup/restore, monitoring, rollback and zero-cost guardrails once a hosting route is feasible.
+11. **Founder decision register:** Keep policy questions distinct from technical recommendations and show what cannot be finalised without the founder.
+12. **Evidence freshness:** Revalidate current framework versions, provider rules, licence terms and free-tier conditions immediately before implementation; preliminary research is not a permanent guarantee.
+
+## 8. Release gates
+
+### First SJ Academy MVP
+The MVP cannot be described as ready until:
+- all included acceptance criteria are implemented and tested;
+- workspace isolation and access-denial tests pass;
+- business facts and research provenance are visible;
+- strategy and calendar approvals are separate;
+- each post approval is version-specific and tamper-resistant;
+- no unauthorised publication path exists;
+- manual publication handoff and status recording are clear;
+- export, deletion, backup and recovery behaviour is documented and tested to the extent supported by the selected environment;
+- the application can operate within the founder's zero-payment constraint without hidden billing activation.
+
+### Later multi-workspace / social automation release
+Before enabling additional client workspaces or automated publishing:
+- cross-workspace aggregation and access tests pass;
+- membership and delegated authority lifecycle is enforced;
+- provider scopes and account eligibility are verified;
+- approval is rechecked at the final publication boundary;
+- idempotency, retries, reconciliation and failure recovery are tested;
+- provider data handling, revocation and deletion are documented.
+
+## 9. Limitations
+
+This matrix was prepared from the current repository design documents and recorded founder constraints. It is not a legal opinion, security certification, penetration test, provider approval, runtime test, or proof that acceptance criteria have been met. Claude's independent review and the founder's decisions remain pending. The matrix itself is proposed until reviewed and accepted.
+
+## 10. Related source documents
+
+- `MASTER_DEVELOPMENT_LOG.md`
+- `docs/DOMAIN_MODEL_AND_WORKFLOW.md`
+- `docs/ARCHITECTURE_OPTIONS_AND_MVP.md`
+- `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md`
+- `docs/PROPOSED_APPLICATION_MODULE_BOUNDARIES.md`
+- `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md`
+- `docs/ROLE_AND_PERMISSION_MATRIX.md`
+- `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`
+- `docs/SECURITY_AND_PRIVACY_ARCHITECTURE.md`
+- `docs/CLIENT_DATA_LIFECYCLE_AND_RECOVERY.md`
+- `docs/BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md`
+- `docs/PRELIMINARY_MARKET_RESEARCH.md`
+- `docs/GOOD_PRACTICES_REGISTER.md`
