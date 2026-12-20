@@ -1584,3 +1584,28 @@ Initial documentation files were created on the default branch and fetched back 
 **Consistency corrections:** Updated the architecture consistency audit and Claude review brief to identify the founder decision register as a 43-item register (FDR-001–FDR-043), replacing the stale 36-item description. Updated this log's header date to 21 December 2026.
 
 **Verification:** Changes were committed to `main` and fetched back from GitHub for confirmation. The frozen review snapshot `design-review-2026-12-21-r1` was not changed; it remains the earlier fixed snapshot. No audit, implementation, installation, account connection, payment or deployment was performed.
+
+### 2026-12-21 — public-only competitor intelligence workflow and boundaries
+
+**Founder clarification:** Competitor intelligence is limited to information publicly viewable by anyone. The platform must not imply access to private information or promise anything beyond what it can actually observe; users should be able to open the linked source and verify the observation themselves.
+
+**Updated:** `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` — added section 14 covering:
+- public-information-only access boundaries and the distinction between public visibility and permission to collect/store/reuse;
+- business category/location → owner-defined radius/service area → permitted candidate discovery → owner review/confirmation → selected public website/profile monitoring;
+- public post/site-change, product/catalogue-match, promotion/discount and visible engagement signals;
+- source links, timestamps, confidence, owner controls and coverage/freshness reporting;
+- explicit limits on interpreting public engagement counters (not private reach, impressions, leads, sales or revenue);
+- independent source connectors with per-source terms, permitted fields, retention, attribution, eligibility, quotas/costs and failure status;
+- source-specific feasibility constraints for Google Maps/Places, Instagram, Meta Content Library, TikTok and YouTube, with official documentation links;
+- 13 later-phase acceptance tests and user-facing wording that avoids complete-coverage or real-time promises.
+
+**Supporting records updated:**
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — expanded AC-PM06 while preserving its existing ID and the later-phase boundary.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — added traceability for public-only discovery, owner-reviewed watchlists and source-limited monitoring.
+- `docs/FOUNDER_DECISION_REGISTER.md` — added FDR-044 for source selection, collection/retention permission and external validation.
+
+**Research note (21 December 2026):** Official documentation reviewed includes [Google Places API policies](https://developers.google.com/maps/documentation/places/web-service/policies), [Google Place IDs guidance](https://developers.google.com/maps/documentation/places/web-service/place-id), [Meta Instagram API documentation](https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api), [Meta Content Library API overview](https://developers.facebook.com/documentation/meta-content-library/content-library-api/overview), [TikTok Research API FAQ](https://developers.tiktok.com/docs/en/research-api-faq/) and [YouTube videos resource](https://developers.google.com/youtube/data/reference/rest/v3/videos). These show that public-data access is platform-specific and restricted; they do not establish that every source is suitable, free, or available to this commercial product. Google Places content in particular has restrictions against exporting/scraping/indexing/storing its content outside permitted Google services. All terms, pricing, eligibility and technical limits must be revalidated before implementation.
+
+**Product wording/control:** The product may say it checks selected permitted public sources and displays observations it could access. It must not claim to monitor every competitor, every public post, all platforms, or activity in real time. A missing alert is not evidence that no activity occurred. Public engagement counters are not proof of private business outcomes.
+
+**Status:** Documentation and external-source research only. Automated monitoring remains later-phase; manual competitor research remains the MVP approach. No connector, API, social account, Google Maps billing, paid service, scraping process or monitoring job was activated. No code, runtime tests, legal review or implementation occurred. FDR-044 is deferred pending source-specific validation and future founder approval. Claude's consolidated audit remains on hold.
