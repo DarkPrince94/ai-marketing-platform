@@ -171,14 +171,18 @@ Requirement 7 is documented by `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`
 
 ## 12. Performance marketing, quotas and competitor intelligence traceability
 
-| Requirement | Design evidence | Acceptance evidence | Status / remaining control |
-|---|---|---|---|
-| Complete marketing cycle from business learning through measurement and optimisation | `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md`; `docs/DOMAIN_MODEL_AND_WORKFLOW.md` | AC-PM01 | Documented; domain/schema implementation and workflow tests pending |
-| Daily post allowance and separate product/provider/processing limits | Performance marketing design | AC-PM02 | Counting rules proposed; founder confirmation and actual capacity/provider evidence pending |
-| Metrics with provenance and organic/paid separation | Performance marketing design; domain reporting model | AC-PM03 | Provider metric availability and attribution must be validated per platform |
-| Evidence-led optimisation with human approval | Performance marketing design | AC-PM04 | Proposed; no AI or analytics engine implemented |
-| Paid campaign and spend approval | Performance marketing design; founder decision register | AC-PM05 | Blocked until explicit approval, authority and budget cap |
-| Opt-in local competitor alerts with category and geographic matching | Performance marketing design | AC-PM06 | Source terms, category taxonomy, radius and alert policy need validation/decision |
-| Tenant isolation for learning, metrics and competitor data | Performance marketing design; security architecture | AC-PM07 | Design requirement; adversarial cross-tenant tests pending |
+The product vision remains complete, but these requirements are delivered in phases. An acceptance criterion in the repository is not automatically a first-MVP requirement.
+
+| Requirement | Design evidence | Acceptance evidence | Delivery phase | Status / remaining control |
+|---|---|---|---|---|
+| Complete marketing cycle from business learning through measurement and optimisation | `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md`; `docs/DOMAIN_MODEL_AND_WORKFLOW.md` | AC-PM01 | MVP foundation + later capability expansion | MVP includes manual research, strategy/calendar, content, exact approval, manual handoff and basic reporting. Automated learning/publishing is later. |
+| Daily post allowance and separate product/provider/processing limits | Performance marketing design; MVP scope | AC-PM02 | MVP: simple internal product allowance; later: provider and processing quotas | Show configured allowance, used/remaining and scheduled reservations. Do not invent the number; validate capacity first. Provider limits are not represented as known in manual-handoff MVP. |
+| Metrics with provenance and organic/paid separation | Performance marketing design; domain reporting model | AC-PM03 | MVP: basic/manual sourced records; later: connected analytics/advanced reporting | Record only supplied/verified metrics with source, period and capture time. Provider metric availability and attribution must be validated per platform. |
+| Evidence-led optimisation with human approval | Performance marketing design | AC-PM04 | Next phase | MVP may record observations and operator notes; no automated optimisation engine required at launch. Recommendations must never silently alter approved content or schedules. |
+| Paid campaign and spend approval | Performance marketing design; founder decision register | AC-PM05 | Later, separately authorised | Not MVP. Blocked until explicit approval, authority, provider eligibility and budget cap. |
+| Opt-in local competitor alerts with category and geographic matching | Performance marketing design | AC-PM06 | Later; manual competitor research in MVP | MVP uses dated operator research. Automated alerts require permitted/reliable public sources, category/radius validation and owner controls. |
+| Tenant isolation for learning, metrics and competitor data | Performance marketing design; security architecture | AC-PM07 | MVP foundation + feature-specific later tests | Business facts, evidence, drafts and manual research are tenant-scoped in MVP. Later watchlists, alerts and learning history require adversarial isolation tests before release. |
+
+The practical first-client workflow should be tested manually with The SJ Academy before implementation. See `docs/SJ_ACADEMY_MANUAL_MARKETING_PILOT.md`.
 
 These additions are product/design documentation only. They do not verify free-stack capacity, provider quotas, competitor-source legality, platform analytics coverage, ad eligibility or runtime correctness.
