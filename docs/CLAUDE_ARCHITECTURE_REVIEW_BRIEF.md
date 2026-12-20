@@ -325,3 +325,16 @@ For a reliable audit:
 - Do not include secrets, API keys, passwords, access tokens, private client records or student personal data in the ZIP. Remove any such material before upload.
 
 **Founder handover note:** Upload the latest repository ZIP and this brief to Claude. Ask it to confirm the ZIP inventory and readability first. The consolidated audit itself still starts only when you explicitly tell Claude that the package is ready and to begin Stage 1.
+
+
+## U. MVP phase boundary and practical validation
+
+The full performance-marketing and competitor-intelligence vision must not be confused with the first-client release scope. Review `START_HERE.md`, `docs/ARCHITECTURE_OPTIONS_AND_MVP.md`, `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` and `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` together.
+
+The current first-client MVP includes manual business/market/competitor research, a simple internal daily posting allowance (with no invented numeric limit), exact-version approval, manual publishing handoff and basic sourced metric records. Automated competitor alerts, connected advanced analytics, automated optimisation and paid advertising execution are later-phase capabilities. Automated publishing is also outside the first MVP and requires separate future approval.
+
+Review the proposed manual SJ Academy pilot in `docs/SJ_ACADEMY_MANUAL_MARKETING_PILOT.md`. Assess whether it validates the riskiest workflow assumptions before software is built. Do not imply the pilot has been run.
+
+Claude should assess whether the phase split is coherent and whether the MVP remains useful without AI automation, connected social accounts or production hosting. Keep the exact-version approval invariant; do not recommend removing hash/snapshot protection merely because first-release publishing is manual.
+
+The project also proposes a small documentation-quality checker for duplicate IDs, broken internal references and numbering. It is not implemented. Recommend a proportionate approach; do not write or commit a script during Stage 1.
