@@ -280,3 +280,14 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **Practice:** Put every credential in a dedicated encrypted field or encrypt a narrowly defined credential object before persistence. Avoid mixing secrets with descriptive metadata. Test database contents, logs, exports, backups and serialization separately. Include key backup/rotation and recovery procedures.
 
 **When to apply:** Every integration storing provider tokens, client secrets, app passwords, webhook signing secrets or other reusable credentials.
+
+
+## GP-055 — Treat social-platform business verification and app review as launch dependencies
+
+**Problem:** A social API may work for the developer's own account or app-role testers while remaining unavailable to unrelated customer businesses. Coding an OAuth flow does not grant production access.
+
+**Practice:** For every provider, document the account types, Page/business roles, exact permission scopes, Standard vs Advanced access, app-review requirements, business/tech-provider verification, data-use checks, quotas and any feature-specific restrictions. Separate owner-only development access from multi-client production eligibility. Re-verify permission names and requirements against current official documentation and the live developer dashboard before implementation. Never promise customer onboarding based solely on a successful test-user connection.
+
+**When to apply:** Before selecting a publishing provider, designing OAuth, estimating launch readiness or promising multi-tenant integrations to clients.
+
+**Current example:** Meta documents a Tech Provider verification gate for business-created/claimed apps accessing listed permissions for other businesses, with separate Advanced Access/App Review requirements. Owner/app-role testing is not evidence of multi-client readiness.
