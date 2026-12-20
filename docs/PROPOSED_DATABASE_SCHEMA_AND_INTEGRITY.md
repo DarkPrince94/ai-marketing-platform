@@ -2,13 +2,13 @@
 
 **Status:** Proposed logical schema — not approved for implementation  
 **Date:** 21 December 2026  
-**Scope:** First-client MVP and future multi-workspace SaaS  
+**Scope:** First-client standalone product; future client identity/team layer is separable and deferred  
 **Related:** Domain model, product-first scope decision, client data lifecycle, security architecture, proposed technical architecture.
 
 ## 1. Design goals
 
 The database is the authoritative record for business workflows. It must support:
-- one user belonging to multiple workspaces;
+- one minimal authenticated product operator working with isolated client workspaces; future multi-user access is deferred;
 - strict workspace ownership and tenant isolation;
 - business facts with source/provenance and confirmation state;
 - reusable brand assets with safe private storage;
@@ -17,7 +17,7 @@ The database is the authoritative record for business workflows. It must support
 - approval decisions tied to exact versions and material settings;
 - handoff and publication evidence without claiming unverified success;
 - reporting observations with source and time;
-- auditable membership, approval, export and deletion events;
+- auditable operator actions, external-client approval evidence, export and deletion events;
 - eventual growth without introducing unnecessary infrastructure.
 
 This is a logical design, not executable SQL or a migration plan. Table names and fields are proposed and may change after framework/database selection.
@@ -61,7 +61,9 @@ Do not add soft-delete columns to every table automatically. Use explicit lifecy
 
 ## 3. Core identity and workspace tables
 
-### `users` — global human identity
+### Future-only identity reference: `users` — global human identity
+
+**Not required for the first-client MVP beyond the minimal product-operator authentication implementation selected with the framework.** The multi-user identity design below is retained as future reference only.
 Suggested fields:
 - `id` (PK)
 - `email_normalized` (unique, verified separately)
@@ -97,7 +99,9 @@ Suggested fields:
 
 Workspace is the owner boundary for client business data. One business may later have multiple brands/locations, but do not add that hierarchy until required.
 
-### `workspace_memberships` — user access to workspace
+### Future-only: `workspace_memberships` — user access to workspace
+
+**Do not create this table for the initial MVP.** Client accounts, membership administration and role assignment are deferred.
 Suggested fields:
 - `id`, `workspace_id`, `user_id`
 - `role_code` (client_owner, client_contributor, marketing_operator)
@@ -515,7 +519,7 @@ These are proposed design requirements, not an approved final schema. Exact tabl
 
 ## 20. Product-first schema scope override — 21 December 2026
 
-The founder has directed that the marketing product be built independently before adding users and management. The earlier schema sections describing multi-user workspace memberships, invitations, partner status, role/permission grants, hierarchy and multi-business identity are future-layer proposals, not first-MVP requirements.
+The founder has directed that the marketing product be built independently before adding client users and management. The earlier schema sections describing multi-user workspace memberships, invitations, partner status, role/permission grants, hierarchy and multi-business identity are future-layer proposals, not first-MVP requirements.
 
 For the initial MVP:
 - retain business workspaces as strict data-isolation boundaries and keep workspace ownership on all business-owned records;
