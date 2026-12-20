@@ -1387,3 +1387,25 @@ Initial documentation files were created on the default branch and fetched back 
 - `docs/GOOD_PRACTICES_REGISTER.md` — GP-073 and GP-074 for input/output gateways and policy-controlled failover.
 
 **Status:** Documentation and design only. No provider account, API key, model, local runtime, SDK, prompt system, gateway, test, installation, API call or client-data transfer was performed. Provider terms/pricing require revalidation before any later adoption. The manual no-AI workflow remains required.
+
+
+### 2026-12-21 — social-provider readiness gate refresh
+
+**Purpose:** Ensure future social integrations are assessed per provider, account type and capability, rather than promising a universal publishing API.
+
+**Updated:** `docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md` with a fresh official-source addendum and per-provider eligibility/release checklist.
+
+**Findings reinforced or clarified:**
+- **Meta:** Facebook Page publishing requires Page task authority, Page access token and specific Page scopes. Instagram Login is a separate route for professional accounts and does not universally require a linked Facebook Page. Permission-name conflict remains unresolved between the Instagram changelog and current Tech Provider permission materials. Current Tech Provider docs still describe verification for some permissions while earlier research noted an October 2026 retirement announcement for a separate verification process; treat the exact requirement as unresolved and confirm in the current dashboard/support before implementation.
+- **TikTok:** Official docs updated 16 December 2026 confirm Direct Post and draft upload for photo/video. Unaudited Direct Post remains private-only with user/creator caps; app audit and broad creator-facing intended use are required. Our product eligibility is not established.
+- **LinkedIn:** Community Management API requires a registered legal organisation and commercial use; verified business email, legal details, website, privacy policy, Page super-admin confirmation and further Standard-tier vetting are relevant.
+- **YouTube:** Omitted privacyStatus defaults to public; unverified projects are no longer automatically private-only since 2 November 2026. Explicit privacy selection is mandatory and must be bound to approved content/action.
+- **Pinterest:** Trial access allows creation but Pins are visible only to the creator; Standard access is relevant for normal customer-facing publishing. Trial and endpoint rate limits apply.
+- **X:** Current API remains credit-based pay-per-use and blocked by the $0 hardlock.
+
+**Supporting documents updated:**
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — AC-SOC01–AC-SOC08 for provider capabilities, granted scopes, eligibility, privacy/media settings, manual fallback, final approval gate, uncertain outcomes and zero-payment rules.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — Gap 8 design/research coverage linked.
+- `docs/GOOD_PRACTICES_REGISTER.md` — GP-075 for capability-by-capability provider readiness.
+
+**Status:** Research and design only. No developer apps, app reviews, OAuth connections, credentials, provider calls, account tests or publishing integrations were created or performed. Current permissions, terms, limits and eligibility must be rechecked in the provider's live developer portal before implementation.
