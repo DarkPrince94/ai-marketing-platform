@@ -1323,3 +1323,20 @@ Initial documentation files were created on the default branch and fetched back 
 **Important limitation:** This is a threat/test plan only. No security control, test, penetration test or production safeguard was implemented or executed. OWASP ASVS requirement IDs will be selected after the stack and implementation are fixed; no mappings were invented.
 
 **Status:** Documentation created and pushed; fetch-back verification follows.
+
+
+### 2026-12-21 — operational service objectives and incident baseline
+
+**Purpose:** Define realistic pilot operating targets and a hosting acceptance gate without promising availability or recovery that has not been measured.
+
+**Created:** `docs/OPERATIONAL_SERVICE_OBJECTIVES_AND_INCIDENT_BASELINE.md`.
+
+**Provisional internal pilot targets:** Daily database and media backups; RPO no worse than 24 hours; RTO within 2 business days; rolling seven-day backup retention; restore rehearsal before real client data and quarterly thereafter. These are proposed engineering targets, not an SLA or verified hosting capability. A host that cannot meet them, protect keys and demonstrate restore is unsuitable for real client data.
+
+**Supporting documents updated:**
+- `docs/CLIENT_DATA_LIFECYCLE_AND_RECOVERY.md` — links recovery objectives.
+- `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md` — links hosting acceptance criteria.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — adds backup, restore, incident and unsafe-host acceptance criteria.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — marks design coverage addressed while retaining founder approval and runtime proof as pending.
+
+**Status:** Documentation only. No host, backup/monitoring provider or support service selected; no backup, restore, monitoring or incident exercise performed. Founder must approve targets and support expectations.
