@@ -1219,3 +1219,10 @@ Initial documentation files were created on the default branch and fetched back 
 - Created `docs/ARCHITECTURE_CONSISTENCY_AUDIT.md` with reviewed scope, findings, corrections, consistency conclusions, remaining open decisions and review limitations.
 - Updated the Good Practices Register last-updated date to 2026-12-21.
 - **Status:** documentation corrections saved; source documents remain proposals. This was not runtime, security, legal or implementation testing. No code, database, accounts, integrations, payment or deployment changed.
+
+## 21 December 2026 — Independent Claude review brief prepared
+
+- Created `docs/CLAUDE_ARCHITECTURE_REVIEW_BRIEF.md` to give Claude a clear, bounded, independent review assignment.
+- The brief lists the authoritative project documents, founder hardlocks, multi-business/partnership constraints, review areas, evidence standards, severity categories and required report structure.
+- Explicitly instructs Claude not to implement, modify repository files, connect accounts, deploy, spend money or silently resolve open founder decisions.
+- **Status:** review brief saved; Claude review not yet performed. All architecture remains proposed and awaits founder/independent review.
