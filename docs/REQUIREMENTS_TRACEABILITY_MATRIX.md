@@ -166,3 +166,19 @@ This closes the documentation gap for recording a preferred stack and preserving
 ### AI/provider gate coverage detail
 
 Requirement 7 is documented by `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md` and its platform-owned input/output gateway design. Supporting architecture, security, threat traceability, future-candidate and acceptance documents are linked to the same control boundary. Provider research and policy are not provider approval. **Status: design documented; no AI provider, gateway, model, account, API key or AI feature approved, implemented or tested.**
+
+
+
+## 12. Performance marketing, quotas and competitor intelligence traceability
+
+| Requirement | Design evidence | Acceptance evidence | Status / remaining control |
+|---|---|---|---|
+| Complete marketing cycle from business learning through measurement and optimisation | `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md`; `docs/DOMAIN_MODEL_AND_WORKFLOW.md` | AC-PM01 | Documented; domain/schema implementation and workflow tests pending |
+| Daily post allowance and separate product/provider/processing limits | Performance marketing design | AC-PM02 | Counting rules proposed; founder confirmation and actual capacity/provider evidence pending |
+| Metrics with provenance and organic/paid separation | Performance marketing design; domain reporting model | AC-PM03 | Provider metric availability and attribution must be validated per platform |
+| Evidence-led optimisation with human approval | Performance marketing design | AC-PM04 | Proposed; no AI or analytics engine implemented |
+| Paid campaign and spend approval | Performance marketing design; founder decision register | AC-PM05 | Blocked until explicit approval, authority and budget cap |
+| Opt-in local competitor alerts with category and geographic matching | Performance marketing design | AC-PM06 | Source terms, category taxonomy, radius and alert policy need validation/decision |
+| Tenant isolation for learning, metrics and competitor data | Performance marketing design; security architecture | AC-PM07 | Design requirement; adversarial cross-tenant tests pending |
+
+These additions are product/design documentation only. They do not verify free-stack capacity, provider quotas, competitor-source legality, platform analytics coverage, ad eligibility or runtime correctness.
