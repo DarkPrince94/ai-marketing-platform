@@ -1609,3 +1609,18 @@ Initial documentation files were created on the default branch and fetched back 
 **Product wording/control:** The product may say it checks selected permitted public sources and displays observations it could access. It must not claim to monitor every competitor, every public post, all platforms, or activity in real time. A missing alert is not evidence that no activity occurred. Public engagement counters are not proof of private business outcomes.
 
 **Status:** Documentation and external-source research only. Automated monitoring remains later-phase; manual competitor research remains the MVP approach. No connector, API, social account, Google Maps billing, paid service, scraping process or monitoring job was activated. No code, runtime tests, legal review or implementation occurred. FDR-044 is deferred pending source-specific validation and future founder approval. Claude's consolidated audit remains on hold.
+
+### 2026-12-21 — physical, digital and hybrid competitor-analysis models
+
+**Founder clarification:** Competitor intelligence must distinguish physical businesses from digital businesses. For physical businesses, local proximity and service-area overlap can be major factors. For digital businesses, served markets, services/products, packages and publicly disclosed price points have higher importance than physical distance. Hybrid businesses need a justified combination.
+
+**Updated:**
+- `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` — added section 15 defining physical/digital/hybrid classification; digital market and competitor discovery; public pricing capture and like-for-like comparison; relevant non-price dimensions; explainable category-specific scoring; digital product/price/promotion alerts; and 12 acceptance tests.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — extended AC-PM06 with business-model-aware discovery and comparison, public pricing evidence, currency/billing-basis preservation, and no invented or hidden prices.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — added a traceability row for business-model-aware competitor comparisons and digital pricing.
+- `docs/FOUNDER_DECISION_REGISTER.md` — added FDR-045 for the comparison model and category-specific explainable weighting.
+- `docs/ARCHITECTURE_CONSISTENCY_AUDIT.md` and `docs/CLAUDE_ARCHITECTURE_REVIEW_BRIEF.md` — updated the founder decision count to 45 (FDR-001–FDR-045).
+
+**Design controls:** Digital price comparisons retain original currency, billing unit, package/tier inclusions, qualification and capture date. Hidden, quote-only or unavailable prices are labelled as such; no quote forms, logins or private interactions are used to obtain them. Unlike packages are not presented as equivalent. Any currency conversion must identify its source and timestamp. Price is a high-priority factor for digital businesses, not a universal sole ranking criterion. Geography remains relevant where it changes the served market or customer choice (language, currency, time zone, regulation, fulfilment), not simply as physical distance.
+
+**Status:** Documentation/design only. Digital competitor research and automated monitoring remain later-phase capabilities; manual research remains the MVP approach. No pricing data was collected, no competitor connector or API was activated, no scoring engine or runtime code was implemented, and no tests or legal review were performed. FDR-045 is a recorded design recommendation, not final approval of scoring weights. Claude's consolidated audit remains on hold.
