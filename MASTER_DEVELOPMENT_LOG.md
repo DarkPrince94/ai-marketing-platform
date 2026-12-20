@@ -1426,3 +1426,5 @@ Initial documentation files were created on the default branch and fetched back 
 **Open founder decisions:** Confirm WCAG 2.2 AA target; confirm English-only launch or Urdu/RTL scope; confirm user groups for usability sessions. Recommended: mobile client review is launch-critical.
 
 **Status:** Documentation only. No UI, accessibility fix, automated scan, keyboard test, screen-reader test, usability session or WCAG conformance assessment has been performed. The document is not a certification or legal-compliance claim.
+
+**Accessibility scope clarification:** The 15-item catalogue is a risk-based minimum, not an exhaustive WCAG checklist. Added explicit checks for WCAG 2.2 AA redundant entry (3.3.7), accessible authentication minimum (3.3.8) and pause/stop/hide (2.2.2); clarified that animation from interactions (2.3.3) is AAA and not an AA requirement. Acceptance criteria now include AC-A11Y08 requiring a full applicable WCAG 2.2 AA review before any conformance claim. All remains untested.
