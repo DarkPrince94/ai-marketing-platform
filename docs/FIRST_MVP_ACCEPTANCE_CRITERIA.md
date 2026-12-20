@@ -568,6 +568,10 @@ These criteria preserve the complete product direction. Their phase labels preve
 - Public engagement counters must never be represented as private reach, impressions, leads, sales, revenue or ad results. No complete-coverage or real-time guarantee; inaccessible sources and missed coverage must be disclosed.
 - No private account/group access, hidden analytics, credential use, prohibited scraping, circumvention, automatic copying, following, messaging, engagement or publishing.
 - Automated monitoring remains later-phase and is blocked until each connector's permitted access, terms, data retention, reliability, eligibility and cost have been reviewed and explicitly approved.
+- Competitor analysis distinguishes physical, digital and hybrid businesses. Physical businesses may prioritise proximity/service-area overlap; digital businesses prioritise served markets, service/product overlap, package scope and publicly disclosed pricing; hybrid businesses use both where relevant.
+- For digital businesses, public price comparisons preserve currency, billing basis, tier/package inclusions and capture date. Quote-only, hidden, inaccessible or undisclosed prices are marked unavailable; the system does not estimate non-public prices or submit quote requests.
+- Pricing is high-priority for digital comparisons but not the only ranking factor. Comparison dimensions and any category-specific weights must be explained, evidence-linked and uncertainty-aware; non-comparable offers must not be ranked as equivalent.
+- Geography for digital businesses reflects actual served markets and relevant market conditions (such as language, currency, time zone, regulation or fulfilment), not default physical-distance ranking.
 
 **AC-PM07 — Business learning and competitor data remain private (MVP foundation; feature-specific tests by phase)**
 - Business facts, evidence, drafts and research are workspace-isolated in the MVP.
