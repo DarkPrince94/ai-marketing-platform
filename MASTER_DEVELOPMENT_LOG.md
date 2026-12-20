@@ -1016,3 +1016,17 @@ Initial documentation files were created on the default branch and fetched back 
 - Official Meta references currently show inconsistent publishing scope spelling: Instagram Login changelog says `instagram_business_content_publishing`; Tech Providers permission list and TryPost source say `instagram_business_content_publish`. Must confirm exact scope in the live App Dashboard and selected API product's current guide before coding.
 - Unknown for The SJ Academy: Instagram account type, Facebook Page task assignment, platform operator's business verification status and approved permissions. No credential request, connection or live API call.
 - Research details appended to preliminary market research.
+
+
+### 2026-12-21 — Zero-cost hosting and infrastructure feasibility review
+
+- Reviewed official current provider documentation for Oracle Cloud Always Free, Render Free, Supabase Free, Fly.io Free, Cloudflare Workers/D1/Queues/R2 and GitHub Actions/Pages.
+- TryPost's full-stack requirements mean a static host or free web-service tier is insufficient: needs persistent application runtime, PostgreSQL, Redis, queue workers, scheduler, realtime service, media storage and backups.
+- Oracle Always Free Ampere A1 is the strongest conventional self-host candidate found: 2 OCPUs/12 GB RAM, 200 GB block volume, 20 GB object storage, 10 TB outbound transfer. But account signup requires card verification; Oracle may reclaim compute meeting its 7-day idle thresholds and home-region capacity may be unavailable. This is blocked by the project's no-payment-details-without-explicit-approval rule. No account created.
+- Render Free unsuitable for scheduled production: 15-minute idle sleep, ephemeral local files, no free background workers/cron, and Free Postgres expires after 30 days without backups.
+- Supabase Free offers 500 MB PostgreSQL and 1 GB file storage but pauses after low activity over 7 days; it does not provide TryPost's complete Laravel/Redis/worker/scheduler/realtime stack. Pro begins at $25/month, outside current rule.
+- Fly.io's current Free allowance is a $5 usage credit, requires a card to activate recurring monthly credit, and usage beyond credit is billable; excluded under current rule.
+- Cloudflare Workers/D1/Queues/R2 free quotas are attractive for a purpose-built serverless custom platform, but incompatible with TryPost unchanged. Would require a different backend/data model/queue architecture and must respect Workers' 10 ms CPU/request and Queues' 24-hour free retention.
+- GitHub Actions/Pages remain suitable for source/CI/static docs, not always-on app, database or workers.
+- Added hosting findings to preliminary research and GP-056 to Good Practices Register.
+- Current recommendation is local development first; evaluate OCI only after explicit founder approval for card-based identity verification. No cloud resources, accounts, payments, deployment, runtime tests or client account connections.
