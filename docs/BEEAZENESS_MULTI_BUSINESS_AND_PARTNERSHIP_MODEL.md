@@ -7,9 +7,9 @@
 
 ## 1. Purpose and relationship to the marketing platform
 
-This document preserves the multi-business, consolidated-dashboard, active-partner and silent-partner concepts discussed for be.eaze.ness so they can be retrieved and applied consistently in later design work.
+This document preserves the multi-business, consolidated-dashboard, active-partner and silent-partner concepts discussed for the wider be.eaze.ness ecosystem. It is a reference for that separate ecosystem only.
 
-The AI Marketing Platform is a separate product and must retain its own client/workspace boundaries. It should nevertheless be architected so that its identity, workspace membership, permissions and dashboard model are compatible with the wider be.eaze.ness concepts. Compatibility does not mean importing or rebuilding the entire business-management system inside the marketing product.
+**Separation decision (21 December 2026):** The AI Marketing Platform is to be designed and built independently first. This document is not a product requirement, architecture dependency or source of authority for that application. Do not import its hierarchy, partner statuses, consolidated dashboard, membership or management rules into the marketing product. Any future integration must be separately designed through an explicit API boundary; shared identity, database or hierarchy is not assumed.
 
 ## 2. Multiple businesses under one person's account
 
@@ -229,3 +229,8 @@ This clarification is a design reconciliation of earlier broad wording with the 
 ## 15. Completeness-audit note
 
 This document now includes the recovered organisational hierarchy rules in addition to the multi-business, dashboard and partnership model. Remaining unresolved matters are explicitly identified in Sections 11 and 13–14: especially co-owner governance, sensitive-data defaults, permission vocabulary, notification thresholds and detailed agreement/ownership-change handling. The document is a preserved design reference, not proof that these rules have been implemented.
+
+
+## 13. Explicit product separation
+
+The founder has confirmed that the AI Marketing Platform must be built as a standalone product first. The hierarchy and partnership model in this document remains solely for future work on the wider be.eaze.ness ecosystem. It must not be used to expand the marketing product's MVP, database, screens, roles or permission requirements. The marketing product may later integrate with the wider ecosystem, but only through a separately approved integration design.
