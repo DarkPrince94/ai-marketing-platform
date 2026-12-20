@@ -1074,3 +1074,15 @@ Initial documentation files were created on the default branch and fetched back 
 - Specified approval invariant: immutable approval binds exact text, media, target identity and planned time; material edits reset approval; final handoff/provider workers and retries must re-check approval, tenant ownership and current provider eligibility.
 - Created `docs/ARCHITECTURE_OPTIONS_AND_MVP.md` with the comparison, scope, boundaries, exclusions and open gates.
 - No framework, database or provider was selected; no code copied, installed, built or tested; no Meta app, OAuth, social connection, cloud deployment or payment details used.
+
+
+### 2026-12-21 — Conceptual domain model and first-client workflow documented
+
+- Created `docs/DOMAIN_MODEL_AND_WORKFLOW.md` as a proposed, framework-neutral design; it is not approved for implementation.
+- Defined tenant-first entities: workspace, users/memberships/permissions, business profile, evidence sources/facts/research, brand assets, strategy/campaign, calendar/content, immutable content versions, feedback, approval decisions, publishing handoffs, performance observations and audit events.
+- Specified content lifecycle and the distinction between strategy approval, calendar approval and exact per-post approval. Approval snapshot binds exact text/channel variants, media IDs and hashes, destination identity, planned time/timezone and material settings.
+- Specified approval checks at review and again at manual handoff/future provider boundary; edits, changed media, destination or schedule invalidate approval. AI, bulk, retry and recurring paths must not bypass this invariant.
+- Defined the first-client workflow from workspace setup and verified business profile through evidence-backed research, strategy, calendar, per-post review, manual handoff, publication confirmation and sourced reporting.
+- Added proposed first-release roles/permissions and rules for evidence provenance, AI draft status, reporting labels, failure handling and export/deletion considerations.
+- Kept framework, database, hosting, identity, AI inference, Meta integration and detailed retention undecided.
+- No code, schema, migrations, tests, installation, account connection, deployment or payment activity occurred. User approval of domain boundaries and MVP behaviour is still required before implementation.
