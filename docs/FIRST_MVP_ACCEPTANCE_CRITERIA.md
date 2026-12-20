@@ -127,6 +127,20 @@ Excluded:
 - The operator can create a new version and resubmit it.
 - The prior approval, if any, does not carry forward to the changed version.
 
+**AC-P07 — Every material approval field is bound**
+- The approval snapshot covers exact audience-facing copy/variants, links/tags/CTA, alt text/subtitles, ordered immutable media and hashes, material rendering settings, destination identity, audience/privacy/disclosure settings and planned time/timezone.
+- A change to any bound field creates a new version and requires new approval.
+- Internal-only metadata does not invalidate approval unless it becomes audience/provider-visible.
+
+**AC-P08 — Approval and execution are concurrency-safe**
+- Concurrent edits cannot cause approval of a version different from the one shown to the reviewer.
+- Approval withdrawal, version supersession, membership/permission revocation or workspace suspension blocks later handoff.
+- A stale queued job cannot rely on an earlier approval/permission check.
+
+**AC-P09 — Approval decisions remain immutable**
+- Withdrawal/correction is recorded as a new decision/event; the original approval remains in history.
+- The system checks the latest effective decision and exact snapshot hash before handoff.
+
 ### F. Manual publishing handoff
 
 **AC-H01 — Only an approved exact version can be handed off**
@@ -145,6 +159,11 @@ Excluded:
 **AC-H04 — No automated provider access in MVP**
 - No social account credentials, access tokens or provider OAuth grants are required to use the MVP.
 - No automated publishing or scheduling operation is available.
+
+**AC-H05 — Final handoff gate rechecks current authority**
+- Handoff checks current workspace membership, exact action permission, workspace/resource consistency, immutable version/hash, current approval, destination and workflow state.
+- Revoked authority, withdrawn approval, changed destination or material snapshot mismatch blocks handoff.
+- Handoff requests are idempotent and create attributable audit evidence.
 
 ### G. Reporting
 
