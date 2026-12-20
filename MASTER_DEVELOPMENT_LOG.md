@@ -1480,3 +1480,28 @@ Initial documentation files were created on the default branch and fetched back 
 
 
 **Good Practices numbering correction — 21 December 2026:** The register contained a duplicate GP-070 heading after the data-classification practice was added. The provider-capability practice remains GP-070; the data-classification practice is now GP-080. Earlier chronological entries are preserved as historical records; the current register has unique GP identifiers.
+
+
+### 2026-12-21 — 12-gap completion and whole-package audit preparation
+
+**Purpose:** Consolidate the completed design-gap work and prepare one independent Claude review rather than repeated partial audits.
+
+**Status:** All 12 identified documentation/design gaps now have a corresponding design record or explicit coverage, supporting traceability and acceptance references, and a master-log entry:
+1. Action-level permission catalogue.
+2. Approval invalidation rules.
+3. Workflow state-transition tables.
+4. Threat-to-control-to-test traceability.
+5. Operational objectives and incident baseline.
+6. Data classification and retention schedule.
+7. AI/provider decision gate, including platform-owned input/output verification gateway.
+8. Social-provider readiness matrix.
+9. Accessibility and usability acceptance plan.
+10. Deployment and release runbook.
+11. Consolidated founder decision register (36 items).
+12. Evidence freshness and revalidation register.
+
+**Consistency review:** Extended docs/ARCHITECTURE_CONSISTENCY_AUDIT.md with a second pass covering the 12 gaps, cross-document controls, unresolved Meta/provider conflicts and remaining founder/legal/hosting decisions. Corrected duplicate section numbering in the screen map and operations document. Corrected duplicate Good Practices ID: provider capability remains GP-070; data classification is now GP-080; current register IDs are unique.
+
+**Claude handoff:** Updated docs/CLAUDE_ARCHITECTURE_REVIEW_BRIEF.md to include all 12 gap documents and dedicated review areas for AI gateways, social API eligibility, accessibility, deployment/recovery, founder decisions and evidence freshness. The brief remains held pending the founder's explicit confirmation to begin the single whole-package audit.
+
+**Important distinction:** “12 gaps complete” means the identified documentation/design coverage is present and traceable. It does not mean the system is fully specified, approved, implemented, runtime-tested, legally reviewed, secure or production-ready. No code, installation, provider connection, deployment, payment or runtime test was performed.
