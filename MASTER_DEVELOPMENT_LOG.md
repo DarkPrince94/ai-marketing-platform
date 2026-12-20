@@ -1505,3 +1505,33 @@ Initial documentation files were created on the default branch and fetched back 
 **Claude handoff:** Updated docs/CLAUDE_ARCHITECTURE_REVIEW_BRIEF.md to include all 12 gap documents and dedicated review areas for AI gateways, social API eligibility, accessibility, deployment/recovery, founder decisions and evidence freshness. The brief remains held pending the founder's explicit confirmation to begin the single whole-package audit.
 
 **Important distinction:** “12 gaps complete” means the identified documentation/design coverage is present and traceable. It does not mean the system is fully specified, approved, implemented, runtime-tested, legally reviewed, secure or production-ready. No code, installation, provider connection, deployment, payment or runtime test was performed.
+
+
+
+### 2026-12-21 — expanded marketing engine, performance learning and local competitor intelligence
+
+**Founder direction captured:** The platform must be a complete marketing cycle, not merely a post generator. It should learn each business, research its local competition and audience, build a dated/time-aware content calendar, create posters/images/videos and copy, obtain exact-version approval, publish or hand off through permitted routes, measure available performance and use evidence to improve future content, formats, posting times, keywords and regional SEO.
+
+**New design record:** `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` created. It defines:
+- business-specific, tenant-isolated learning with evidence labels and correction paths;
+- calendar and publication lifecycle, while preserving exact-version approval;
+- visible daily posting allowance for posters, images, carousels and videos, with separate product, platform and processing limits;
+- transparent count rules, scheduled reservations, warnings and no hidden paid overages;
+- organic and paid performance metrics with provenance and attribution limits;
+- evidence-led optimisation and human-controlled experiments;
+- local SEO and region-specific discoverability;
+- opt-in competitor monitoring matched by both service/category and geographic radius;
+- public-source alerts for relevant promotions, with timestamps, links, confidence and owner controls;
+- privacy, no prohibited scraping/private access, no automatic engagement and no cross-client data leakage;
+- 15 proposed acceptance tests and open founder/external decisions.
+
+**Supporting records updated:**
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — AC-PM01–AC-PM07.
+- `docs/DOMAIN_MODEL_AND_WORKFLOW.md` — extended workflow, quota and reporting model.
+- `docs/FOUNDER_DECISION_REGISTER.md` — FDR-037–FDR-043.
+- `docs/GOOD_PRACTICES_REGISTER.md` — GP-081–GP-085.
+- `docs/FUTURE_TECHNOLOGY_AND_FEATURE_CANDIDATES.md` — FUT-036–FUT-039.
+
+**Important boundaries:** Daily quota values are not yet known and must not be invented; verify actual free-stack capacity and provider limits. Competitor monitoring is opt-in and depends on permitted, reliable public sources. Paid advertising is not authorised and requires separate explicit approval and a budget cap. No API, social account, ad account, competitor monitor, AI provider, paid service or publishing capability was connected or activated. No application code or runtime tests were performed.
+
+**Status:** Product requirements/design documentation updated; pending independent Claude audit, founder decisions and later feasibility validation.
