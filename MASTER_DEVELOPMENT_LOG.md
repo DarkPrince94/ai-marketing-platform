@@ -955,3 +955,13 @@ Initial documentation files were created on the default branch and fetched back 
 - OAuth error handling remains inconsistent: Mastodon app registration/token exchange logs raw response bodies; Threads profile lookup logs a raw body and some provider controllers log exception traces. Threads token-exchange bodies use a redactor, but the profile path does not. These are potential secret/PII exposure paths, not demonstrated leaks. GP-041/GP-052 remain applicable.
 - Threads token-scope lookup falls back to requested scopes when debug-token lookup fails or returns no scopes. This reinforces that requested/unknown scopes must not be stored as verified grants (GP-040).
 - No provider responses or credentials were collected from live accounts. Findings are source-level only.
+
+
+### 2026-12-21 — Consolidated preliminary candidate assessment
+
+- Added a cross-candidate comparison for TryPost, Postmill, Postiz and Mixpost Lite to the preliminary market research document.
+- **Preliminary outcome:** TryPost remains the strongest technical reference, not an approved foundation and not safe unchanged. Its substantial blockers are universal immutable approval enforcement, recurrence approval, Mastodon per-request SSRF protection, YouTube final eligibility checks, non-destructive disconnect/retention, tenant composite constraints, nested credential encryption, safe logging and scope provenance.
+- **Zero-cost:** TryPost is self-hostable and commercially usable under AGPL-3.0-only (composer metadata), but production infrastructure, backups, domain, provider API access/quotas and AI generation may cost money. It is not certified production-zero-cost. AGPL network-source obligations require legal review before a modified hosted fork.
+- **Preliminary recommendation:** do not adopt a candidate unchanged. Keep TryPost as a reference; evaluate a focused custom business/strategy/content/approval layer separated from a narrowly scoped publishing adapter. This is not yet approved architecture.
+- **Validation gap:** no checkout/install/runtime test or end-to-end workflow has occurred. The next meaningful evidence step is a legitimate pinned checkout in an isolated environment, after checking licence text and environment prerequisites. Do not modify the founder's Mac or connect real social accounts without explicit approval.
+- **Status:** static source review is sufficiently advanced for preliminary suitability comparison, but not a complete audit. API-provider current requirements, exact first-client channel scope, legal review, installability and hardening effort remain open.
