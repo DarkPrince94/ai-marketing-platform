@@ -461,3 +461,39 @@ See `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md`. Criteria are proposed
 - Environment, commit, artifact, approvals, tests, backup, migrations, deployment, smoke tests, incidents and open risks are recorded in the release record.
 
 See `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md`. These are proposed controls; no deployment or release exercise has been performed.
+
+
+
+### Performance marketing, optimisation and competitor intelligence — proposed criteria
+
+**AC-PM01 — Complete marketing cycle is represented**
+- Business learning, research, strategy, calendar, content, exact-version approval, scheduled/manual publication, performance reporting and future recommendations are connected as one traceable workflow.
+- Calendar approval never substitutes for individual post approval. Final execution rechecks the exact approved version and authority.
+
+**AC-PM02 — Daily post allowance is transparent**
+- Client sees daily allowance, used/remaining count, scheduled reservations, timezone and per-platform breakdown.
+- Posters, static images, carousels and videos follow documented counting rules; cross-posts to separate destinations count separately.
+- Product quota, platform/account limit and media/AI/storage processing limit are shown separately. Reaching a product limit blocks or defers work clearly; no hidden overage or paid fallback occurs.
+
+**AC-PM03 — Performance metrics have provenance**
+- Every displayed metric includes source, definition, period, capture time and provider/client/calculated status.
+- Organic and paid performance are separated. Missing data is labelled unavailable; unlike platform definitions are not silently combined.
+
+**AC-PM04 — Optimisation is evidence-led and human-controlled**
+- Recommendations about format, topics, posting time, keywords, local SEO, creative and calls to action explain evidence, sample/window and uncertainty.
+- Recommendations do not silently alter approved content or live schedules. Any material edit creates a new version and requires approval.
+
+**AC-PM05 — Paid activity has a separate approval and budget gate**
+- No ad account connection, paid campaign, boost, spend, bid or budget change occurs without explicit authority and a defined budget cap.
+- Organic workflows remain usable without paid advertising.
+
+**AC-PM06 — Competitor monitoring is opt-in and locally relevant**
+- Owner can enable/disable monitoring, configure service/category and geographic radius, add/exclude competitors and mute alert types.
+- Alerts require both relevant service/category overlap and geographic relevance; unrelated trades are excluded.
+- Alerts link to permitted public evidence, show capture time and uncertainty, and never trigger automatic engagement or copying.
+
+**AC-PM07 — Business learning and competitor data remain private**
+- Business-specific learning, performance, watchlists, notes and alerts are workspace-isolated and cannot be exposed to another client.
+- No private account/group access or prohibited scraping/circumvention is used.
+
+See `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md`. These are proposed criteria; no implementation or runtime tests have been performed.
