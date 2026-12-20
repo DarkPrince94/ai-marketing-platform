@@ -17,6 +17,8 @@
 
 ## 2. Data categories and proposed treatment
 
+The formal C0–C4 classification, access rules, provisional retention periods, deletion verification and processor register are specified in `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md`. That schedule supersedes the earlier statement that no provisional periods are recorded, but remains subject to founder and legal approval.
+
 | Data category | Examples | Ownership / control | Proposed lifecycle |
 |---|---|---|---|
 | Business profile | Name, services, location, contacts, audience, goals | Client-owned; client owner controls corrections | Retain while workspace active; export and delete through closure policy |
@@ -80,7 +82,7 @@ The client owner should be able to request a workspace export containing, where 
 
 ## 5. Retention policy
 
-Exact time periods are not yet set. They must not be guessed. Before launch, create a retention schedule with a named purpose, data owner, duration/trigger, deletion method, legal exception and verification method for each category.
+Provisional category-specific periods and triggers are now recorded in `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md`. They are design defaults only, not legally validated or founder-approved. Before launch, each period must have an approved purpose, data owner, trigger, deletion method, legal exception and verification method.
 
 Proposed rules:
 - Active workspace business content and assets remain available while the service agreement/workspace remains active.
@@ -131,7 +133,9 @@ Although automated social integration is out of MVP, its future lifecycle must p
 
 ## 9. Backup, recovery and incident handling
 
-The provisional first-pilot backup, RPO/RTO, restore cadence and incident objectives are defined in `docs/OPERATIONAL_SERVICE_OBJECTIVES_AND_INCIDENT_BASELINE.md`. These targets remain conditional on hosting evidence and founder approval.\n\nBefore accepting real client data, document and test:
+The provisional first-pilot backup, RPO/RTO, restore cadence and incident objectives are defined in `docs/OPERATIONAL_SERVICE_OBJECTIVES_AND_INCIDENT_BASELINE.md`. These targets remain conditional on hosting evidence and founder approval.
+
+Before accepting real client data, document and test:
 - What is backed up: database, media/object storage, configuration and required encryption-key material.
 - Backup encryption, access control and separation from production credentials.
 - Backup frequency and retention.
