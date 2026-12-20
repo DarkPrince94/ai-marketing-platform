@@ -2,7 +2,7 @@
 
 **Project:** AI Marketing Platform  
 **Status:** Living register — practices are evaluated before adoption.  
-**Last updated:** 2026-12-19
+**Last updated:** 2026-12-21
 
 ## 1. Purpose
 
