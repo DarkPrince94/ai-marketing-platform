@@ -171,3 +171,61 @@ This record captures concepts recovered from prior founder discussions, includin
 **Design recommendations in this document:** tenant-aware consolidated views, explicit separation of authority dimensions, revocation-aware queued work, and marketing-platform compatibility boundaries.
 
 **Not approved by this record:** technology selection, database migrations, detailed permission defaults, co-owner governance, financial/accounting logic, implementation, deployment or external integrations.
+
+## 13. Additional organisational hierarchy rules recovered from the original discussion
+
+A completeness audit against the earlier 30 November 2026 hierarchy discussion recovered the following rules. These are included here because they are part of the broader be.eaze.ness design, not merely marketing-platform permissions.
+
+### 13.1 Owner authority and delegated roles
+
+- The initial arrangement is owner-only. The owner adds users; users do not independently create their own authority.
+- As personnel are added, the business hierarchy is established and maintained.
+- The owner has ultimate authority. No subordinate role or delegated permission may override the owner's authority.
+- The owner may define custom role names, responsibilities and permissions, and may review, change or revoke delegated permissions.
+- The system may suggest roles or permissions, but the owner must explicitly approve them before they take effect.
+- Managers or other authorised personnel may promote or demote subordinates only when that action has been explicitly delegated to them. Delegated authority cannot exceed the authority granted by the owner.
+- Role, responsibility, permission, reporting-line, promotion and demotion changes must be logged.
+
+### 13.2 Personnel information visibility
+
+- A subordinate may see their superiors' names and designations in the hierarchy.
+- That does not grant access to a superior's private details. Further information shown when a person is selected must be limited to what the viewer is authorised to see, such as relevant information, permitted recent activity and permitted audit/change information.
+- Financial and employment information—including salary and employment duration/details—is restricted to the owner and personnel explicitly authorised to access it.
+- The system must not expose private personnel or financial details merely because a person appears higher in the hierarchy or is visible in a dashboard.
+- Partner visibility is a separate owner-controlled rule; it must not be confused with the basic subordinate-to-superior name/designation visibility rule.
+
+### 13.3 Names and historical attribution
+
+- Personnel names and device/equipment labels may be edited for future use.
+- Editing a name must not rewrite historical records. Historical activity retains the name/identity attribution that applied when the record was created, while the current profile may show the updated name.
+- Departure or deactivation revokes the person's access but does not erase their records, actions or historical attribution.
+
+### 13.4 Owner notifications
+
+The owner-notification concept covers significant changes involving:
+- Personnel.
+- Finance.
+- Products.
+- Sales.
+- Inventory/stock.
+
+The owner should be notified of significant changes in these areas. The exact definition of “significant”, thresholds, recipients, frequency, channels and user-configurable preferences were not finalised. These must remain open decisions rather than being invented.
+
+### 13.5 Phased introduction
+
+The original discussion described an owner-only initial arrangement, with more advanced hierarchy, delegated authority and notification capabilities introduced later. This is a rollout preference, not permission to discard the underlying owner-authority and audit principles from the design.
+
+## 14. Historical wording and authority clarification
+
+The original discussion included broad wording that active partners could make changes and that silent partners could view everything like an owner. It also established that the owner has ultimate, non-overridable authority and that sensitive information may be kept secret or restricted.
+
+For a coherent operational design, this document preserves the following interpretation:
+- “Active partner” is a partnership status, not an automatic grant of unrestricted owner powers. Actual changes require individually defined authority delegated/approved for that business, and remain subordinate to the owner's ultimate authority.
+- “Silent partner” is read-only and intended to have owner-like viewing breadth within the authorised business, but does not gain access to information that the owner/business policy has explicitly kept confidential or restricted.
+- The exact governance of legal co-ownership, disputes, and any situation where a partner claims authority independent of the platform owner remains unresolved and must not be silently decided by software.
+
+This clarification is a design reconciliation of earlier broad wording with the later explicit authority and confidentiality rules; it is not a legal determination about ownership rights.
+
+## 15. Completeness-audit note
+
+This document now includes the recovered organisational hierarchy rules in addition to the multi-business, dashboard and partnership model. Remaining unresolved matters are explicitly identified in Sections 11 and 13–14: especially co-owner governance, sensitive-data defaults, permission vocabulary, notification thresholds and detailed agreement/ownership-change handling. The document is a preserved design reference, not proof that these rules have been implemented.
