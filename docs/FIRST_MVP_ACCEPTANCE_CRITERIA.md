@@ -579,3 +579,19 @@ These criteria preserve the complete product direction. Their phase labels preve
 - No private account/group access or prohibited scraping/circumvention is used.
 
 See `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` for the complete product requirements. These are proposed criteria; no implementation or runtime tests have been performed.
+
+
+## 9. Product-first access and approval override — 21 December 2026
+
+The founder has directed that the marketing product be built independently before adding users and management. This section supersedes the earlier workspace-creation/access journey above wherever it requires a client owner invitation, client membership, team roles or multi-user administration.
+
+For the first-client MVP:
+- One minimal authenticated product operator can access the product.
+- The operator creates/manages the isolated SJ Academy business workspace; no client login or workspace membership is required.
+- The authorised client approver is recorded as an external named contact.
+- The operator sends the exact post version for review through an agreed external communication method and records the client's explicit decision, identity, confirmation method, timestamp and evidence/reference.
+- The system must not mark a post approved when confirmation is absent, ambiguous or relates to a different version.
+- The operator cannot self-grant client approval or bypass the immutable version/hash and final handoff checks.
+- Client accounts, invitations, memberships, contributors, roles, delegated approval, hierarchy, partnership statuses and consolidated multi-business dashboards are deferred, separable future capabilities.
+
+Workspace data isolation, operator authentication, audit history, provenance and exact-version approval remain first-MVP requirements. The wider be.eaze.ness hierarchy is not a dependency.
