@@ -159,3 +159,27 @@ The original consistency review above predates the completion of the 12 design g
 
 The 12 identified documentation gaps now have explicit design records and traceability/acceptance links. This means **documentation coverage is complete for this gap list**, not that the product is fully specified, founder-approved, implemented, tested, legally reviewed, secure or production-ready. The next substantive review is Claude's independent whole-package audit. Do not start implementation until that audit is reconciled and the founder explicitly approves the next phase.
 
+
+
+
+### 7. Consistency pass — expanded marketing engine (21 December 2026)
+
+The founder added requirements for end-to-end performance marketing, daily posting limits, business-specific learning and local competitor intelligence. The following records now align:
+- `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` — full workflow, quotas, metrics, optimisation, local SEO, opt-in competitor alerts, privacy and proposed acceptance tests.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — AC-PM01–AC-PM07.
+- `docs/DOMAIN_MODEL_AND_WORKFLOW.md` — learning, quota, reporting and competitor concepts.
+- `docs/FOUNDER_DECISION_REGISTER.md` — FDR-037–FDR-043.
+- `docs/GOOD_PRACTICES_REGISTER.md` — GP-081–GP-085.
+- `docs/FUTURE_TECHNOLOGY_AND_FEATURE_CANDIDATES.md` — FUT-036–FUT-039.
+
+**Checks and unresolved gates:**
+1. Daily post allowance is not stated as a made-up number. Product capacity, platform/account limits and processing quotas are separate; real values need evidence.
+2. Counting proposal is one post per destination, including poster/image/carousel/video; separate cross-post destinations count separately. Founder confirmation remains pending.
+3. Performance data must carry source, definition and period; organic and paid are separated. Attribution and metric availability vary by platform.
+4. Optimisation is recommendation-led and cannot silently alter approved content or schedules.
+5. Competitor relevance requires both service/category overlap and configured geographic relevance. Radius, taxonomy, source coverage and alert frequency remain open decisions.
+6. Competitor monitoring is opt-in and public-source-only, subject to source terms and legal review. No private access, prohibited scraping or automatic engagement.
+7. Paid advertising requires separate explicit authority and a budget cap; it is not authorised by the performance dashboard requirement.
+8. Business learning, competitor watchlists and performance records remain tenant-isolated.
+
+**Conclusion:** Requirements have been recorded consistently at the documentation level. No quota capacity, competitor-source legality/coverage, social metrics availability, ad capability or runtime behaviour has been verified. Add this scope to the single independent Claude audit. It does not authorise implementation.
