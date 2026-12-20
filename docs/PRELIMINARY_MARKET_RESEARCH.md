@@ -1252,3 +1252,14 @@ At pinned TryPost revision `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`:
 - No live provider, OAuth, analytics or queue execution was performed.
 
 Remaining: final social-account mutation and tenant-integrity review, then consolidated suitability and adaptation estimate.
+
+### 2026-12-21 — Social-account mutation and credential storage
+
+At pinned TryPost revision `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`:
+
+- Reconnect is bound to the initiating workspace, restricted to the same network, rechecks current account-management permission at finish, and refuses identity substitution. Workspace-scoped persistence, network/workspace locking, a unique provider identity key and transactional post-target realignment are useful patterns.
+- Primary access/refresh token columns are encrypted and hidden from serialization. Facebook's `meta.user_token` and Mastodon's `meta.client_secret` are stored in ordinary JSON metadata, which is not encrypted. This is a confirmed storage weakness and has been added as GP-054.
+- OAuth scope storage substitutes requested scopes when the provider returns no reported scope list. Treat these as unknown, not verified; existing GP-040 addresses this.
+- Disconnect is authorised and queue-locked but deletes channel posts/media by design, so remains unsuitable for our client-owned content retention requirements.
+- The reviewed social-account schema has a workspace FK and a unique workspace/platform/provider-identity key, but does not establish a composite FK binding each post's workspace and social-account ownership. GP-053 remains recommended.
+- No live integrations, DB mutation or concurrency/security tests were run. This is static source review, not complete provider audit.
