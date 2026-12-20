@@ -358,3 +358,15 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** UX architecture, multi-tenant navigation, client portals, approval workflows and permission-sensitive screens.
 
 **Current example:** The first-client design separates platform overview/workspace administration from the marketing operator workbench and the client review portal. The screen map is in `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`. Client review must work on mobile; role-specific menus do not replace tenant and permission checks.
+
+
+
+## GP-062 — Tie release claims to testable acceptance criteria and recorded evidence
+
+**Problem:** A feature can look complete in a design or source review while failing in real use, under a different role, or across tenant boundaries. Treating static inspection as a passed runtime test creates false confidence.
+
+**Practice:** Give each important user-visible requirement a stable acceptance-criterion ID and define observable positive and negative outcomes. For each test, record the build/commit, role, environment, steps, expected and actual results, evidence, tester and status. Keep “reviewed”, “implemented”, “tested” and “verified” as distinct states. Require negative tests for tenant isolation, permissions, approval and publishing handoff. Do not call a release ready until its product, security, data, accessibility, operational, cost and licence gates have evidence.
+
+**When to apply:** MVP definition, implementation planning, QA, security review, release decisions and project status reporting.
+
+**Current example:** `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` defines criterion IDs and release gates for the first-client MVP. All criteria are proposed; none is runtime-tested or passed.
