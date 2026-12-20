@@ -1,8 +1,8 @@
 # Role and Permission Matrix
 
-**Status:** Proposed policy — not approved for implementation  
+**Status:** Future-layer reference only — excluded from standalone first-client MVP by founder direction on 21 December 2026.  
 **Date:** 21 December 2026  
-**Applies to:** First-client MVP and future multi-workspace platform.
+**Applies to:** Possible future multi-user/team-management layer only. Not a current MVP specification.
 
 ## 1. Permission principles
 
@@ -157,3 +157,12 @@ This section supplements the earlier first-release matrix. It prevents the initi
 **MVP interpretation:** The first SJ Academy workspace may use one designated owner and owner-only approval as a safe starting configuration. This is a configuration for the first client, not a hard-coded global platform limitation. Co-owner governance, full partner management and advanced custom role editing remain deferred/open.
 
 **Status:** Compatibility correction proposed; no permission implementation has been made.
+
+
+## 9. Product-first scope override — 21 December 2026
+
+This matrix is retained as a future reference, not as a requirement for the initial AI Marketing Platform. The founder has directed that the marketing product be built independently before adding users and management. Do not implement the platform/client role set, client memberships, invitations, partner statuses, organisational hierarchy, delegated role administration or multi-business dashboard as part of the first product build.
+
+The initial operating model requires only minimal authenticated product-operator access, isolated business workspaces, and a named client approver recorded as an external person. The operator records explicit client approval against the exact immutable content version, including identity, confirmation method, time and evidence/reference. No approval may be assumed or self-granted. The client does not need an application account for the MVP.
+
+Workspace isolation, least-privilege operator security, audit history and exact-version approval remain mandatory. This override does not authorise shared client data or weaken approval controls. Future user/team management can adopt selected principles from this matrix through a separately designed layer.
