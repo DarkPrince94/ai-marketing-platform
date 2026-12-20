@@ -23,7 +23,11 @@ Security must therefore be designed into identity, tenant boundaries, approval, 
 
 **Non-goals:** This document does not claim legal compliance, certification, penetration-test completion or production readiness.
 
-## 2. Threat model
+## 2. Data classification dependency
+
+The C0–C4 classification and handling baseline is defined in `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md`. Security controls, field-level visibility, exports, logging, backups and third-party processing must apply the classification of the data they handle. Secrets are never included in ordinary logs or client exports. The classification schedule is proposed and must be approved before real client data is accepted.
+
+## 3. Threat model
 
 ### Assets to protect
 - User identities, passwords/passkeys, sessions and recovery methods.
