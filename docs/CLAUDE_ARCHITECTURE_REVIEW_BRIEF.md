@@ -180,3 +180,67 @@ Include these in the same consolidated review when the founder confirms the full
 Review whether the proposed Laravel 13 / React 19.3 / Inertia 3 / PostgreSQL 18 stack is the easiest maintainable fit for this product and whether any existing domain, database, security, module or acceptance design needs changing. Check current official documentation and exact versions before recommending implementation. Do not replace the stack merely because another framework is popular; explain measurable product-fit benefits and migration consequences. Verify each social API independently; do not promise universal capability. Confirm that future-candidate tools are properly deferred rather than accidentally treated as approved dependencies.
 
 **Review remains on hold** until the founder explicitly says the full design/preparation package is complete and ready. Do not begin implementation.
+
+
+## Final design-gap documents to include in the whole-package audit
+
+The 12 documentation gaps have now been addressed at the design/traceability level. Claude must review these as one connected package, not as separate incremental audits:
+
+1. `docs/ACTION_LEVEL_PERMISSION_CATALOGUE.md` — action-level permission rules.
+2. `docs/APPROVAL_INVALIDATION_AND_FINAL_GATE_RULES.md` — exact-version approval invalidation and final execution gates.
+3. `docs/WORKFLOW_STATE_TRANSITION_TABLES.md` — allowed lifecycle transitions and concurrency guards.
+4. `docs/THREAT_CONTROL_TEST_TRACEABILITY.md` — threat/control/test mapping.
+5. `docs/OPERATIONAL_SERVICE_OBJECTIVES_AND_INCIDENT_BASELINE.md` — recovery targets, incident response and hosting gate.
+6. `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md` — C0–C4 classification, retention and deletion.
+7. `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md` — provider data/cost rules and platform-owned input/output verification gateway.
+8. `docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md` — provider-specific API eligibility, scopes, access tiers, quotas and fallbacks.
+9. `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md` — proposed WCAG 2.2 AA target and task-based acceptance.
+10. `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md` — release, migration, backup/restore, rollback and evidence process.
+11. `docs/FOUNDER_DECISION_REGISTER.md` — consolidated 36-item founder decision backlog.
+12. `docs/EVIDENCE_FRESHNESS_AND_REVALIDATION_REGISTER.md` — evidence status and revalidation policy.
+
+Also review the current versions of `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md`, `docs/GOOD_PRACTICES_REGISTER.md`, `docs/ARCHITECTURE_CONSISTENCY_AUDIT.md`, and `MASTER_DEVELOPMENT_LOG.md`. The consistency audit contains a second-pass summary and explicit unresolved issues.
+
+## Additional required review areas
+
+### J. AI provider gateway and data processing
+- Is the input gateway placed before every possible provider request, including embeddings, transcription, image/video generation, retrieval and future agents?
+- Can any controller, job, SDK, fallback or provider adapter bypass classification, permission, minimisation or cost checks?
+- Does output verification avoid claiming that model self-checking proves factuality?
+- Are provider terms, human review, retention and cross-border transfers kept separate from platform-side output checks?
+- Are kill switch, no-paid-fallback and manual fallback enforceable?
+
+### K. Social API eligibility and publication boundary
+- Are Meta permission-name and Tech Provider verification conflicts accurately marked unresolved?
+- Are TikTok's broad-audience intended-use, audit, private-only and user/creator caps correctly reflected?
+- Are LinkedIn legal-entity and Standard-tier constraints correctly reflected?
+- Are YouTube privacy defaults explicit and bound to the approved action?
+- Are Pinterest Trial visibility restrictions and X pay-per-use constraints reflected?
+- Are requested/granted scopes, account type, media capability, revocation and uncertain outcomes independently modelled?
+
+### L. Accessibility and usability
+- Is WCAG 2.2 AA an appropriate target, and are AA vs AAA criteria labelled correctly?
+- Are the test cases observable and sufficiently complete for the final UI?
+- Are mobile client review, keyboard-only use, screen-reader semantics, reflow, forms, focus, status announcements and Urdu/RTL decisions covered?
+- Are usability tests based on actual tasks and representative users?
+
+### M. Deployment, release and recovery
+- Are environment separation, secrets, release authority, migrations, backups, restore, smoke tests and rollback internally consistent?
+- Can application rollback occur safely without destructive database rollback?
+- Are deletion holds re-applied after restore?
+- Does the release gate prevent real client data when hosting cannot meet the no-payment/backup/key-recovery requirements?
+
+### N. Founder decision and evidence governance
+- Are all decisions that require founder authority captured with trigger and consequence?
+- Are recommendations clearly distinguished from approval?
+- Are external legal/provider facts distinguished from founder choices?
+- Are freshness intervals reasonable, and do volatile facts block dependent actions when stale/conflicted?
+- Are any decisions missing or duplicated across source documents?
+
+### O. Final gap-closure assessment
+- Verify all 12 gaps have a design record, traceability entry and relevant acceptance criteria where appropriate.
+- Identify any gap that is only partially addressed or merely linked without substantive coverage.
+- Separate documentation completion from implementation, runtime testing, legal review and production readiness.
+- Recommend the smallest corrections needed before implementation; do not restart the architecture without evidence.
+
+**Current package status:** The 12 identified design gaps are documented and linked, and a second consistency pass has been recorded. This is not an implementation or security verification. The review brief remains held; begin the single consolidated Claude audit only after the founder explicitly confirms that this full package is ready.
