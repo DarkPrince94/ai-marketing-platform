@@ -149,3 +149,15 @@ This matrix was prepared from the current repository design documents and record
 - `docs/BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md`
 - `docs/PRELIMINARY_MARKET_RESEARCH.md`
 - `docs/GOOD_PRACTICES_REGISTER.md`
+
+
+## 11. Technology and provider research coverage update (21 December 2026)
+
+The following supporting design/research records have been added:
+- `docs/TECH_STACK_DECISION_AND_IMPLEMENTATION_GUIDE.md` — preferred stack recommendation and implementation boundaries.
+- `docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md` — dated API capability/eligibility gates for Meta, TikTok, LinkedIn, YouTube, Pinterest and X.
+- `docs/FUTURE_TECHNOLOGY_AND_FEATURE_CANDIDATES.md` — deferred tools/features and reconsideration triggers.
+- `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md` and `docs/ARCHITECTURE_OPTIONS_AND_MVP.md` — aligned to the current stack recommendation.
+- `docs/PRELIMINARY_MARKET_RESEARCH.md` — dated technology/provider research addendum.
+
+This closes the documentation gap for recording a preferred stack and preserving useful deferred candidates. It does not close the implementation, provider approval, operational hosting, AI cost/privacy, accessibility test, deployment runbook, action-permission catalogue, or evidence-refresh gates. The stack remains a proposal pending founder approval and independent Claude review.
