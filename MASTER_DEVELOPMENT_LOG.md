@@ -1205,3 +1205,17 @@ Initial documentation files were created on the default branch and fetched back 
 - Updated `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md` to mark single-owner language as provisional and specify conceptual separation of membership, authority, partnership and hierarchy.
 - Added GP-067 for module ownership/narrow contracts and GP-068 for permission-aware consolidated dashboards.
 - **Status:** proposal documentation only. No stack, schema, module, code, route, job, permission check, UI, provider integration or deployment approved/implemented. Independent Claude review is expected before implementation planning.
+
+## 21 December 2026 — Cross-document architecture consistency audit
+
+- Reviewed the proposed technical architecture, module boundaries, logical database schema, role/permission matrix, screen map, MVP acceptance criteria, security/privacy architecture, client data lifecycle, domain workflow, architecture options, be.eaze.ness multi-business/partnership record and good-practices register.
+- Corrected six documentation issues:
+  1. Replaced the database's “exactly one active client owner” constraint with an authorised workspace owner-authority invariant; legal ownership and workspace authority remain distinct.
+  2. Added the future account-level consolidated business overview to the screen map, separate from platform administration.
+  3. Marked AC-W03 multi-workspace switching and consolidated-view safety as a future multi-workspace release gate, not a first SJ Academy one-workspace launch prerequisite.
+  4. Clarified that Notifications owns delivery while the Consolidated Dashboard renders authorised notification summaries.
+  5. Added module dependency direction and cycle-prevention guidance.
+  6. Added GP-069 on separating workspace authority from legal ownership.
+- Created `docs/ARCHITECTURE_CONSISTENCY_AUDIT.md` with reviewed scope, findings, corrections, consistency conclusions, remaining open decisions and review limitations.
+- Updated the Good Practices Register last-updated date to 2026-12-21.
+- **Status:** documentation corrections saved; source documents remain proposals. This was not runtime, security, legal or implementation testing. No code, database, accounts, integrations, payment or deployment changed.
