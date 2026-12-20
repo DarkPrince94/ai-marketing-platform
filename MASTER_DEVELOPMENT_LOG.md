@@ -1550,3 +1550,24 @@ Initial documentation files were created on the default branch and fetched back 
 - warns the founder not to include secrets, credentials or private client/student data in ZIP uploads.
 
 **Verification:** The updated brief was fetched back from GitHub and confirmed to contain the new scope, staged-role and ZIP-handover sections. The review remains on hold until the founder explicitly starts Stage 1. No audit, code, installation, account connection, payment or deployment was performed.
+
+
+### 2026-12-21 — reconciled Claude feedback, MVP phases and review handover
+
+**Trigger:** Founder supplied two partial Claude responses. Claude reported it could list the repository but could not reliably read current file contents; its uploaded ZIP was nine commits behind the repository. The responses are treated as useful partial feedback, not as the commissioned whole-package audit.
+
+**Corrections made:**
+- Clarified the first-client MVP boundary in `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`. The seven AC-PM criteria remain, but now have explicit phases. MVP includes manual competitor research, basic/manual sourced metric records, and a simple visible internal daily post allowance. Automated competitor alerts, advanced connected analytics, automated optimisation and paid campaign execution are later capabilities.
+- Added the simple daily posting allowance to `docs/ARCHITECTURE_OPTIONS_AND_MVP.md`. Its numeric value must not be invented; validate actual capacity first. In the manual-handoff MVP, do not claim to know live social-platform account quotas.
+- Added a proposed four-week manual workflow pilot (extend to six weeks only if needed) in `docs/SJ_ACADEMY_MANUAL_MARKETING_PILOT.md`, and linked it from the architecture/MVP plan. The pilot has not been run.
+- Added phase guidance to `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` so the full product vision is not mistaken for a first-release commitment.
+- Reworked the performance/competitor rows in `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` to show delivery phase and remaining controls.
+- Created root `START_HERE.md` to explain product scope, reading order, MVP boundary, blockers and Claude handover.
+- Created `docs/DOCUMENTATION_MAINTENANCE_CHECKS.md` defining a small future checker for duplicate IDs, broken references, numbering and review inventory. No script was written or run.
+- Updated `docs/CLAUDE_ARCHITECTURE_REVIEW_BRIEF.md` to include the START HERE guide, pilot plan and documentation-check plan, and to explicitly assess the phased MVP. Preserved the requirement for exact-version approval/hash protection; no relaxation is made because publishing is manual.
+
+**Assessment of Claude's suggestions:** Hosting remains a genuine blocker already recorded in FDR-025. A manual workflow pilot is useful before software implementation. Stack alternatives such as Livewire/Filament remain unverified options, not accepted changes. Exact-version approval integrity remains a core control. No documents were archived or deleted.
+
+**Status and boundaries:** Documentation changes only. No founder decision was made about the stack, hosting, paid services, provider connections, code implementation or launch. The manual pilot has not started. No automated checker, application code, tests, installation, account connection, payment or deployment was performed.
+
+**Review handover:** After the changes are complete, a frozen review branch will be created from the exact main-branch commit. Claude should receive a ZIP from that branch plus `START_HERE.md` and `docs/CLAUDE_ARCHITECTURE_REVIEW_BRIEF.md`. Claude must verify the ZIP inventory and source branch before beginning the single read-only audit. Stage 1 remains on hold until the founder explicitly starts it.
