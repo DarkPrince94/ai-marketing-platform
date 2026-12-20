@@ -31,7 +31,7 @@ The C0–C4 classification and handling baseline is defined in `docs/DATA_CLASSI
 
 ### Assets to protect
 - User identities, passwords/passkeys, sessions and recovery methods.
-- Workspace membership, roles and permissions.
+- Product-operator authentication and workspace isolation.
 - Client profiles, confirmed facts, research and source notes.
 - Brand assets and uploaded media.
 - Strategy, calendars, content drafts and immutable versions.
@@ -65,7 +65,7 @@ The first MVP does not connect social accounts, but its architecture must not qu
 ## 3. Identity and authentication
 
 ### User identity
-- Give each human one platform identity; represent workspace access through separate membership records.
+- Use minimal authenticated product-operator access for the first release. Do not implement client identities or workspace membership records until a separate future user-management layer is approved.
 - Never treat a user's email address, display name or client-side workspace selection as proof of permission.
 - Require verified email before enabling account recovery or invitations that rely on email.
 - Invitations must be random, single-use, time-limited, stored as a verifier/hash where practical, and bound to one workspace and intended email/identity.
@@ -104,7 +104,7 @@ Preferred initial design: server-managed sessions with opaque, cryptographically
 - Enforce idle and absolute expiry; exact durations must be selected and documented before launch.
 - Provide “log out all sessions” and per-session revocation.
 - Revoke sessions on password reset, account recovery, MFA reset, account compromise and membership/privilege removal where applicable.
-- Recheck active workspace membership and permissions on every protected request. Session claims are not a permanent authorisation grant.
+- Recheck authenticated operator access and workspace ownership on every protected request. Session claims are not a permanent authorisation grant.
 - Protect cookie-authenticated state-changing requests against CSRF using framework-supported CSRF protection and appropriate origin/fetch-metadata checks.
 - SameSite cookies are defence in depth, not a complete CSRF solution.
 - Use restrictive Content Security Policy and other security headers after testing compatibility.
@@ -116,13 +116,13 @@ This is a critical release gate.
 
 ### Tenant context
 - Every tenant-owned record must carry an explicit workspace ownership relationship.
-- Resolve workspace access from authenticated identity + active membership + server-side permission, not a client-supplied workspace ID alone.
+- Resolve workspace access from the authenticated operator and server-side workspace policy, never from a client-supplied workspace ID alone.
 - A workspace ID supplied by a browser is a requested context, never proof of access.
 - Every read, search, update, delete, media operation, export and background job must enforce tenant ownership.
 - Where feasible, use composite database constraints so a child resource cannot reference a parent from a different workspace.
 - Scope caches, object-storage keys, search indexes, background jobs and notifications by workspace.
 - Do not use predictable record IDs as security controls; test guessed IDs and direct API routes.
-- Recheck membership/permission when delayed jobs execute, not only when queued.
+- Recheck operator access, workspace status and resource ownership when delayed jobs execute, not only when queued.
 
 ### Role enforcement
 - Apply the permission matrix from `docs/ROLE_AND_PERMISSION_MATRIX.md`.
@@ -135,7 +135,7 @@ This is a critical release gate.
 ### Approval integrity
 - Approval refers to one immutable content version and deterministic snapshot/hash.
 - The approval and final handoff checks must bind caption variants, media identity/hash, destination and material schedule/settings.
-- Recheck membership, permission, workspace ownership, current version, snapshot integrity and approval at the point of handoff.
+- Recheck operator access, workspace ownership, current version, snapshot integrity and explicit client approval at the point of handoff.
 - Any material change invalidates approval.
 - No AI action, bulk action, retry, schedule or direct API route may bypass the approval service.
 - The MVP uses manual handoff only; no provider publishing credentials are stored.
