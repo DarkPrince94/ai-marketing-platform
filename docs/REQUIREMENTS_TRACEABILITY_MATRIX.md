@@ -188,3 +188,14 @@ The product vision remains complete, but these requirements are delivered in pha
 The practical first-client workflow should be tested manually with The SJ Academy before implementation. See `docs/SJ_ACADEMY_MANUAL_MARKETING_PILOT.md`.
 
 These additions are product/design documentation only. They do not verify free-stack capacity, provider quotas, competitor-source legality, platform analytics coverage, ad eligibility or runtime correctness.
+
+
+### Product-first separation traceability — 21 December 2026
+
+| Requirement | Design evidence | MVP treatment | Status / control |
+|---|---|---|---|
+| Standalone marketing product independent of be.eaze.ness hierarchy | `docs/PRODUCT_FIRST_SCOPE_AND_SEPARATION_DECISION.md`; `START_HERE.md` | Required | No dependency on partner status, reporting hierarchy, team management or consolidated ecosystem dashboard. |
+| Minimal product authentication and isolated business workspaces | Product-first scope decision; domain model; database schema | Required | One minimal operator account; business-owned data remains workspace-scoped and isolated. |
+| Exact client approval without client login | Product-first scope decision; approval invalidation/final gate rules | Required | Named external approver; operator records explicit confirmation, method, time and evidence against exact version/hash. No confirmation means unapproved. |
+| Client accounts, memberships, invitations, roles and management | Role matrix and action-level catalogue (future reference) | Deferred | Add later as a separable layer; not an MVP dependency. |
+| Wider be.eaze.ness hierarchy, partnership and multi-business management | `docs/BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md` | Excluded | Wider ecosystem reference only; future integration requires separate design. |
