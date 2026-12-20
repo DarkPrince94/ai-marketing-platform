@@ -321,9 +321,9 @@ The founder may download the repository ZIP from GitHub and upload it directly i
 
 For a reliable audit:
 
-- Download the ZIP from the intended branch (`main`) after the latest documentation changes have been pushed.
+- Download the ZIP from the frozen review branch (`design-review-2026-12-21-r1`), not the moving `main` branch. This branch is the fixed review snapshot recorded in `MASTER_DEVELOPMENT_LOG.md`.
 - Upload the ZIP together with this brief. If Claude's upload limits require multiple ZIPs, keep the original folder paths and include a simple file inventory; do not rename files in a way that hides their paths.
-- Tell Claude the branch and download date, and whether the ZIP is the complete repository or only the documentation package.
+- Tell Claude the exact branch name, commit SHA shown by GitHub and download date, and whether the ZIP is the complete repository or only the documentation package.
 - Claude must inspect the ZIP contents and confirm which files it can actually read before starting the audit.
 - Claude must not claim to have reviewed files that are absent, unreadable or not included in the upload.
 - If the founder later uploads a newer ZIP, Claude must identify it as the newer source and avoid mixing versions without clearly reporting the difference.
