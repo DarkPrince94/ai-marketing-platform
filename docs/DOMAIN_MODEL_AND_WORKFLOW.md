@@ -129,6 +129,16 @@ At manual handoff time (and again before any future automated provider call):
 
 No direct-publisher role, AI agent, bulk operation, retry, recurring series or administrative convenience may bypass these checks. The MVP has no recurring publishing.
 
+### Material changes and approval invalidation
+
+The canonical approval snapshot covers audience-facing content and material delivery context: exact copy and channel variants; hashtags, mentions, links, CTA and first-comment text; alt text/subtitles; ordered media identities and content hashes; crop/trim/cover/audio settings; provider/platform and stable destination identity; audience/privacy/disclosure/location/collaboration settings; and planned local time, timezone and resolved UTC instant. The snapshot also records its canonicalisation schema version.
+
+Any change to a bound value requires a new immutable version and a new approval. Internal-only labels, notes and assignment metadata do not invalidate approval if they are not sent to the provider or shown to the audience. Token refresh for the same provider account does not change content approval, but revoked scopes, changed account identity or provider ineligibility block execution.
+
+At the final gate, recheck actor/membership/permission, workspace and resource consistency, immutable version/hash, latest effective approval, withdrawal/supersession, workspace status, holds, destination identity and (for future provider calls) connection/scopes/provider eligibility. A stale queued job is only a request to re-evaluate; it is not authority. On uncertain provider outcomes, reconcile before retrying.
+
+See `docs/APPROVAL_INVALIDATION_AND_FINAL_GATE_RULES.md` for the complete material-field catalogue, state lifecycle, concurrency rules and test obligations.
+
 ## 5. First-client end-to-end workflow
 
 | Step | Actor | Action | Output / control |
