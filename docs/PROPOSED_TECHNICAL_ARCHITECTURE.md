@@ -306,3 +306,10 @@ All future AI requests must pass through a platform-owned AI gateway. Applicatio
 ## Deployment and release control
 
 Deployment, environment separation, migration safety, release authority, smoke tests, rollback/forward-fix, backup/restore and evidence recording are specified in `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md`. This runbook is provider-neutral because no host or deployment target is selected. No production deployment is authorised; the zero-payment and founder-approval gates remain controlling.
+
+
+## Product-first architecture scope override — 21 December 2026
+
+The initial application is a standalone marketing product, built before adding client users or management. Keep minimal product-operator authentication, but do not require a multi-user identity/membership/role system, invitations, partnership attributes, hierarchy or consolidated multi-business dashboard. The workspace remains a business-data isolation boundary. Client approval is captured from a named external approver and recorded against the exact immutable content version; a client login is not required for the MVP.
+
+The modular monolith should initially prioritise business profile/knowledge, research, brand/media, strategy/campaigns, content/calendar, approval evidence, manual publishing handoff, analytics/reporting, audit and data lifecycle. Workspace membership and advanced authority modules are future optional layers. Do not build them pre-emptively. This override supersedes earlier architecture diagram labels and module assumptions that treated membership/authority as MVP foundations. Security, authentication for the operator, workspace isolation and exact-version approval remain mandatory.
