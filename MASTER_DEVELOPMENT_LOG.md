@@ -1128,3 +1128,20 @@ Initial documentation files were created on the default branch and fetched back 
 - Listed backup/restore, RPO/RTO, key recovery, deletion propagation and third-party processor checks required before accepting real client data.
 - Added GP-063 on designing export, deletion and recovery before production data is accepted.
 - **No implementation or tests were performed.** Exact retention periods, legal requirements, closure grace period, backup RPO/RTO and notification/export delivery remain open. No framework, hosting or third-party processor was selected; no paid service or client account was connected.
+
+
+
+### 2026-12-21 — Security and privacy architecture baseline documented
+
+- Created `docs/SECURITY_AND_PRIVACY_ARCHITECTURE.md` with an explicit threat model, protected assets, trust boundaries and security objectives.
+- Defined proposed identity/authentication principles: unique human identity separate from workspace membership, verified email, safe invitations/recovery, password hashing (Argon2id preferred where supported), MFA for platform administrators and phishing-resistant passkeys as a preferred future option.
+- Defined server-managed opaque sessions, Secure/HttpOnly/SameSite cookies, rotation/revocation, CSRF protection and server-side membership/permission rechecks.
+- Reaffirmed tenant isolation as a release-blocking control across records, search, media, caches, jobs, notifications, reports and exports; approval must bind exact immutable content and be rechecked at handoff.
+- Documented TLS, encrypted storage/backups, authenticated encryption for future retrievable secrets, envelope-key management, key rotation/recovery and separation of development/test/production secrets. Explicitly noted that safe key management must fit the zero-payment constraint; if not, real client secrets cannot be accepted.
+- Added application/API controls for validation, parameterised queries, output encoding, rate limits, safe redirects/CORS, idempotency and generic error handling.
+- Added safe upload and SSRF protections, including private/metadata address blocking, DNS pinning, redirect revalidation, response limits and private-network access disabled.
+- Defined audit events, structured redacted logs, monitoring signals, infrastructure/dependency controls, privacy minimisation, third-party processor review and incident response steps.
+- Established OWASP ASVS 5.0.0 as the proposed security verification baseline and NIST SP 800-63B-4 as an authentication reference. Added negative test categories for tenant isolation, role escalation, CSRF/XSS/SQLi, uploads, SSRF, sessions, approval races, secret leakage and recovery.
+- Added GP-064 on separating identity, tenant authorisation and data protection controls.
+- **No security control has been implemented or tested.** Authentication provider, framework, database, MFA policy, key-management system, hosting/network topology, monitoring and legal/privacy terms remain undecided. No credentials, social accounts, payment details or paid services were used.
+- Research references: OWASP ASVS 5.0.0 (stable), OWASP Authentication/Password Storage/Session Management/CSRF/XSS/SQL Injection/TLS/Cryptographic Storage guidance, and NIST SP 800-63B-4 (published July 2025). Source links are recorded in the security architecture document.
