@@ -1363,3 +1363,27 @@ Initial documentation files were created on the default branch and fetched back 
 
 
 **Good Practices Register update:** Added GP-070, requiring classification-driven access, retention, disposal, backup reconciliation and third-party processing controls. The register was fetched back and verified after the update.
+
+
+### 2026-12-21 — AI provider decision gate and independent verification architecture
+
+**Purpose:** Decide how AI may be evaluated without weakening the zero-payment, privacy, tenant-isolation, approval or evidence rules.
+
+**Created:** `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md` — provider screening, C0–C4 data rules, task boundaries, provider approval checklist, prompt-injection controls, provenance, human review, quota/cost safeguards and founder decisions.
+
+**Provider screening:** Gemini unpaid tier is not approved for confidential client data because its terms permit prompts/responses to be used for product improvement and may allow human review. GroqCloud is only a possible C0/synthetic evaluation candidate pending retention, region and processor review. OpenAI and Anthropic APIs remain paid candidates and are blocked by the current $0 hardlock. Local Ollama is the first feasibility candidate, but hardware, model-specific licence, endpoint security and installation approval are unresolved. No provider/model is approved.
+
+**Founder clarification:** The platform should not rely only on provider-side safety. A platform-owned input and output verification gateway is now a core architectural requirement. Before transmission it must enforce user/workspace/task permission, C0–C4 classification, minimisation, provider/model/task allowlisting, terms status and cost/quota limits. After response it must validate schemas, screen for secrets and cross-workspace leakage, check claims against authorised evidence and preserve unverified-draft status. Models receive no direct consequential-action tools in the first AI-enabled release. This layer cannot override provider terms or undo provider retention/training use after data has been sent.
+
+**Supporting documents updated:**
+- `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md` — AI gateway boundary.
+- `docs/TECH_STACK_DECISION_AND_IMPLEMENTATION_GUIDE.md` — provider adapter and verification boundary.
+- `docs/FUTURE_TECHNOLOGY_AND_FEATURE_CANDIDATES.md` — candidates retained with triggers and restrictions.
+- `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md` — AI gateway/data handling alignment.
+- `docs/SECURITY_AND_PRIVACY_ARCHITECTURE.md` — gateway security requirements.
+- `docs/THREAT_CONTROL_TEST_TRACEABILITY.md` — prompt injection, unsafe transfer, leakage, malformed output, unsupported claims and failover threat tests.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — AC-AI01–AC-AI09 covering disabled-by-default AI, data classes, output controls, quota, prompt injection and gateway tests.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — Gap 7 design coverage linked.
+- `docs/GOOD_PRACTICES_REGISTER.md` — GP-073 and GP-074 for input/output gateways and policy-controlled failover.
+
+**Status:** Documentation and design only. No provider account, API key, model, local runtime, SDK, prompt system, gateway, test, installation, API call or client-data transfer was performed. Provider terms/pricing require revalidation before any later adoption. The manual no-AI workflow remains required.
