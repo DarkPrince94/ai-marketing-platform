@@ -105,3 +105,16 @@ Tenant isolation must be enforced in application policies and database relations
 ## 9. Recommendation in one sentence
 
 Build the differentiating business-intelligence, strategy, content and approval workflow independently; keep the first client on a manual publishing handoff; add a minimal official Meta integration only after legal, permission, security and zero-cost infrastructure gates are cleared.
+
+
+## 10. Preferred technical stack proposal (21 December 2026)
+
+The framework and tool comparison has now been consolidated in `docs/TECH_STACK_DECISION_AND_IMPLEMENTATION_GUIDE.md`. The preferred candidate is Laravel 13 + PHP 8.5 + React 19.3 + TypeScript + Inertia 3 + Tailwind 4 + PostgreSQL 18, with Laravel database queue/worker, Laravel Scheduler, Pest/PHPUnit, Playwright, Pint, GitHub Actions and Laravel Boost for development-only coding-agent support.
+
+This choice does not alter the route assessment above: build the business-intelligence, strategy, content and approval workflow cleanly; do not adopt TryPost's AGPL source as the foundation; keep the first client on manual publishing handoff; add official provider adapters only after each platform's access, legal, cost, security and operational gates pass.
+
+See also:
+- `docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md`
+- `docs/FUTURE_TECHNOLOGY_AND_FEATURE_CANDIDATES.md`
+
+This section supersedes the older statement that the framework/database were entirely unevaluated. It remains a proposed recommendation, not founder-approved technology or permission to install or implement.
