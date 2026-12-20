@@ -1160,3 +1160,17 @@ Initial documentation files were created on the default branch and fetched back 
 - Added GP-065 on avoiding premature distributed services.
 - **No stack approved. No software installed, code written, environment changed, database created, account connected, cloud resource deployed or payment made.** Founder/team frontend familiarity, existing Mac tool versions, Docker/native setup, exact PostgreSQL version, hosting and storage remain open.
 - Research sources: Laravel official docs https://laravel.com/php/docs; Laravel starter kits https://laravel.com/php/docs/starter-kits; Laravel releases https://laravel.com/php/docs/releases; PostgreSQL row security https://www.postgresql.org/docs/current/ddl-rowsecurity.html; Next.js self-hosting https://nextjs.org/docs/app/guides/self-hosting; Next.js support policy https://nextjs.org/support-policy.
+
+
+### 2026-12-21 — Proposed database schema and integrity design documented
+
+- Created `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md` as a logical design only; no SQL or migrations were written.
+- Defined conventions for UUID identifiers, explicit `workspace_id`, composite workspace-aware foreign keys, UTC timestamps with IANA timezone context, constrained lifecycle states and numeric money representation if fees are later introduced.
+- Defined global user identity separately from workspace, membership, invitations and platform administration.
+- Designed proposed records for business profile/facts, research sources/observations, private media, brand guidelines, strategies, campaigns, calendar items, content items, immutable content versions, version-media links, feedback, approval decisions, publishing handoffs, audit events and performance observations.
+- Approval is a durable decision against exact immutable content version and deterministic snapshot hash. Handoff must reference that exact version and hash; handoff alone is not proof of publication.
+- Added proposed composite-FK rules to prevent cross-workspace parent/child links, plus tenant-aware indexing and transaction/concurrency requirements.
+- Documented PostgreSQL RLS as optional defence in depth only; actual runtime role and table ownership matter because owners/BYPASSRLS can bypass policies.
+- Defined data classification, MVP subset, security negative tests and open decisions.
+- Added GP-066: enforce tenant ownership in database relationships, not only application queries.
+- **No database/framework selected or approved. No SQL, migrations, ORM models, database, seed data or runtime tests created.** Laravel and PostgreSQL remain proposed only. No real client or student data used.
