@@ -48,7 +48,7 @@ Within an assigned workspace:
 
 Operator access is limited to assigned workspaces. The operator may prepare and revise material but cannot approve a client post unless the client has separately granted that authority.
 
-### Client owner / client team
+### Named external client approver (outside the product in the MVP)
 
 Client-facing navigation:
 - Home
@@ -71,7 +71,7 @@ Client pages should use plain language and explain what an action means. The cli
 | Platform overview | Show workspace count, onboarding state and operational attention items | Open workspace, inspect issue | Yes, minimal |
 | Workspace list | Find and manage client workspaces | Create, open, suspend with reason | Yes |
 | Create workspace | Establish a tenant and invite its owner | Enter business name, assign initial owner | Yes |
-| Workspace access view | Review membership and role assignments | Invite, change role, revoke access | Yes, minimal |
+| Workspace access view | Not required in the MVP | Client memberships and role management are deferred | No |
 | Platform activity | Trace administrative and sensitive actions | Filter and inspect audit events | Minimal audit view |
 | System health | Show whether core services are operating | Inspect status and failures | Defer detailed monitoring |
 | Platform settings | Manage platform-wide safe defaults | Configure approved settings | Defer most settings |
@@ -111,7 +111,7 @@ Platform overview must not expose client post content or private business data m
 | Review history | See prior decisions and revised versions | Compare versions, inspect comments | Yes, simple |
 | Handoff / published list | See approved content and whether it was handed off or reported published | Open public link, see confirmation source | Yes |
 | Reports | Understand work completed and available performance evidence | View report, export if allowed | Basic |
-| Team and settings | Manage client memberships and profile settings | Invite/revoke permitted users, update settings | Owner only; minimal |
+| Product/workspace settings | Maintain business profile and workspace settings | Update profile and workspace settings | Product operator; no client team administration |
 
 ## 4. Important screen behaviours
 
