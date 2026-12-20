@@ -176,3 +176,86 @@ The MVP's daily allowance is an internal product planning limit. Do not claim it
 Manual competitor research remains useful in the MVP. Automated competitor monitoring is not promised until each source's access method, terms, reliability, freshness and legal constraints have been reviewed. Paid performance may be designed and measured from authorised client-supplied evidence later, but no paid campaign action is authorised by this document.
 
 These phase labels are delivery guidance, not a rejection of the wider product vision. Changes require an explicit founder decision and matching updates to acceptance criteria and traceability.
+
+## 14. Public-information-only competitor discovery and monitoring
+
+### 14.1 Public-access boundary
+
+The product's competitor-intelligence feature is limited to information that is publicly viewable by an ordinary member of the public, without logging into another person's account, joining a private group, bypassing a restriction, using another person's credentials, or obtaining non-public analytics. The feature does not attempt to access private accounts, private groups, restricted profiles, private messages, hidden metrics, customer lists, or internal business systems.
+
+"Publicly viewable" describes visibility to a person; it does **not** automatically grant the platform permission to collect, copy, store, index, republish, or process that information in any way it chooses. Every source must be assessed separately for its terms, API rules, technical access conditions, privacy requirements, copyright/database rights where applicable, and local law. Public web pages are not a blanket permission to scrape them.
+
+The product makes a deliberately limited claim: it can report only public signals that it was actually able to access through a permitted and functioning source. It does not promise complete coverage of all competitors, every public post, every platform, every promotion, or continuous real-time detection. Owners can independently open the linked public source and verify the observation themselves. A source becoming unavailable, changing its terms, restricting access, or failing a refresh must be shown as a coverage gap, not silently treated as "no activity".
+
+### 14.2 Discovery and owner confirmation workflow
+
+The later-phase workflow is:
+
+1. Identify or confirm the client's business category, services, location and service area from client-confirmed information and permitted sources.
+2. Let the owner define the geographic centre and radius or service-area boundary. Do not infer a service area solely from an address.
+3. Discover candidate businesses through permitted public directories, search sources, official APIs or other approved sources. Google Maps/Places may be considered only within the applicable Google Maps Platform product, display, attribution, storage, caching and use restrictions.
+4. Show candidates with their source, access date, category/service rationale, geographic relevance and uncertainty. Where a source's terms do not permit retaining returned business details, use an in-product/linked experience or another compliant method rather than copying those details into a durable competitor database.
+5. Let the owner approve, correct, add, exclude, pause or remove competitors. System-suggested candidates are not treated as confirmed competitors until reviewed.
+6. For each approved competitor, separately identify the permitted public website and public social/profile URLs to monitor. Do not assume that finding a business listing grants access to every social platform or its data.
+7. Periodically check only the sources and fields that the relevant terms/API permit. Record the last successful check, next due check, source health, accessible coverage, failures and any applicable retention/deletion deadline.
+
+### 14.3 Public signals and analysis
+
+Where permitted and actually observable, later monitoring may identify:
+- newly published public posts, videos, public announcements or website changes;
+- publicly stated product/service launches, catalogue items, offers, discounts, promotions, events and campaign messages;
+- a public competitor product or service that appears to match an item in the client's own confirmed catalogue;
+- visible engagement counts or other public performance signals exposed by that source;
+- changes in public positioning, content themes or calls to action.
+
+Product matching must compare the competitor's publicly stated item with the client's own confirmed catalogue and show why the match was suggested. Promotion detection must quote or summarise only what is necessary, identify the relevant public wording/signal, and distinguish a confirmed explicit offer from an AI-inferred promotion. Ambiguous language is labelled uncertain and should not generate a definitive claim.
+
+An alert should include the competitor, source link, source type, observed item/signal, observation/capture time, last-checked time, category and geographic relevance, confidence/uncertainty, and the reason it was surfaced. The owner can dismiss, mute, pause or correct it. Recommendations are original suggestions based on the evidence; the platform must not copy competitor creative, captions or campaign assets.
+
+### 14.4 What public engagement data means
+
+Public likes, comments, shares, view counts or other visible counters are only the public signals exposed by the relevant source at the time observed. They are not proof of reach, impressions, unique viewers, audience quality, leads, sales, revenue, advertising spend, conversion rate or return on ad spend. The platform must not estimate or present those private/internal outcomes as facts.
+
+If public counters are unavailable, hidden, delayed, rounded, disabled or inconsistently defined, show them as unavailable or source-limited. When snapshots are permitted, preserve capture time and source definition so that a change between observations is not misrepresented as a complete measure of performance. Never imply access to competitors' private analytics.
+
+### 14.5 Source connectors, coverage and limitations
+
+Implement monitoring as independent source connectors rather than one universal scraper. Each connector must declare its permitted access method, source terms/policy review date, fields available, geographic/search coverage, authentication or eligibility requirements, quotas/costs, refresh interval, retention rules, attribution requirements, failure state and last successful observation. A connector that cannot lawfully or reliably supply a signal must report unavailable; it must not be replaced with prohibited scraping or access circumvention.
+
+Examples of source-specific constraints that must be revalidated at implementation time:
+- **Google Maps Platform / Places:** current Places policies restrict exporting, extracting, scraping, pre-fetching, indexing, storing or redistributing Google Maps content outside permitted Google services. Place IDs have a specific storage exception; other fields have narrower rules, and applicable coordinate caching is time-limited. Do not use Google Maps as a bulk-export source for a separate competitor database. See [Places API policies](https://developers.google.com/maps/documentation/places/web-service/policies) and [Place IDs guidance](https://developers.google.com/maps/documentation/places/web-service/place-id).
+- **Instagram:** official API access and visibility are endpoint- and account-type-dependent; the standard Instagram API is not a general-purpose feed of every public Instagram account. The current official documentation describes professional-account access and limited public metadata/metrics for other professional accounts, subject to permissions and linked-Page requirements. See [Meta's Instagram API documentation](https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api).
+- **Meta Content Library:** this is a separate restricted research product with eligibility, secure-environment and usage limitations; it must not be treated as an ordinary commercial monitoring API or a downloadable data source. See [Meta Content Library API overview](https://developers.facebook.com/documentation/meta-content-library/content-library-api/overview).
+- **TikTok:** TikTok's Research API eligibility excludes creators, advertisers and commercial users; a commercial product must not assume access to Research API data. See [TikTok Research API FAQ](https://developers.tiktok.com/docs/en/research-api-faq/).
+- **YouTube:** public video statistics such as view, like and comment counts may be available through supported YouTube Data API resources, subject to API policy, authorisation, quotas and field availability. These are public counters, not private channel analytics. See [YouTube videos resource](https://developers.google.com/youtube/data/reference/rest/v3/videos).
+
+These examples are feasibility constraints, not a promise that the named integrations will be selected, free, available in every country, or approved for this product. Recheck the live terms, API access, pricing and eligibility before choosing or activating any source. No paid API, billing or service is authorised by this document.
+
+### 14.6 User-facing transparency and claims
+
+The interface and marketing copy must state that:
+- only permitted, publicly viewable information is considered;
+- coverage varies by platform, source, account type, region, access method and source availability;
+- observations are time-stamped snapshots, not guaranteed continuous surveillance;
+- a missing alert does not prove that a competitor did nothing;
+- public engagement counts do not reveal private performance or business outcomes;
+- users can open the original public link and independently verify the observation;
+- the platform does not access private information or promise complete competitor intelligence.
+
+Do not use claims such as "we monitor every competitor", "all public posts are tracked", "real-time coverage everywhere", or "we know their sales/reach". Use precise wording such as "we check selected public sources where permitted and show the latest observations we could access".
+
+### 14.7 Acceptance tests for the later feature
+
+1. A source without public access or permitted access is not monitored; the system does not log in as another person, join private groups, bypass restrictions or use private credentials.
+2. Each connector records its access method, policy review, available fields, quota/cost, retention rules, source health and last successful check.
+3. A candidate competitor is presented with its source and relevance rationale and remains unconfirmed until the owner reviews it.
+4. Geographic matching uses the owner's configured range/service area and a relevant business category/service; unrelated nearby businesses are filtered out.
+5. Google Maps/Places content is not exported, scraped, bulk-indexed or stored outside what the applicable Google terms expressly permit.
+6. A public post, website change, product match or promotion alert links to the exact source and records observation time and uncertainty.
+7. A promotion is distinguished from an uncertain inferred signal; the system does not invent discount amounts, dates, products or terms.
+8. A competitor catalogue match identifies the corresponding client-confirmed catalogue item and explains the match.
+9. Engagement observations are limited to public fields actually exposed by the source and are not described as reach, impressions, leads, sales or revenue.
+10. If a source is inaccessible, stale, rate-limited, restricted or withdrawn, the UI shows the coverage gap rather than implying no competitor activity.
+11. The owner can review, correct, exclude, pause or remove suggested competitors and mute/dismiss alerts.
+12. Recommendations remain original, evidence-linked and human-controlled; no automatic copying, following, messaging, engagement or publishing occurs.
+13. No connector is activated if its terms, legal basis, cost or access method have not passed the required review and founder approval gates.
