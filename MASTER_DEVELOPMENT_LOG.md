@@ -2,7 +2,7 @@
 
 **Document version:** 1.0  
 **Status:** Initial baseline  
-**Last updated:** 18 December 2026  
+**Last updated:** 21 December 2026  
 **Repository:** `DarkPrince94/ai-marketing-platform`  
 **Default branch:** `main`  
 **Visibility:** Public (verified on GitHub, 21 December 2026)  
@@ -253,8 +253,9 @@ This is a proposal to validate and refine, not yet an approved implementation sc
 
 **Verified through the connected GitHub account:**
 - Repository: https://github.com/DarkPrince94/ai-marketing-platform
-- Visibility: private.
+- Visibility at this historical 18 December baseline: private.
 - Default branch: `main`.
+- Historical note: repository visibility was changed to public on 21 December 2026; see the later visibility correction entry.
 - Authenticated repository permissions: admin/maintain/push/pull.
 - Repository was empty before this initial documentation was created.
 - No application code, stack, database, or deployment has been approved or implemented in this repository.
@@ -1574,3 +1575,12 @@ Initial documentation files were created on the default branch and fetched back 
 
 
 **Frozen review snapshot:** `design-review-2026-12-21-r1` — create this branch from the commit containing this entry. Use this branch, not moving `main`, for the next Claude ZIP handover. The branch is a review snapshot; later fixes belong on `main` and require a new snapshot name.
+
+
+### 2026-12-21 — repository visibility and documentation consistency correction
+
+**Repository visibility:** The GitHub repository `DarkPrince94/ai-marketing-platform` is now **public**, verified on GitHub on 21 December 2026. The current document header reflects this. The 18 December repository-baseline entry above is retained as a historical record of the visibility at that earlier date; it is not the current status.
+
+**Consistency corrections:** Updated the architecture consistency audit and Claude review brief to identify the founder decision register as a 43-item register (FDR-001–FDR-043), replacing the stale 36-item description. Updated this log's header date to 21 December 2026.
+
+**Verification:** Changes were committed to `main` and fetched back from GitHub for confirmation. The frozen review snapshot `design-review-2026-12-21-r1` was not changed; it remains the earlier fixed snapshot. No audit, implementation, installation, account connection, payment or deployment was performed.
