@@ -473,3 +473,25 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **Practice:** Use tools such as Laravel Boost only in local development with synthetic data. Disable code-execution tools unless specifically needed and approved. Never expose production credentials, real client secrets or unrestricted production database access to an agent. Review generated diffs and tests before accepting changes.
 
 **When to apply:** Claude Code, Codex, IDE agents, MCP development tools and automated code generation.
+
+
+## GP-070 — Data classification must drive access, retention and disposal
+
+**Principle:** Assign controlled sensitivity classes to data and enforce handling consistently across application access, exports, logs, backups, third-party processing and deletion. Classification is not merely a label.
+
+**Required practices:**
+- Use a small controlled classification model and inherit the strictest class when records combine.
+- Apply workspace scope, action permission and field/category visibility independently.
+- Keep secrets out of ordinary UI, logs, audit payloads and client exports.
+- Define retention by category, purpose, trigger, deletion method, hold and verification evidence.
+- Make deletion workspace-scoped, idempotent and auditable across primary records, files, derivatives, caches, indexes, exports and processors.
+- Reapply deletion/hold records after restoring backups.
+- Keep provider data processing blocked until purpose, fields, region, retention, deletion, training/use, cost and client notice are reviewed.
+- Minimise student/customer personal data; do not collect it by default for marketing workflows.
+- Treat retention durations as policy decisions requiring legal/contract review, not arbitrary technical defaults.
+
+**Rationale:** A single global retention period or role-only access model is too coarse for business content, approvals, security records and credentials. Classification-driven policy reduces accidental disclosure and indefinite retention.
+
+**Evidence:** `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md`, `docs/CLIENT_DATA_LIFECYCLE_AND_RECOVERY.md`, `docs/SECURITY_AND_PRIVACY_ARCHITECTURE.md`.
+
+**Status:** Design practice adopted in proposed documentation; implementation and tests pending.
