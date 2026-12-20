@@ -7,7 +7,7 @@
 
 ## 1. Design principles
 
-1. **Tenant-first:** Every client-owned record belongs to one workspace. A user can access it only through an active membership and an explicit role/permission.
+1. **Workspace-first:** Every client-owned record belongs to one isolated workspace. The initial product uses one authenticated operator; client approval is recorded from a named external approver. No client membership or role system is required.
 2. **Evidence before claims:** Business facts and research observations retain their source, capture date, confidence and review status. Unknown is a valid state; AI must not fill gaps with invented facts.
 3. **Separate planning from publishing:** Strategy approval, calendar approval and individual post approval are distinct decisions. None implies another.
 4. **Immutable approval:** An approval applies to one exact content version and its publication context. Editing creates a new version and invalidates the previous approval.
@@ -21,7 +21,7 @@
 ```text
 Platform
   └── Workspace (one client business)
-       ├── Memberships ── Users
+       ├── Minimal product operator access (outside client domain)
        ├── Business Profile
        │    ├── Services / Offerings
        │    ├── Audience & Goals
@@ -56,7 +56,7 @@ This is a logical map, not a physical schema. Some concepts may later be represe
 |---|---|---|
 | **Workspace** | Client boundary, display name, status, timezone, locale and lifecycle state | Root tenant. The SJ Academy is one workspace; each future client gets a separate one. |
 | **User** | Login identity and security settings | Platform identity, not client-owned. |
-| **Membership** | User-to-workspace link, role, status, invitation and revocation dates | A user may belong to multiple workspaces; permissions are evaluated per membership. |
+| **Product operator access** | Authenticated operator session and workspace-scoped access context | Minimal internal product access; client memberships and invitations are deferred. |
 | **Role / Permission** | Explicit allowed actions such as manage members, edit strategy, review content, approve posts, manage assets, view reports | Least privilege; do not infer approval rights from being able to draft or publish manually. |
 | **Business Profile** | Legal/public name, location, website, contact channels, business description, services, target audience, goals and constraints | Workspace-scoped; each field should indicate who supplied it and whether verified. |
 | **Evidence Source** | URL or source identifier, source type, title, publisher, captured-at date, access date and notes | Workspace-scoped where collected for that client; avoid storing unnecessary third-party personal data. |
@@ -114,14 +114,14 @@ Store a version identifier and cryptographic hash of a canonical representation.
 ### Approval checks
 
 At approval time:
-1. Authenticate the user and check active membership.
+1. Authenticate the product operator and resolve authorised workspace context.
 2. Check explicit permission to approve this content.
 3. Confirm the version belongs to the same workspace and is the current review candidate.
 4. Show the exact text, media, destination and planned time to the reviewer.
 5. Store the decision against that immutable version and its hash.
 
 At manual handoff time (and again before any future automated provider call):
-1. Recheck workspace membership and action permission.
+1. Recheck workspace ownership, operator access and workflow preconditions.
 2. Recheck the version hash and approval decision.
 3. Recheck destination ownership and current connection/provider eligibility, if an integration exists.
 4. Confirm the handoff/publish request references the approved version.
@@ -135,7 +135,7 @@ The canonical approval snapshot covers audience-facing content and material deli
 
 Any change to a bound value requires a new immutable version and a new approval. Internal-only labels, notes and assignment metadata do not invalidate approval if they are not sent to the provider or shown to the audience. Token refresh for the same provider account does not change content approval, but revoked scopes, changed account identity or provider ineligibility block execution.
 
-At the final gate, recheck actor/membership/permission, workspace and resource consistency, immutable version/hash, latest effective approval, withdrawal/supersession, workspace status, holds, destination identity and (for future provider calls) connection/scopes/provider eligibility. A stale queued job is only a request to re-evaluate; it is not authority. On uncertain provider outcomes, reconcile before retrying.
+At the final gate, recheck actor/workspace-access, workspace and resource consistency, immutable version/hash, latest effective approval, withdrawal/supersession, workspace status, holds, destination identity and (for future provider calls) connection/scopes/provider eligibility. A stale queued job is only a request to re-evaluate; it is not authority. On uncertain provider outcomes, reconcile before retrying.
 
 See `docs/APPROVAL_INVALIDATION_AND_FINAL_GATE_RULES.md` for the complete material-field catalogue, state lifecycle, concurrency rules and test obligations.
 
@@ -143,8 +143,8 @@ See `docs/APPROVAL_INVALIDATION_AND_FINAL_GATE_RULES.md` for the complete materi
 
 | Step | Actor | Action | Output / control |
 |---|---|---|---|
-| 1. Create workspace | Platform operator | Create The SJ Academy workspace and invite the authorised owner | Tenant boundary and initial membership; no social credentials requested |
-| 2. Complete profile | Client owner / authorised team | Confirm services, location, contact, audience, goals, constraints and brand assets | Business profile with source/verification labels; unknowns remain marked |
+| 1. Create workspace | Platform operator | Create The SJ Academy workspace and record the named external client approver | Tenant boundary and initial membership; no social credentials requested |
+| 2. Complete profile | Product operator with named external client approver | Confirm services, location, contact, audience, goals, constraints and brand assets | Business profile with source/verification labels; unknowns remain marked |
 | 3. Research presence | Research operator | Review public website and profiles; record dated sources and observations | Evidence-backed baseline; distinguish fact, observation and hypothesis |
 | 4. Review market | Research operator | Identify a limited set of relevant competitors and audience themes | Small, traceable research set; no unsupported market claims |
 | 5. Build brand knowledge | Operator + client reviewer | Approve usable facts, tone guidance, visual assets and prohibited claims | Controlled knowledge base for content creation |
@@ -156,7 +156,7 @@ See `docs/APPROVAL_INVALIDATION_AND_FINAL_GATE_RULES.md` for the complete materi
 | 11. Review post | Client approver | Inspect exact text, media, target and planned time | Approve exact version or request changes |
 | 12. Revise if needed | Marketing operator | Make changes and create a new version | Prior approval no longer applies; resubmit |
 | 13. Handoff | Authorised operator | Provide approved content for native platform publishing | Handoff record tied to approved version |
-| 14. Confirm outcome | Client owner / operator | Record public link or clearly labelled self-report | Published status with evidence/provenance |
+| 14. Confirm outcome | External client approver / operator | Record public link or clearly labelled self-report | Published status with evidence/provenance |
 | 15. Report and learn | Marketing operator + client | Review available metrics and feedback | Report separates measured data from interpretation and recommendations |
 
 ## 6. Permissions — minimum first release
