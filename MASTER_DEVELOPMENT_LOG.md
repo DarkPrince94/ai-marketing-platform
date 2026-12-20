@@ -1446,3 +1446,19 @@ Initial documentation files were created on the default branch and fetched back 
 **Key controls:** Separate local/CI/staging/production; synthetic data below production; immutable reviewed release artifact; pinned dependencies; migration compatibility and pre-change backup; post-deploy smoke tests; no live social/AI action during smoke tests; rollback does not blindly reverse destructive migrations; restore reconciles deletion/holds; no release claim without host confirmation and evidence.
 
 **Status:** Documentation only. No host selected, commands generated, installation, migration, deployment, backup, restore, monitoring, smoke test or rollback exercise performed. Provider-specific instructions await approved stack and host. Zero-payment and founder-approval hardlocks remain in force.
+
+
+### 2026-12-21 — consolidated founder decision register
+
+**Purpose:** Consolidate unresolved founder choices and external validation gates so recommendations are not mistaken for approvals and decisions are not asked prematurely.
+
+**Created:** `docs/FOUNDER_DECISION_REGISTER.md` — 36 tracked items covering product/MVP scope, stack and local setup, first implementation slice, language/accessibility, approval roles, publication confirmation, reports/notifications/support access, retention/legal review, data minimisation/export, database/schema decisions, timezone, operational targets/ownership/hosting, AI scope and provider data, social platform priorities and account approvals, and be.eaze.ness multi-business/partnership governance.
+
+**Register rules:** Each item has a recommendation, alternatives/consequences, trigger and status. Pending, Deferred, External validation, Blocked and Approved are distinct. Fixed hardlocks (zero-payment, no unauthorised Mac changes, no provider connections, exact post approval, tenant privacy and no autonomous AI actions) are listed separately and are not ordinary open decisions. No recommendation is treated as founder approval. Raise decisions only when their trigger is imminent.
+
+**Supporting documents updated:**
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — Gap 11 design coverage linked.
+- `docs/TECH_STACK_DECISION_AND_IMPLEMENTATION_GUIDE.md` — links consolidated register.
+- `docs/GOOD_PRACTICES_REGISTER.md` — GP-078 for explicit, triggered and traceable decisions.
+
+**Status:** Documentation only. No founder decisions were made by creating this register; all statuses remain as recorded in the register.
