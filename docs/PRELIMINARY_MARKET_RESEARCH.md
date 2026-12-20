@@ -1123,3 +1123,14 @@ SafeHttpFetcher already has a suitable guarded-request pattern: its middleware v
 - Telegram webhook is hosted on the configured webhook domain and checks the exact secret header with constant-time comparison. Connect codes are signed, carry workspace identity and are consumed once with a 15-minute cache expiry. Reconnect target lookup is scoped to that workspace. Avatar download uses the guarded upload helper.
 
 No new cross-workspace issue was demonstrated in these paths. The audit remains partial; provider publisher side effects, remaining API actions and scheduled/background data retention still need review.
+
+### 2026-12-20 — provider publishing follow-up
+
+Static review at TryPost revision `4e5b8d67ee44747e13cd9968136c0b3cd7929b59` confirmed two publishing-path blockers:
+
+- **YouTube active-user eligibility is not enforced in the final publishing job.** The model method `SocialAccount::isUsableByItsAccount()` checks the account's app access, and the pinned repository guidance says connection verification, token refresh, analytics and upcoming-post checks use this eligibility rule. The same guidance explicitly states that publishing does not yet check it and scheduled posts may still go out. `PublishToSocialPlatform::handle()` was inspected and no equivalent eligibility guard was found before provider I/O. Do not enable YouTube publishing in an adopted implementation until the worker performs this check at the last responsible moment.
+- **Mastodon SSRF affects authenticated publishing.** `MastodonPublisher::createStatus()` attaches the connected account's bearer token and posts to the persisted instance URL using the ordinary HTTP client. Media upload also sends a request to the user-selected instance. This reinforces GP-043: URL validation must be part of the actual network transport, with vetted DNS addresses pinned and redirects disabled or revalidated safely. Never forward an account token across an untrusted redirect.
+
+The pinned publishing worker does include useful safeguards: refreshes the post, checks closed/waiting and block states, account disconnected/token-expired status, required scopes and media validity, and uses per-post overlap locking plus a daily channel limit. The retry action also locks the post row and compares the caller's error-context snapshot before resetting a failed publication. These are reusable patterns, but neither establishes immutable client approval of the exact content version being sent.
+
+A YouTube publisher catch block logs exception messages and a full stack trace. This is a logging-hardening concern; no credential disclosure was demonstrated. No provider request, runtime test, exploit or live publishing was performed.
