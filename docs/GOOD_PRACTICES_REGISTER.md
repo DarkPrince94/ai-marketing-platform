@@ -324,3 +324,14 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** Before selecting a foundation, framework, major dependency or open-source application; during MVP scope planning.
 
 **Current example:** Our business intake, market/competitor research, evidence-backed brand knowledge, marketing strategy and client learning workflow are product-specific. TryPost has strong calendar, media, OAuth, publishing and queue patterns, but its AGPL-3.0-only licence makes direct code reuse a separate legal decision. The first-client scope should not clone its broad provider/API/automation surface.
+
+
+## GP-059 — Keep publishing behind a replaceable boundary and stage provider access
+
+**Problem:** A marketing platform can become coupled to one publishing vendor or social API before its differentiating business-intelligence and approval workflow is proven. Provider access, app review, pricing and API rules can change independently of the core product.
+
+**Practice:** Keep business research, strategy, content, approval and reporting domains independent of provider-specific OAuth and publishing adapters. Start with a manual, auditable publishing handoff when live API eligibility or zero-cost operation is not proven. Introduce a provider adapter only after its account types, permissions, review status, costs, data processing, reliability and exit/export path are verified. Enforce approval again at the final publishing boundary, not only in the client interface.
+
+**When to apply:** First-client MVP planning, social-provider selection, external publishing-service evaluation and any later migration between providers.
+
+**Current example:** The SJ Academy MVP is scoped for approved content to be handed off for manual publication. Automated Meta integration is deferred until app/business verification, exact permissions, client asset roles and infrastructure constraints are cleared.
