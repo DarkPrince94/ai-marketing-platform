@@ -134,7 +134,7 @@ The original consistency review above predates the completion of the 12 design g
 | 8. Social-provider readiness | Six-platform official API eligibility matrix and release checks | No apps/accounts connected; eligibility and integration remain unapproved |
 | 9. Accessibility/usability | WCAG 2.2 AA proposed target and task-based test plan | Founder target confirmation, UI and testing pending |
 | 10. Deployment/release | Provider-neutral release, migration, smoke-test and rollback runbook | Host selection and deployment/restore exercises pending |
-| 11. Founder decisions | Consolidated 43-item decision register | Decisions remain pending/deferred/external until explicit approval |
+| 11. Founder decisions | Consolidated 44-item decision register | Decisions remain pending/deferred/external until explicit approval |
 | 12. Evidence freshness | Nine freshness classes and 18-item evidence index | Manual revalidation required; no automated monitoring |
 
 ### 6.2 Cross-document controls now made explicit
@@ -168,7 +168,7 @@ The founder added requirements for end-to-end performance marketing, daily posti
 - `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` — full workflow, quotas, metrics, optimisation, local SEO, opt-in competitor alerts, privacy and proposed acceptance tests.
 - `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — AC-PM01–AC-PM07.
 - `docs/DOMAIN_MODEL_AND_WORKFLOW.md` — learning, quota, reporting and competitor concepts.
-- `docs/FOUNDER_DECISION_REGISTER.md` — FDR-001–FDR-043 (43 decisions total).
+- `docs/FOUNDER_DECISION_REGISTER.md` — FDR-001–FDR-044 (44 decisions total).
 - `docs/GOOD_PRACTICES_REGISTER.md` — GP-081–GP-085.
 - `docs/FUTURE_TECHNOLOGY_AND_FEATURE_CANDIDATES.md` — FUT-036–FUT-039.
 
