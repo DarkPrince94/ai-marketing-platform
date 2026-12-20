@@ -227,3 +227,19 @@ Do not fabricate impressions, reach, engagement, follower growth or conversions.
 - [ ] Legal/licence and zero-cost infrastructure gates remain visible in the implementation plan.
 
 **No implementation has been performed by creating this document.** It is a conceptual model intended to be reviewed and corrected before choosing a framework or database.
+
+
+
+## 12. Extended marketing intelligence workflow (proposed)
+
+The product cycle extends beyond content creation: business knowledge → local market/competitor research → strategy and measurable goals → content calendar → asset/copy production → exact-version client approval → authorised scheduled publication or manual handoff → sourced performance measurements → explainable optimisation recommendations → revised future strategy/calendar.
+
+Add conceptual records/modules for business-specific learning/evidence, marketing goals and experiments, platform-aware calendar reservations and quota snapshots, metric observations with provenance, optimisation recommendations and human decisions, competitor watchlists, geographic/category matching rules, public competitor observations and alert preferences. All tenant-owned records remain workspace-scoped.
+
+## 13. Daily allowances and competitor intelligence
+
+The UI must distinguish product/workspace allowance, external social-platform/account restrictions and resource-processing limits. Posters, images, carousels and videos count under explicit visible rules; separate destinations count as separate publications. Never invent platform limits or silently activate paid capacity. Competitor monitoring is opt-in, category/service matched and geographically bounded; alerts use permitted public evidence only and never trigger automatic engagement. Full requirements and proposed tests are in `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md`.
+
+## 14. Performance reporting and learning
+
+Store metric source, definition, platform, time window, capture time and provenance. Separate organic from paid performance. AI recommendations may propose changes to topics, formats, creative, keywords, local SEO and posting times, but must state evidence and uncertainty and cannot silently edit approved content or schedules. Paid activity has a separate explicit approval and budget gate.
