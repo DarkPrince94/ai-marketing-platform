@@ -23,7 +23,7 @@
 Manages the SaaS itself: workspace creation, platform user administration, service configuration and operational support. This role does not automatically have permission to read client drafts, research, media or reports.
 
 ### Client owner
-The authorised representative for one client workspace. Controls client membership, confirms business facts, reviews strategy and calendar, and approves posts. Can request exports and initiate workspace closure.
+The designated client-side workspace authority for one client workspace in the first-release permission model. Controls client membership, confirms business facts, reviews strategy and calendar, and approves posts. Can request exports and initiate workspace closure. This platform role is not, by itself, a legal ownership record or a final decision that every business has exactly one legal owner. Multiple co-owner governance remains open.
 
 ### Client contributor
 A client-side team member invited by the client owner. Can be granted limited contribution and review permissions. Proposed first-release default: can view and comment, but cannot approve posts or manage membership unless explicitly delegated.
