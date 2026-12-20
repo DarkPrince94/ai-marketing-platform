@@ -1409,3 +1409,20 @@ Initial documentation files were created on the default branch and fetched back 
 - `docs/GOOD_PRACTICES_REGISTER.md` — GP-075 for capability-by-capability provider readiness.
 
 **Status:** Research and design only. No developer apps, app reviews, OAuth connections, credentials, provider calls, account tests or publishing integrations were created or performed. Current permissions, terms, limits and eligibility must be rechecked in the provider's live developer portal before implementation.
+
+
+### 2026-12-21 — accessibility and usability acceptance plan
+
+**Purpose:** Convert the screen-map accessibility principles into testable release criteria rather than relying on visual judgement or automated scans alone.
+
+**Created:** `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md` — proposes WCAG 2.2 Level AA as the engineering target and defines 15 test areas covering text/non-text contrast, reflow, zoom, keyboard access, focus, headings/labels, target size, drag alternatives, form errors, accessible names/roles/states, status announcements, image alternatives, language metadata and motion/flashing. It also defines task-based client-owner/operator usability tests, mobile/tablet/desktop coverage, assistive-technology methods, defect severity and evidence recording.
+
+**Supporting documents updated:**
+- `docs/SCREEN_MAP_AND_USER_JOURNEYS.md` — links screen requirements to measurable accessibility tests.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — adds AC-A11Y01–AC-A11Y07.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — Gap 9 design coverage linked.
+- `docs/GOOD_PRACTICES_REGISTER.md` — GP-076 requires task evidence and combined automated/manual testing.
+
+**Open founder decisions:** Confirm WCAG 2.2 AA target; confirm English-only launch or Urdu/RTL scope; confirm user groups for usability sessions. Recommended: mobile client review is launch-critical.
+
+**Status:** Documentation only. No UI, accessibility fix, automated scan, keyboard test, screen-reader test, usability session or WCAG conformance assessment has been performed. The document is not a certification or legal-compliance claim.
