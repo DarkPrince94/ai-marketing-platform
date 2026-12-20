@@ -32,11 +32,9 @@ This brief defines two separate stages: (1) a read-only independent design audit
 
 - Standalone multi-client AI Marketing Platform, initially for The SJ Academy. This is the complete product scope for this assignment.
 - Each business has an isolated workspace; users may belong to multiple workspaces.
-- Business-specific memberships, roles, partnership status, visibility and permissions.
-- A permission-aware consolidated dashboard may summarise multiple authorised businesses but must not leak restricted data through totals, counts, trends, notifications, search or exports.
-- Active partner status is not automatic owner-level authority. Actual actions require individually defined authority.
-- Silent partner is read-only with owner-like viewing breadth within the authorised business, subject to explicitly confidential/restricted information.
-- Organisational hierarchy, partnership status, read visibility, action permissions and approval authority are separate.
+- Standalone product-first scope: one minimal authenticated product operator, isolated business workspaces and no client login/team-management requirement in the first MVP.
+- A named client approver may remain an external person; the operator records explicit approval evidence against the exact immutable content version.
+- The wider be.eaze.ness hierarchy, partnership statuses, reporting lines, delegated management, client memberships/invitations and consolidated multi-business dashboards are explicitly outside this product's initial scope and must not be treated as architecture dependencies.
 - Client business information, brand assets and content are client-owned, subject to applicable law and third-party rights.
 - Strategy approval, calendar approval and individual post approval are separate.
 - Individual content approval binds to the exact immutable version and material publication context/hash.
@@ -58,7 +56,7 @@ Start with:
 3. `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md` — provisional technical direction.
 4. `docs/PROPOSED_APPLICATION_MODULE_BOUNDARIES.md` — module ownership, contracts and dependency direction.
 5. `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md` — logical data model and invariants.
-6. `docs/ROLE_AND_PERMISSION_MATRIX.md` — roles and access policy.
+6. `docs/ROLE_AND_PERMISSION_MATRIX.md` and `docs/ACTION_LEVEL_PERMISSION_CATALOGUE.md` — future user/team-management reference only; not MVP scope.
 7. `docs/SECURITY_AND_PRIVACY_ARCHITECTURE.md` — security baseline.
 8. `docs/SCREEN_MAP_AND_USER_JOURNEYS.md` — user-facing workflows.
 9. `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — observable MVP outcomes and future release gates.
@@ -278,7 +276,7 @@ Also review the current versions of `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `do
 
 Claude is working on the **standalone AI Marketing Platform only**. It is the social media and marketing product within the wider be.eaze.ness vision; it is not an assignment to design or build the entire be.eaze.ness ecosystem.
 
-The multi-business and partnership model document is included only because some of its ideas affect this product's workspace structure, user memberships, hierarchy, delegated authority, visibility and per-business permissions. Use those relevant concepts where they help the marketing platform.
+The be.eaze.ness multi-business and partnership model is included only as a reference for the separate wider ecosystem. Do not import its hierarchy, partnership, membership or management rules into the marketing product. The product-first scope decision is authoritative. The marketing product must stand on its own; future integration is a separate design exercise.
 
 **Out of scope:** building the wider be.eaze.ness ecosystem, unrelated business modules, general finance/accounting, ownership or profit-share administration, and other products. Do not expand this platform into those areas. If an integration boundary is relevant, define only the minimum interface needed and record wider functionality as out of scope.
 
@@ -343,3 +341,8 @@ Review the proposed manual SJ Academy pilot in `docs/SJ_ACADEMY_MANUAL_MARKETING
 Claude should assess whether the phase split is coherent and whether the MVP remains useful without AI automation, connected social accounts or production hosting. Keep the exact-version approval invariant; do not recommend removing hash/snapshot protection merely because first-release publishing is manual.
 
 The project also proposes a small documentation-quality checker for duplicate IDs, broken internal references, numbering and review-inventory completeness. Its scope is in `docs/DOCUMENTATION_MAINTENANCE_CHECKS.md`; no script exists. Recommend a proportionate approach; do not write or commit a script during Stage 1.
+
+
+## Product-first scope override — 21 December 2026
+
+The founder has explicitly separated the marketing product from the be.eaze.ness hierarchy. The audit must assess the product as a standalone marketing system. Do not recommend implementing organisational hierarchy, active/silent partners, reporting lines, multi-business consolidated dashboards, client invitations, team management or advanced role/permission administration as MVP requirements. Assess only minimal operator authentication, workspace data isolation, named external client approval evidence, exact-version approval integrity, auditability and the ability to add a separate user-management layer later. The audit remains read-only and on hold until the founder explicitly starts it.
