@@ -405,3 +405,14 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** New SaaS platforms, multi-tenant workflow products and MVP architecture decisions.
 
 **Current example:** `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md` proposes Laravel + Inertia React + PostgreSQL as the leading candidate, with database queue/local private storage for development. Stack selection remains unapproved.
+
+
+## GP-066 — Enforce tenant ownership in database relationships, not only application queries
+
+**Problem:** Separate foreign keys to a child record and its parent can both be valid while linking records from different tenants. Application checks may miss an edge case, background job, bulk operation or future endpoint.
+
+**Practice:** Include explicit `workspace_id` on tenant-owned records and use composite foreign keys/unique constraints such as `(workspace_id, parent_id)` wherever feasible. Apply server-side tenant and permission checks to every operation as well. Scope media, cache, search, jobs, notifications and exports. Treat PostgreSQL Row-Level Security as optional defence in depth; test using the actual runtime role because table owners and BYPASSRLS roles can bypass policies.
+
+**When to apply:** Multi-tenant relational schema design, ORM relationships, API endpoints, background jobs and data migration.
+
+**Current example:** `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md` defines proposed workspace-aware relationships, immutable content versions, exact-version approval/handoff and negative database tests. No schema or migration has been implemented.
