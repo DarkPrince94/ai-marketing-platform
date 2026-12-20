@@ -1360,3 +1360,6 @@ Initial documentation files were created on the default branch and fetched back 
 - `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — marks design coverage addressed; legal/founder approval and implementation remain pending.
 
 **Status:** Documentation only. No retention engine, deletion ledger, export, provider register, legal policy or automated deletion has been implemented or tested.
+
+
+**Good Practices Register update:** Added GP-070, requiring classification-driven access, retention, disposal, backup reconciliation and third-party processing controls. The register was fetched back and verified after the update.
