@@ -463,3 +463,34 @@ Before real client data:
 ## 18. Status
 
 This is a proposed logical schema and integrity design only. No SQL, migration, ORM model, database, seed data or runtime test has been created. PostgreSQL and Laravel remain proposed, not approved. No client credentials or personal/student records have been collected.
+
+## 19. Multi-business and partnership compatibility clarification
+
+The earlier schema's phrase “one active client owner at a time” is a provisional first-release policy assumption, not a settled be.eaze.ness ownership model. It must not be used to hard-code a single legal owner or global role for all workspaces.
+
+The logical model must preserve:
+- One global user identity with multiple independently scoped workspace memberships.
+- Workspace-specific membership status, role/permission grants, partnership status, read visibility and approval authority.
+- A user may have different partner/member relationships in different workspaces.
+- Active/silent partner labels must not themselves grant actions; effective permissions are separately defined.
+- Silent-partner read-only visibility is still constrained by explicit confidentiality/visibility policy.
+- Hierarchy/reporting relationships must not be conflated with membership or permissions.
+- Owner-authorised role/permission delegation and auditable changes.
+- Permission-filtered cross-workspace dashboard projections, without a shared cross-workspace business ledger or unrestricted aggregate access.
+- Historical attribution that survives member departure and profile/name changes.
+
+### Suggested conceptual separation (not a final schema)
+
+- `users`: global identity.
+- `workspaces`: one business boundary per business.
+- `workspace_memberships`: user-to-workspace membership lifecycle.
+- Workspace-scoped role/permission grants and delegation records: effective authority for a member in that workspace.
+- Optional partnership/ownership records: only where a business chooses to record them; do not require disclosure.
+- Hierarchy/reporting relationships: separately modelled from partner status and permissions if/when that feature is implemented.
+- Consolidated dashboard projections: derived, permission-filtered read models; never authoritative ownership/finance records.
+
+### Open governance question
+
+The schema does not decide whether a workspace has one owner, multiple formally recognised co-owners, or a designated primary administrator distinct from legal ownership. That policy must be resolved before finalising owner uniqueness constraints, transfer workflows or owner-only foreign-key assumptions.
+
+**Status:** Logical compatibility correction only. No tables, migrations, models or constraints have been implemented.
