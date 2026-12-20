@@ -394,3 +394,14 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** Authentication design, multi-tenant SaaS, client portals, API design, secrets management, storage, deployment and security testing.
 
 **Current example:** `docs/SECURITY_AND_PRIVACY_ARCHITECTURE.md` defines the proposed baseline and threat model. It references OWASP ASVS 5.0.0 and NIST SP 800-63B-4. No controls are implemented or tested yet.
+
+
+## GP-065 — Start a multi-tenant SaaS as a modular monolith unless evidence justifies distributed services
+
+**Problem:** Premature microservices, multiple frontend/backend deployments, distributed queues and data stores multiply operational, security and debugging complexity before the product has proven its workflows or scale.
+
+**Practice:** Begin with one deployable application, explicit business-module boundaries, one authoritative relational database and a separately runnable worker using the same codebase. Keep external providers behind replaceable adapters. Use transactions for cross-record business invariants, tenant-aware constraints and server-side permission checks. Extract services only when measured scaling, reliability, team ownership or deployment requirements justify the new boundary. Keep queue, cache, search and analytics infrastructure as simple as the verified workload allows.
+
+**When to apply:** New SaaS platforms, multi-tenant workflow products and MVP architecture decisions.
+
+**Current example:** `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md` proposes Laravel + Inertia React + PostgreSQL as the leading candidate, with database queue/local private storage for development. Stack selection remains unapproved.
