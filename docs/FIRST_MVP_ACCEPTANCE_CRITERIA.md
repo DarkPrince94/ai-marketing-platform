@@ -384,3 +384,37 @@ See `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`. These are proposed accept
 - Provider quotas and user/account caps are enforced; no hidden paid fallback.
 
 See docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md. These are future-release acceptance requirements; no social API integration has been implemented or tested.
+
+
+### Accessibility and usability release gate
+
+**AC-A11Y01 — WCAG 2.2 AA target is testable**
+- Core screens and workflows are assessed against the applicable WCAG 2.2 Level AA criteria in `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md`.
+- Automated scans are supplemented by manual keyboard, screen-reader, contrast, reflow and zoom checks.
+- No open Blocker or Critical accessibility defect remains at release.
+
+**AC-A11Y02 — Core journeys work without a pointer**
+- Workspace navigation, business fact confirmation, strategy/calendar decisions, post review, change requests and handoff can be completed by keyboard.
+- No keyboard trap; focus order is logical, visible and not obscured.
+
+**AC-A11Y03 — Mobile review is usable**
+- Client can inspect exact post content/media/settings and approve or request changes at narrow phone widths without horizontal scrolling.
+- Calendar has a list/agenda alternative to drag-and-drop and dense month grid.
+
+**AC-A11Y04 — Forms and status are accessible**
+- Labels, instructions, field errors, save/upload progress and approval status are programmatically exposed and understandable without colour alone.
+- Validation failure preserves user input and provides a clear recovery path.
+
+**AC-A11Y05 — Responsive text and controls remain usable**
+- Core pages pass 200% text resize and 320 CSS pixel reflow checks.
+- Text/non-text contrast and interactive target sizes meet applicable WCAG 2.2 AA requirements or a documented exception.
+
+**AC-A11Y06 — Usability is evidenced with real task attempts**
+- Representative client-owner and operator participants complete the defined primary tasks.
+- Completion, assistance, errors and confusion are recorded; no critical approval-state confusion remains.
+
+**AC-A11Y07 — Language and direction are identified correctly**
+- Page and language-specific text expose correct language metadata.
+- If Urdu/RTL is in release scope, mixed-direction content, reading order, punctuation, forms and keyboard navigation are tested.
+
+See `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md`. Criteria are proposed; no UI or accessibility test has been implemented or run.
