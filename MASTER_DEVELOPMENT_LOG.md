@@ -997,3 +997,13 @@ Initial documentation files were created on the default branch and fetched back 
 - App classification now defaults to Direct Integrator; Tech Provider classification follows explicit upgrade or the app requesting advanced permissions. The current Tech Providers documentation page contains legacy Access Verification wording; use the dated retirement announcement and current App Dashboard for the latest process.
 - Updated the preliminary research document with the correction and revised feasibility assessment.
 - No Meta app, permission request, OAuth connection or account connection was created/performed. Business verification status of the founder's business remains unknown.
+
+
+### 2026-12-21 — Remaining Meta business/app review prerequisites documented
+
+- Added practical checklist: platform operator business portfolio and Business Verification; app setup with HTTPS site/privacy policy/data deletion; working feature before review; minimum necessary permissions; permission-specific reviewer instructions/screen recordings; Advanced Access for non-role users; ongoing data-handling obligations.
+- Clarified three separate things: (1) platform operator's Business Verification, (2) client's ownership/control and authorisation of Page/Instagram assets, and (3) optional paid Meta Verified badge. These are not interchangeable.
+- Meta's official guidance says apps requesting Advanced Access must be connected to a verified Meta Business Account; App Review tests the requested feature and expects screen recordings; inaccessible or unfinished apps and missing recordings are common rejection causes.
+- Pakistan-specific accepted documentation for the founder's legal business form has not been established from current official sources. Must inspect the live country-specific verification flow; do not assume any particular Pakistani registration/tax/utility document will qualify.
+- No Meta Business Suite or developer account inspected; no app created, documents uploaded, permissions requested or client assets connected.
+- Details and official references appended to preliminary research.
