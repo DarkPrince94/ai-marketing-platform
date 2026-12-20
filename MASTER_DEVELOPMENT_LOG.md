@@ -1661,3 +1661,16 @@ Initial documentation files were created on the default branch and fetched back 
 **Retained mandatory controls:** isolated workspace data, operator authentication, business-fact provenance, privacy/security, immutable content versions, explicit external client approval, audit history and a blocked handoff when approval is absent or ambiguous.
 
 **Status:** Documentation reconciliation only. No application code, executable database schema, authentication system, social account, AI provider, connector, payment, hosting, deployment or runtime test was created or activated. Claude's consolidated audit remains on hold. The stack remains unapproved. This entry supersedes earlier log entries that treated be.eaze.ness hierarchy, partnership or multi-user management as foundational to this product's initial architecture.
+
+
+### 2026-12-21 — founder direction: First Product Release terminology and quality
+
+**Founder decision:** Stop using “MVP” as the name for the first build. The first substantial customer-usable release is the **First Product Release**. The first release is expected to deliver the core marketing workflow to a high standard: deep business understanding, marketing planning, content creation, exact-version approvals and publishing support.
+
+**Measurement and learning:** Build the foundations for performance measurement alongside the core product. Advanced analytics, integrations and automated optimisation can become available progressively as they are ready and reliable; they must not unnecessarily hold back the core release.
+
+**AI direction:** OpenAI is the proposed initial primary provider, with Claude and Gemini retained as alternatives/benchmarks. Provider selection is a design direction, not activation. No API calls, client-data transmission to a hosted provider, paid usage, billing activation, social account connection, automated publishing, advertising spend, hosting or deployment is authorised by this decision.
+
+**Terminology control:** Use “First Product Release” in current planning and future design records. Preserve older “MVP” references as historical context unless a document is actively revised; do not interpret the old narrower MVP scope or old AI-exclusion recommendation as the current product direction. The Founder Decision Register records the superseded items and current direction.
+
+**Status:** Decision and documentation only. No code, API key, provider connection, payment, billing, publishing integration, hosting or deployment was activated.
