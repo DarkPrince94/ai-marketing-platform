@@ -152,3 +152,8 @@ If any critical item is unknown, mark the candidate **unverified**. If any requi
 No production host, monitoring provider, backup provider, alerting service or incident-support service is selected. No backup, restore, monitoring, incident exercise or uptime measurement has been performed. The targets above are provisional internal acceptance targets, not measured capabilities, guarantees or contractual SLA commitments.
 
 **Status:** Proposed operational baseline; hosting feasibility and founder decisions remain open.
+
+
+## 12. Deployment and release procedure
+
+The provider-neutral deployment, migration, smoke-test, rollback/forward-fix and release-evidence sequence is maintained in `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md`. The hosting acceptance checklist and provisional recovery targets in this document are prerequisites to production deployment, not proof that a host meets them. No provider-specific commands or deployment procedure should be finalised until the stack and host are approved and verified.
