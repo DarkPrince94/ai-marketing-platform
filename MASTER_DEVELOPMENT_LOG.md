@@ -1100,3 +1100,15 @@ Initial documentation files were created on the default branch and fetched back 
 - Kept first MVP deliberately narrow: no automated OAuth/publishing, recurring posts, public API/MCP, webhooks, autonomous publishing, billing, complex roles, advanced analytics or native mobile app.
 - Recorded five open decisions: who can approve posts; who may confirm publication; report export; first-release language; and invitation/notification delivery. Proposed safe defaults are stated in the design document.
 - **No UI or code was implemented.** No framework, database, hosting, notification provider or language scope was selected. No client/social account was connected and no payment details used.
+
+
+
+### 2026-12-21 — First MVP acceptance criteria and release gates documented
+
+- Created `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` with stable acceptance IDs covering workspace access, tenant isolation, business facts/evidence, brand assets, strategy/calendar decisions, immutable content versions, individual post approvals, manual publishing handoff, reporting, mobile/accessibility and error handling.
+- Added explicit negative security tests for cross-workspace records/search/media/reports/exports, revoked memberships, role escalation, direct approval routes, stale versions and unauthorised handoffs.
+- Defined evidence required before marking a criterion passed: build/commit, role, environment, steps, expected/actual result, evidence reference, tester and status. Static review is not runtime verification.
+- Added release gates for product approval, tenant isolation, approval integrity, evidence provenance, data lifecycle/backup, accessibility, operations, zero-cost feasibility, licensing and client confirmation.
+- Recorded the remaining user decisions about post approvers, publication confirmation, report exports and first-release language.
+- Added GP-062 to the good-practices register: release claims must be tied to testable acceptance criteria and recorded evidence.
+- **No feature was implemented or tested.** All criteria remain proposed; no framework, database, hosting, authentication, notification route or provider integration was selected. No paid service, payment details or client/social account was used.
