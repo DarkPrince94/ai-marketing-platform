@@ -259,3 +259,94 @@ Do not use claims such as "we monitor every competitor", "all public posts are t
 11. The owner can review, correct, exclude, pause or remove suggested competitors and mute/dismiss alerts.
 12. Recommendations remain original, evidence-linked and human-controlled; no automatic copying, following, messaging, engagement or publishing occurs.
 13. No connector is activated if its terms, legal basis, cost or access method have not passed the required review and founder approval gates.
+
+## 15. Digital and hybrid business competitor intelligence
+
+### 15.1 Use the right comparison model
+
+Competitor analysis must first classify the client's operating model as **physical, digital, or hybrid**. A single location-first scoring model is not suitable for every business.
+
+- **Physical businesses:** proximity, travel distance, service-area overlap, local demand, local offers and nearby alternatives can be major relevance factors.
+- **Digital businesses:** the main comparison should focus on the markets/audiences served, services or products offered, package structure, publicly stated prices and pricing models, inclusions, positioning and other comparable public signals. Physical distance is normally secondary.
+- **Hybrid businesses:** combine both models according to how the client actually delivers each service. For example, a business may compete locally for in-person appointments and nationally for remote consultations.
+
+The owner must be able to correct the business-model classification and the markets served. Do not infer that a business is fully digital merely because it has a website or social profile.
+
+### 15.2 Digital competitor discovery and market definition
+
+For a digital business, identify or confirm:
+1. Business category, niche and specific services/products.
+2. Primary and secondary customer segments, where confirmed by the owner.
+3. Markets actually served (countries, regions, languages or customer segments), rather than assuming the business serves every location.
+4. Delivery model: remote service, downloadable/digital product, SaaS/subscription, marketplace, online retail, or another confirmed model.
+5. Client's own public/approved price points, packages, service scope and differentiators for comparison.
+
+Discover candidate competitors through permitted public sources using category, niche, service overlap, target audience, market served, product type and price positioning. Geography is a relevance dimension when it affects the addressable market, currency, language, time zone, regulation, fulfilment or customer choice—not an automatic distance filter.
+
+Candidates must be shown with source links, the reason they appear comparable, observed market coverage, pricing evidence where available, and uncertainty. The owner can approve, correct, add, exclude, pause or remove candidates. A suggested competitor is not treated as confirmed until owner review.
+
+### 15.3 Public pricing and offer comparison
+
+For digital businesses, pricing is a high-priority comparison dimension. Where publicly disclosed and permitted to collect, capture:
+- listed price and currency;
+- billing basis (one-time, monthly, annual, usage-based, per seat, per project, hourly, per transaction or other stated unit);
+- package/tier name and included services/features;
+- limits, usage allowances, support level and relevant exclusions;
+- setup, onboarding, cancellation or other mandatory fees when explicitly disclosed;
+- public discounts, introductory prices, promotional periods and stated eligibility;
+- capture date, source URL and whether the price is displayed, quoted as "starting at", calculated from a public rate card, or otherwise qualified.
+
+Compare like with like. A monthly subscription must not be compared as if it were a one-time fee; per-seat pricing must not be treated as a flat company-wide price; and packages with materially different inclusions must not be ranked as equivalent. If currency conversion is used, preserve the original amount/currency, identify the exchange-rate source and timestamp, and label the converted amount as an estimate. Do not silently convert, annualise, infer taxes, or add fees that the source does not disclose.
+
+Where prices are quote-only, personalised, hidden behind a form/login, or not publicly stated, mark them **not publicly disclosed** or **not verifiable**. Do not invent an estimate or imply that the competitor is more or less expensive. Do not submit forms, create accounts, request quotes or impersonate customers to obtain non-public pricing.
+
+### 15.4 Comparison dimensions beyond price
+
+Price is important but must not become the only ranking criterion. Depending on the business category, compare observable and relevant factors such as:
+- service/product breadth and specialisation;
+- package inclusions, feature limits and service scope;
+- target market, customer segment and language;
+- delivery model, onboarding and publicly stated support;
+- public guarantees, terms or service commitments, quoted accurately and with context;
+- public content themes, positioning, promotions and calls to action;
+- visible customer feedback/reviews where collection and use are permitted;
+- publicly visible engagement counters where the source exposes them;
+- evidence of availability, delivery region or response/service hours when explicitly stated.
+
+Do not infer service quality, customer satisfaction, actual conversion, market share, revenue, customer count, retention, profitability or operational capacity from marketing claims or public counters. Distinguish a competitor's own claims from independently verifiable facts.
+
+### 15.5 Explainable, category-specific comparison
+
+Do not use one fixed universal weighting for all digital businesses. The analysis should select relevant comparison dimensions for the client's confirmed business category and delivery model, explain why each dimension matters, and show the evidence and uncertainty behind any score or ranking.
+
+For example, price/package fit may carry high importance when comparing subscription software or online service packages. For a specialist agency, service scope, niche expertise, portfolio evidence and retainer structure may matter alongside price. For digital products, product format, licence, updates, support and one-time versus recurring price may be more relevant.
+
+Any weights or scoring rules must be visible, adjustable where appropriate, and clearly labelled as an analytical model—not an objective market fact. Do not let an AI-generated score conceal missing or non-comparable data. When evidence is insufficient, show "not enough public information to compare" rather than forcing a rank.
+
+### 15.6 Digital competitor alerts and recommendations
+
+Where permitted public sources expose new information, later-phase alerts may include:
+- a competitor launches or publicly lists a service/product overlapping the client's catalogue;
+- a competitor publishes a new package, price, rate card or pricing-model change;
+- a publicly stated discount, promotion, free trial or offer appears or changes;
+- a competitor changes publicly described service scope, target market or positioning;
+- a relevant public website, landing page or service page changes.
+
+Each alert links to the public source and shows the observation time, last successful check, exact public evidence or a concise grounded summary, comparison to the relevant client offer, and confidence/uncertainty. Price changes must show the previously observed and newly observed public values, currencies, billing bases and capture dates; if the basis differs or the prior snapshot is missing, do not claim a verified price change.
+
+Recommendations should help the client assess its own positioning, package clarity, value communication, service differentiation or pricing strategy. They are suggestions for the owner to consider—not automatic price changes, guarantees of competitiveness, or instructions to copy a competitor.
+
+### 15.7 Digital-business acceptance tests
+
+1. The system supports physical, digital and hybrid business classifications and allows the owner to correct the classification and served markets.
+2. Digital competitor discovery uses category, niche, service/product overlap, target audience and markets served; it does not rely primarily on physical proximity.
+3. The system records the evidence and source for each publicly stated competitor price and marks undisclosed, inaccessible or unverified prices accordingly.
+4. Price comparisons preserve currency, billing basis, tier/package inclusions and capture date; materially unlike offers are not presented as equivalent.
+5. Any currency conversion retains the original public amount and currency and labels the converted figure with its rate source and timestamp.
+6. No quote form, login, account creation or private interaction is used to obtain non-public competitor pricing.
+7. The comparison explains which dimensions and weights were used and why; missing evidence cannot silently become a favourable or unfavourable score.
+8. Price is given appropriate importance for the business model without becoming a universal sole ranking factor.
+9. Public product/service, package, price, promotion or positioning alerts link to source evidence and include observation time and uncertainty.
+10. A claimed price change is made only when comparable public observations exist for both periods and their currencies, billing bases and package scopes are understood.
+11. Physical-distance relevance is applied when it genuinely affects the client's market or delivery model; hybrid businesses can use separate local and digital comparisons.
+12. The public-information-only restrictions, source-specific terms, privacy safeguards and no-completeness/no-real-time promises in section 14 apply equally to digital and hybrid competitor analysis.
