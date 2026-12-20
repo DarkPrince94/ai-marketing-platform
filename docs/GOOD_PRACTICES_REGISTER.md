@@ -416,3 +416,23 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** Multi-tenant relational schema design, ORM relationships, API endpoints, background jobs and data migration.
 
 **Current example:** `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md` defines proposed workspace-aware relationships, immutable content versions, exact-version approval/handoff and negative database tests. No schema or migration has been implemented.
+
+## GP-067 — Give each application module clear ownership and narrow contracts
+
+**Problem:** In a modular monolith, modules can become tightly coupled if they read and write each other's tables, duplicate business rules, or communicate through vague shared helpers. This makes changes unsafe and makes later extraction harder.
+
+**Practice:** Give each module ownership of its business rules and state transitions. Other modules call narrow, explicit application services or consume documented domain events. Keep synchronous calls for immediate authoritative decisions; use durable, idempotent events/jobs for post-commit side effects and longer work. Include workspace context explicitly, verify resource/workspace consistency, recheck permissions at execution time, and avoid a generic event bus or service-per-module architecture without evidence.
+
+**When to apply:** Modular-monolith design, domain modelling, cross-module workflows, background jobs and integration boundaries.
+
+**Current example:** `docs/PROPOSED_APPLICATION_MODULE_BOUNDARIES.md` defines proposed module ownership, contracts, event/job guidance and MVP boundaries. No module implementation exists.
+
+## GP-068 — Make cross-business dashboards permission-aware at the data boundary
+
+**Problem:** A consolidated dashboard can leak private business information even when each business workspace is individually protected. Combined totals, counts, trend lines, notifications and search snippets can reveal restricted values or the existence of inaccessible businesses.
+
+**Practice:** Treat consolidated dashboards as derived read models, not privileged super-workspaces. Filter every source by current workspace membership and data-category visibility before aggregation. Omit or safely handle aggregates that would disclose restricted values, recheck permission on detail navigation, and test inference/leakage through totals, counts, notifications, exports and cached results. Never infer access to one business from access to another.
+
+**When to apply:** Multi-business accounts, agency dashboards, portfolio views, cross-workspace reporting and notification systems.
+
+**Current example:** `docs/PROPOSED_APPLICATION_MODULE_BOUNDARIES.md` and `docs/BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md` define the proposed permission-filtered consolidated dashboard. No dashboard has been implemented or tested.
