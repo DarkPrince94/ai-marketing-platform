@@ -520,3 +520,16 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **Evidence:** `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`.
 
 **Status:** Proposed design practice; no routing or quota controls implemented.
+
+
+## GP-075 — Treat social API support as a capability-by-capability permission
+
+**Problem:** A platform may support one media type, account class or access tier while blocking another. Treating a provider as simply supported can lead to unauthorised or misleading product promises.
+
+**Practice:** Maintain a dated official-source matrix per provider, account type and capability. Record requested versus actually granted scopes, account authority, app review/audit/access tier, media/privacy requirements, quota/cost, token lifecycle, analytics limits and uncertain-outcome behaviour. Unknown or stale capabilities are unavailable. Manual handoff must be accurately distinguished from provider-confirmed publication. Recheck final eligibility at the action boundary.
+
+**When to apply:** Social OAuth, publishing, scheduling, analytics, comments/messages and every future provider adapter.
+
+**Evidence:** `docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md` and AC-SOC01–AC-SOC08 in `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`.
+
+**Status:** Research/design practice recorded; no social integration or live account test performed.
