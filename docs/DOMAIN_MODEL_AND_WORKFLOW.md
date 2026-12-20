@@ -1,6 +1,6 @@
 # Domain Model and End-to-End Workflow (Conceptual)
 
-**Status:** Proposed design for review — not approved for implementation  
+**Status:** Proposed core marketing-domain design; user/team-management portions superseded by product-first scope decision (21 December 2026). Not approved for implementation.  
 **Date:** 21 December 2026  
 **Scope:** First-client MVP for The SJ Academy, with a path to multiple isolated client workspaces  
 **Framework/database:** Intentionally unspecified
@@ -243,3 +243,12 @@ The UI must distinguish product/workspace allowance, external social-platform/ac
 ## 14. Performance reporting and learning
 
 Store metric source, definition, platform, time window, capture time and provenance. Separate organic from paid performance. AI recommendations may propose changes to topics, formats, creative, keywords, local SEO and posting times, but must state evidence and uncertainty and cannot silently edit approved content or schedules. Paid activity has a separate explicit approval and budget gate.
+
+
+## Product-first domain override — 21 December 2026
+
+The marketing product is built independently before adding client users or management. Treat the business workspace as a data-isolation boundary, not an organisational hierarchy. The initial MVP uses one minimal authenticated product operator. Do not require client user accounts, workspace memberships, invitations, role bundles, partnership status, reporting lines, delegated permissions or multi-business dashboards.
+
+A client approver is represented initially as a named external contact on the business record. Approval is captured as an immutable decision linked to the exact content version/hash, with approver identity, confirmation method, timestamp and evidence/reference. The operator may record an approval only after explicit client confirmation; absent or ambiguous confirmation leaves the version unapproved. A client portal and multi-user approval delegation are later capabilities.
+
+Keep workspace_id/data ownership and strict cross-workspace isolation from day one. Authentication for the product operator, audit history, provenance, approval invalidation and the final handoff gate remain mandatory. Redesign the initial data model accordingly; do not preserve membership tables merely for speculative compatibility. Future identity/membership/permission management must be separable from the marketing domain.
