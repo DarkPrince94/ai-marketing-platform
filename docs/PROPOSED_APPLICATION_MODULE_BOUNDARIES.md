@@ -2,7 +2,7 @@
 
 **Status:** Proposed architecture; not approved for implementation.  
 **Date:** 21 December 2026  
-**Depends on:** `PROPOSED_TECHNICAL_ARCHITECTURE.md`, `PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md`, `ROLE_AND_PERMISSION_MATRIX.md`, `BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md`.
+**Depends on:** `PROPOSED_TECHNICAL_ARCHITECTURE.md`, `PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md`, `PRODUCT_FIRST_SCOPE_AND_SEPARATION_DECISION.md`. The role/permission matrix and be.eaze.ness hierarchy document are future/reference material only.
 
 ## 1. Purpose
 
@@ -264,3 +264,20 @@ The following is the proposed dependency direction. It describes allowed knowled
 7. Audit capture must not require unrestricted access to every module's private payload; modules submit allowlisted event facts.
 
 This dependency map should be revisited if implementation evidence shows that a boundary is too fine-grained or creates unnecessary coordination.
+
+
+## Product-first architecture override — 21 December 2026
+
+This section supersedes earlier sections that treated multi-business identity, workspace membership, partner attributes, hierarchy, delegated authority or a consolidated dashboard as architectural foundations for the marketing product. The founder has directed that the marketing product be built independently first and that users/management be layered on later.
+
+For the initial product:
+- Keep a modular monolith focused on business profile/knowledge, research/intelligence, brand/media, strategy/campaigns, content/calendar, exact-version approval, manual publishing handoff, analytics/reporting, audit and data lifecycle.
+- Keep minimal product-operator authentication as a security boundary.
+- Keep business workspaces as data-isolation containers. Workspace context is not a personnel hierarchy or membership model.
+- Do not require a Workspace & Membership module, Authority & Access Policy module, partnership model, hierarchy model or Consolidated Dashboard module in the MVP.
+- Record the authorised client approver as an external contact and preserve explicit approval evidence against the exact immutable content version.
+- Keep audit, tenant isolation, server-side access protection, approval integrity and safe final handoff mandatory.
+- Design future client accounts, invitations, memberships, team roles and management as optional modules that can be added later without changing ownership of marketing-domain records.
+- Treat `BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md` as a reference for the separate be.eaze.ness ecosystem only. It is not an architecture dependency.
+
+The initial module map should therefore not include role-specific dashboards or organisational management as a prerequisite. This is a scope correction, not a request to weaken application security or workspace isolation.
