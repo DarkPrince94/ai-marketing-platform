@@ -230,3 +230,37 @@ A marketing operator's access is a separately authorised workspace membership or
 ## 14. Status
 
 This document is a proposed boundary design for review. No module, service, event, route, schema, permission check, job or UI has been implemented. It does not approve Laravel, React, PostgreSQL, hosting, integrations, payment or deployment. Founder review and independent Claude review are expected before implementation planning.
+
+## 7.1 Dependency direction and cycle prevention
+
+The following is the proposed dependency direction. It describes allowed knowledge and service calls, not separate deployable services.
+
+| Consumer | May depend on | Must not depend on |
+|---|---|---|
+| Presentation / controllers | Application services of the relevant module; authenticated actor/context | Direct table writes, hidden cross-workspace assumptions |
+| Workspace & Membership | Identity; Authority policy contracts where needed | Content, campaign or publishing internals |
+| Authority & Access Policy | Identity, Workspace & Membership facts; policy configuration | UI components or business content mutation |
+| Business Profile & Facts | Workspace context, Authority checks, Audit contract | Content editor or publishing internals |
+| Research & Intelligence | Workspace context, Authority, Business Profile read contract, Audit | Direct mutation of business-confirmed facts |
+| Brand & Media | Workspace context, Authority, private storage boundary, Audit | Approval decisions or provider publishing |
+| Strategy & Campaigns | Business Profile and Research read contracts; Authority; Approval contract for strategy decisions | Direct writes to Research or Business Profile storage |
+| Content & Calendar | Brand & Media read contract; Strategy/Campaign references; Authority; Approval contract | Direct writes to Brand/Strategy tables or provider APIs |
+| Approval & Governance | Content immutable-version read contract; Authority; Audit | Content editing or Publishing provider transport |
+| Publishing & Integrations | Approval decision/handoff contract; Authority; Workspace/connection state; provider adapter boundary; Audit | Direct approval writes or content-version mutation |
+| Analytics & Reporting | Workspace context, authorised Publishing/Analytics observations, Authority | Provider credentials or unrelated workspace raw data |
+| Notifications | Committed domain events, recipient-visibility contract, delivery adapters | Owning or mutating the source business record |
+| Consolidated Dashboard | Permission-filtered read contracts from source modules; Notifications read contract | Direct source-table joins that bypass visibility, source-record writes |
+| Audit & Data Lifecycle | Explicit event/command contracts from modules; storage/export boundaries | Becoming the owner of another module's business state |
+| Platform Operations | Platform health and explicitly authorised support contracts | Implicit client-data access or bypass of workspace authority |
+
+### Dependency rules
+
+1. Dependencies point toward stable contracts and policy owners, not inward toward another module's database tables.
+2. A module may publish an event describing a committed fact; consumers must not call back into the publisher as part of the same event handler in a way that creates a hidden cycle.
+3. Where two modules appear to need each other's write operations, introduce a small orchestration/application service with an explicit transaction and failure policy. Do not solve the cycle with shared mutable models.
+4. Shared code is limited to genuinely generic primitives (identifiers, clock/time abstractions, result/error types and safe workspace context). Do not put business rules in a large shared “common” module.
+5. Dashboard and reporting projections are read-only. A user action from a projection must route to the owning module's command and repeat current authorisation checks.
+6. Notifications are generated from committed facts and cannot become an alternate approval or permission engine.
+7. Audit capture must not require unrestricted access to every module's private payload; modules submit allowlisted event facts.
+
+This dependency map should be revisited if implementation evidence shows that a boundary is too fine-grained or creates unnecessary coordination.
