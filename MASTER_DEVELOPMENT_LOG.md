@@ -1194,3 +1194,14 @@ Initial documentation files were created on the default branch and fetched back 
 - Notification thresholds, co-owner governance, sensitive-data defaults, exact permission vocabulary and agreement/ownership-change handling remain unresolved.
 - **Verification:** document update committed and fetched back from GitHub; no application code, schema, permission implementation or live system changed.
 - **Status:** record completeness improved; design remains documentation-only and not implementation-approved.
+
+## 21 December 2026 — Proposed application module boundaries documented
+
+- Created `docs/PROPOSED_APPLICATION_MODULE_BOUNDARIES.md` defining logical ownership for identity/authentication, workspace/membership, authority/access policy, business profile/facts, research, brand/media, strategy/campaigns, content/calendar, approval/governance, publishing/integrations, analytics/reporting, notifications, audit/data lifecycle, consolidated dashboard and platform operations.
+- Defined cross-module ownership rules, narrow application-service contracts, synchronous authoritative checks, durable post-commit events/jobs, idempotency, workspace context, transactional invariants and permission rechecks for delayed work.
+- Corrected earlier single-business/single-owner assumptions: multi-workspace membership and business-specific partner/permission state are foundational; consolidated dashboards must aggregate only currently permitted data. Co-owner governance remains open.
+- Clarified that hierarchy, partnership status, read visibility, action permission and approval authority are separate. Active partner status grants no automatic action; silent partner is read-only subject to confidentiality. Strategy/calendar approval is separate from exact-version post approval.
+- Updated `docs/ROLE_AND_PERMISSION_MATRIX.md` with multi-business/partnership compatibility and first-client safe-default clarification.
+- Updated `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md` to mark single-owner language as provisional and specify conceptual separation of membership, authority, partnership and hierarchy.
+- Added GP-067 for module ownership/narrow contracts and GP-068 for permission-aware consolidated dashboards.
+- **Status:** proposal documentation only. No stack, schema, module, code, route, job, permission check, UI, provider integration or deployment approved/implemented. Independent Claude review is expected before implementation planning.
