@@ -1030,3 +1030,13 @@ Initial documentation files were created on the default branch and fetched back 
 - GitHub Actions/Pages remain suitable for source/CI/static docs, not always-on app, database or workers.
 - Added hosting findings to preliminary research and GP-056 to Good Practices Register.
 - Current recommendation is local development first; evaluate OCI only after explicit founder approval for card-based identity verification. No cloud resources, accounts, payments, deployment, runtime tests or client account connections.
+
+
+### 2026-12-21 — TryPost production image ARM64 compatibility checked
+
+- Inspected pinned source revision `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`: `compose.prod.yaml`, `docker/Dockerfile`, `docker/supervisord.prod.conf`, and `.github/workflows/release-docker.yml`.
+- Production compose uses GHCR image; app container runs PHP-FPM, Nginx, Reverb, Horizon and Laravel scheduler under Supervisor; PostgreSQL 16 and Redis 7 are separate services. Named volumes persist app media/storage, PostgreSQL and Redis AOF.
+- Release workflow explicitly builds native `linux/amd64` and `linux/arm64` images and merges multi-architecture manifest. This is source-level evidence that ARM64 is supported by the release pipeline, improving Oracle Ampere A1 feasibility.
+- Passport keys must be configured as environment variables for durable deploys; otherwise container recreation can invalidate API/MCP tokens. Default compose contains example passwords/localhost/Reverb settings and requires secure production configuration.
+- No GHCR image pull, VM/container deployment, resource/load test, TLS, backup restore or runtime test performed. ARM64 support is not yet runtime verified.
+- Added the findings to preliminary market research.
