@@ -1474,3 +1474,47 @@ Pinned TryPost revision `4e5b8d67ee44747e13cd9968136c0b3cd7929b59` was checked a
 - **Assessment:** the Oracle A1 candidate is no longer blocked by an obvious CPU-architecture mismatch. Resource sizing, image pull, ARM runtime, memory/CPU under load, network exposure, TLS, backup/restore and recovery remain untested. Do not call this deployable/production-ready yet.
 
 Files inspected: `compose.prod.yaml`, `docker/Dockerfile`, `docker/supervisord.prod.conf`, `.github/workflows/release-docker.yml`. No image was pulled and no container or VM was run.
+
+
+## 2026-12-21 — TryPost licence and adaptation-cost assessment
+
+### Exact licence identified
+
+At pinned TryPost revision `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`:
+- `composer.json` declares `AGPL-3.0-only`.
+- The actual licence file is `LICENSE.md` (not `LICENSE`) and contains the GNU Affero General Public License version 3, dated 19 November 2007.
+- AGPLv3 permits commercial use, charging for copies/services and private operation. It is not a “non-commercial only” licence and does not itself impose a fee.
+- **Section 13 is the key SaaS issue:** if we modify the Program, our modified version must prominently offer all remote users interacting with it an opportunity to receive the Corresponding Source for that version, at no charge, through a standard/customary means.
+- Sections 5 and 6 also impose source and licence obligations when conveying modified source or object-code copies. Section 5(c) says a conveyed modified covered work is licensed as a whole under AGPLv3, subject to the licence's aggregation distinction for separate/independent works. Whether a particular custom module is a separate work, combined work, or aggregate depends on its technical/legal facts.
+- Running an unmodified copy privately is different from modifying it and offering the modified service to remote users. Do not assume that adding a separate closed-source SaaS layer around TryPost avoids copyleft: integration boundaries, linking, distribution and service architecture need legal analysis.
+- The repository metadata says AGPL-3.0-only, not “or later”. Keep the exact version in notices.
+- Practical product consequence: if we adopt and modify TryPost as the platform core, expect to publish the Corresponding Source for the modified AGPL-covered version to remote users. If the business requires proprietary closed-source ownership of the complete integrated application, this is a significant compatibility risk. A commercial licence/exception from the copyright holder could change the analysis, but none has been confirmed or requested.
+
+Official licence text: [GNU AGPLv3](https://www.gnu.org/licenses/agpl-3.0.en.html). Repository files: [composer.json](https://github.com/trypostit/trypost/blob/4e5b8d67ee44747e13cd9968136c0b3cd7929b59/composer.json), [LICENSE.md](https://github.com/trypostit/trypost/blob/4e5b8d67ee44747e13cd9968136c0b3cd7929b59/LICENSE.md).
+
+### Hardening required before real client use
+
+The source audit already identified these high-priority mismatches:
+1. **Universal approval:** current approval is optional by member; direct publishers bypass it; recurring occurrences bypass approval. AI authors must not be exempt. Make every AI-generated or scheduled client post require explicit per-post approval, independent of author role, API/MCP identity, recurrence, queue action or direct-publish privilege.
+2. **Immutable approved version:** approval must bind to an immutable content/media/destination/schedule version (or cryptographic content hash). Any change invalidates approval. Final worker and every retry must re-check the exact approved version immediately before provider I/O.
+3. **Tenant integrity:** add DB-level constraints binding post workspace and social account workspace, rather than relying only on application checks.
+4. **Credential handling:** encrypt Facebook nested user token and Mastodon client secret; move secrets out of general metadata where possible; audit all provider credentials and ensure exports/logs/backups are protected.
+5. **Scope provenance:** distinguish provider-confirmed scopes from requested-but-unconfirmed scopes; never promote a requested scope to verified after an empty/failed provider response.
+6. **Provider request safety:** fix Mastodon SSRF so every request to user-supplied instance is guarded and DNS-pinned, not just initial validation.
+7. **Provider eligibility:** enforce YouTube active-user eligibility at the final publish worker and queued follow-up operations, not only preflight.
+8. **Logging:** replace raw provider response bodies and unfiltered exception traces with allowlisted/redacted structured logs.
+9. **Disconnect and retention:** change destructive disconnect so it revokes/disables the integration without deleting client-owned posts/media/history. Separate local disconnect, remote revocation and explicit permanent purge.
+10. **API/webhook exposure:** stop returning webhook signing secrets after issuance; audit payload/log exposure and permissions; disclose outbound webhook data exports.
+11. **Operations:** test queue recovery, scheduler behaviour, database/media backups and restore, shared cache locks, secret rotation and failure monitoring.
+
+This is a substantive adaptation, not a small configuration exercise. Several items touch shared domain services and must be tested across web, REST, MCP, recurrence, retries and workers. Existing tests are useful starting points but have not been run by us.
+
+### Candidate decision
+
+**TryPost remains a useful reference and possible technical base, but is not approved as the product foundation.** Two independent decision gates now stand out:
+- **Licence/product ownership:** AGPLv3 network copyleft may conflict with a proprietary closed-source multi-client SaaS.
+- **Safety/architecture:** approval and final-publish invariants require cross-cutting changes; tenant, credential, SSRF, eligibility, logging and retention gaps also need remediation.
+
+A smaller custom platform using independently designed modules and permissively licensed dependencies may better preserve ownership/control, but will require building and maintaining publishing adapters, OAuth, queues, media and provider-specific reconciliation. We should compare that against obtaining a commercial TryPost licence/exception and against a clean-room integration that uses TryPost only as an external service (with counsel confirming the boundary).
+
+**No licence was purchased, no author was contacted, no code was modified, no install/test/runtime/deployment occurred, and no legal conclusion is being offered. Obtain qualified open-source licensing advice before adopting or modifying AGPL software for a closed-source commercial SaaS.**
