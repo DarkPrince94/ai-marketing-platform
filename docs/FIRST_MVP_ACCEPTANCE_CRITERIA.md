@@ -424,3 +424,40 @@ See `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md`. Criteria are proposed
 - Before any accessibility conformance claim, the final UI receives a full applicable WCAG 2.2 AA criterion review; the plan's 15 core test areas are a risk-based minimum, not the complete standard.
 - Applicable WCAG 2.2 AA checks include redundant entry (3.3.7), accessible authentication minimum (3.3.8), and pause/stop/hide for moving content (2.2.2).
 - AAA criteria are clearly identified as optional enhancements and are not mislabelled as AA requirements.
+
+
+### Deployment and release acceptance gate
+
+**AC-DEP01 — Environments are isolated**
+- Local, CI, staging and production use separate credentials, databases, storage and provider connections.
+- Local/CI/staging use synthetic data by default; production data is never copied into lower environments without a separately approved minimisation process.
+
+**AC-DEP02 — Releases are reviewed and attributable**
+- Every release identifies exact commit/artifact, reviewer, founder approval, change scope and test evidence.
+- Unreviewed working trees, unreviewed agent-generated changes and secrets in source control block release.
+
+**AC-DEP03 — Quality gates pass before deployment**
+- Relevant unit, feature, tenant-isolation, database, browser, security and accessibility tests pass and their actual outputs are recorded.
+- Production build succeeds and dependency/licence/security checks are recorded.
+
+**AC-DEP04 — Migrations are safe and recoverable**
+- Migrations are reviewed and tested on staging; production has a verified pre-change backup.
+- Destructive or irreversible migrations are not included in routine releases; rollback safety is assessed against actual schema/data state.
+
+**AC-DEP05 — Deployment is verified**
+- Runtime, database, media, worker, scheduler, TLS, health checks and logs are verified after deployment.
+- Smoke tests cover login, workspace isolation, provenance, versioned approval, handoff, media privacy, audit, backups and accessibility-critical actions.
+- No live social publish or AI/provider activation occurs as a smoke test.
+
+**AC-DEP06 — Rollback and forward-fix are safe**
+- A known-good artifact and recovery plan exist before release.
+- Application rollback is not assumed to reverse data migrations; database restore is treated as disaster recovery, with deletion/hold reconciliation.
+
+**AC-DEP07 — Operational prerequisites are proven**
+- Hosting meets the approved cost, persistence, privacy, backup, key-recovery, restore, monitoring and support requirements before real client data is accepted.
+- RPO/RTO are claimed only after timed restore evidence.
+
+**AC-DEP08 — Release evidence is complete**
+- Environment, commit, artifact, approvals, tests, backup, migrations, deployment, smoke tests, incidents and open risks are recorded in the release record.
+
+See `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md`. These are proposed controls; no deployment or release exercise has been performed.
