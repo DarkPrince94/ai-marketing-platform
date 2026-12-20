@@ -244,3 +244,26 @@ Also review the current versions of `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `do
 - Recommend the smallest corrections needed before implementation; do not restart the architecture without evidence.
 
 **Current package status:** The 12 identified design gaps are documented and linked, and a second consistency pass has been recorded. This is not an implementation or security verification. The review brief remains held; begin the single consolidated Claude audit only after the founder explicitly confirms that this full package is ready.
+
+
+
+### P. Performance marketing, daily quotas and learning loop
+- Does the full research → strategy → calendar → content → exact-version approval → authorised publishing/handoff → measurement → optimisation cycle have clear domain ownership and state transitions?
+- Are daily post allowances separate from external platform/account limits and media/AI/storage processing quotas? Are count rules and scheduled reservations unambiguous?
+- Does the design avoid inventing provider limits or promising fixed free capacity before hosting/provider validation?
+- Are metric source, definition, time window, currency, capture time, attribution limits and provider/client/calculated provenance preserved?
+- Are organic and paid performance clearly separated? Can the organic product work without paid advertising?
+- Are paid account connection, campaign launch, spend, bids and budget changes separately authorised with a hard budget cap and no hidden billing/overage?
+- Do optimisation recommendations explain evidence, sample size, uncertainty and test method without silently changing approved content or schedules?
+- Is business-specific AI learning tenant-isolated, evidence-labelled, correctable and prevented from reusing private client knowledge across workspaces?
+
+### Q. Local SEO and competitor intelligence
+- Are regional SEO recommendations based on confirmed service coverage and actual local search intent, without keyword stuffing or invented branches/locations?
+- Does competitor matching require both service/category overlap and configured geographic relevance, preventing unrelated trades from appearing together?
+- Are radius, service taxonomy, false-match correction, competitor exclusions, alert frequency and quiet hours explicit founder decisions?
+- Are monitoring sources permitted, reliable, fresh and revalidated? Are prohibited scraping, private groups/accounts, access circumvention and automatic engagement excluded?
+- Does each alert provide a public source link, capture time, relevance rationale and uncertainty, and can the owner opt in/out, mute or pause monitoring?
+- Are watchlists, competitor notes, alerts and business performance isolated by workspace?
+- Verify AC-PM01–AC-PM07 and identify missing acceptance tests or model/schema/permission implications.
+
+**Additional source:** `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md`. The audit must include this scope in the same single whole-package review; it does not authorise implementation or paid/provider activation.
