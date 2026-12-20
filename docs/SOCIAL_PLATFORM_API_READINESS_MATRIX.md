@@ -96,3 +96,66 @@ If an API is unavailable, unapproved, paid, rate-limited, unsupported for a cont
 - X API pricing: https://docs.x.com/x-api/getting-started/pricing
 
 **Status:** Evidence snapshot only. Revalidate all requirements immediately before provider implementation and before every material release.
+
+
+## 6. Fresh official-source verification addendum — 21 December 2026
+
+This addendum records current official documentation surfaced during the final readiness review. It sharpens existing entries; it does not grant access or approve integration.
+
+### Meta / Facebook / Instagram
+
+- Current Facebook Page Feed publishing documentation requires a Page access token, the person's CREATE_CONTENT Page task, and pages_manage_posts, pages_read_engagement and pages_show_list. Page role/task eligibility is separate from app permission approval.
+- Instagram API with Instagram Login supports Instagram professional accounts without a universally linked Facebook Page requirement.
+- **Permission-name conflict remains unresolved:** Meta's Instagram Login changelog lists instagram_business_content_publishing, while current Tech Provider permission materials list instagram_business_content_publish. Do not hard-code either from this document. Verify the exact scope in the current Instagram API guide, app dashboard and App Review flow.
+- **Tech Provider verification needs fresh confirmation:** current Meta Tech Providers documentation still describes business verification for certain permissions used by apps serving other businesses, separately from Advanced Access/App Review. Earlier project notes recorded an October 2026 retirement announcement for a separate Tech Provider Access Verification process. Because the current official documentation and the earlier announcement appear to describe potentially different or changed processes, treat this as **unresolved**, not as either a blanket requirement or a retired requirement. Confirm with Meta's current developer dashboard and support before building or applying.
+- Do not treat Facebook Page permissions as interchangeable with Instagram Login permissions. Keep separate adapters, account types, tokens, scopes and capability checks.
+
+### TikTok
+
+- Current Content Posting API documentation (updated 16 December 2026) supports Direct Post and upload-to-draft for video and photo.
+- The app must register the Content Posting API product; Direct Post requires the feature enabled and user authorisation for video.publish; draft upload uses video.upload.
+- Until API audit passes, Direct Post content is restricted to private viewing. Current guidelines state unaudited clients may support up to five users posting in a 24-hour window; creator and per-creator posting caps also apply.
+- Photo transfer has specific URL/domain requirements. Validate media and transfer method before offering a publish action.
+- TikTok's guidelines reject an app intended only for internal/team account management. Our SaaS must be a genuine creator-facing product for a broad audience and pass TikTok's intended-use/audit review. **Eligibility is not established by this research.** Keep TikTok manual/draft handoff until written/portal approval and audit status are confirmed.
+
+### LinkedIn
+
+- Community Management API access is limited to registered legal organisations and commercial use cases under current app-review guidance.
+- The applicant should be ready to provide legal organisation name/address, verified business email, website, privacy policy and confirmation by a super admin of the associated LinkedIn Page.
+- Development access is limited. Standard access requires further vetting, product/use-case evidence and a screencast. Do not assume a personal developer account or an unregistered business is eligible.
+
+### YouTube
+
+- Current videos.insert documentation states that omitted status.privacyStatus defaults to public; the November 2, 2026 revision removed the previous automatic private-only restriction for unverified API projects.
+- Every upload/schedule action must therefore require an explicit privacy choice bound to the approved action/version. The provider adapter must never rely on a default.
+- The upload endpoint has a dedicated quota bucket; current default documentation lists 100 uploads/day and 100/minute per project. Recheck actual project quota in the console before implementation.
+
+### Pinterest
+
+- Creating Pins requires an authenticated OAuth user and the relevant board/Pin scopes.
+- Trial access permits Pin creation but created Pins are visible only to the creator; Standard access is the relevant tier for a customer-facing product where users need normal publishing visibility.
+- Current published limits include 1,000 API requests/day for Trial access; endpoint/category-specific rate limits also apply. Recheck current access-tier documentation and the app's granted tier.
+
+### X
+
+- Current official pricing is credit-based pay-per-use with per-resource read and per-request write charges. This is incompatible with the current $0 hardlock for API use. Manual native-platform publishing remains possible.
+
+## 7. Provider eligibility and release checklist
+
+For every provider/account type/capability, the implementation record must contain:
+1. Official source URL, date checked and applicable API/version.
+2. Supported account types and who may authorise the connection.
+3. Exact requested scopes and the exact scopes actually granted, with provenance.
+4. App registration, review, verification, audit and access-tier status.
+5. Supported media/content formats, dimensions/duration/size and channel-specific restrictions.
+6. Draft, direct-publish, scheduling, deletion/edit and status-reconciliation capabilities, each independently verified.
+7. Analytics/read permissions and data limitations, separately from publishing permissions.
+8. Rate limits, quotas, pricing/credits, free-tier and billing requirements.
+9. Token expiry, refresh, revocation, disconnect and user-removal behaviour.
+10. Provider data-use, retention, webhook and deletion requirements.
+11. Error taxonomy, uncertain-outcome recovery, idempotency and retry policy.
+12. Manual handoff and user-facing explanation when a capability is unavailable.
+
+Unknown, unverified, stale or denied capability must be represented as unavailable. Never infer support from a different account type, provider endpoint or permission.
+
+**Status:** Updated research snapshot only. No app registrations, OAuth connections, credentials, publishing calls, review applications or live account tests were performed.
