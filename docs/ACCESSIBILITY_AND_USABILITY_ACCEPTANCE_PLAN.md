@@ -139,3 +139,13 @@ Keep the test data synthetic until privacy and production gates are passed.
 - Confirm whether mobile client review is a launch-critical workflow (recommended: yes).
 
 This plan is an acceptance specification only. No UI, accessibility fix, audit, user test, screen-reader test or WCAG conformance assessment has been performed.
+
+
+## 10. WCAG scope clarification
+
+The catalogue above is a risk-based minimum for the product's primary workflows, not an exhaustive checklist of every WCAG 2.2 Level AA success criterion. A full criterion-by-criterion review must be completed against the final interface and content before making any conformance claim. Include at least these additional WCAG 2.2 AA checks where relevant:
+- **3.3.7 Redundant Entry:** do not require users to re-enter information already supplied in the same process unless an allowed exception applies.
+- **3.3.8 Accessible Authentication (Minimum):** authentication must not impose an unsupported cognitive-function test; provide an allowed accessible alternative where authentication is required.
+- **2.2.2 Pause, Stop, Hide:** moving/blinking/scrolling content that starts automatically and lasts more than five seconds must have the required pause/stop/hide mechanism unless an exception applies.
+
+WCAG 2.3.3 Animation from Interactions is Level AAA, not part of the AA baseline. Respecting reduced-motion preferences remains a recommended product-quality enhancement, but do not label that AAA criterion as an AA release requirement. WCAG 2.3.1 Three Flashes or Below remains a relevant AA safety check.
