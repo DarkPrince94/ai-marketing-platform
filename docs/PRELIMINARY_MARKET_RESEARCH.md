@@ -1224,3 +1224,18 @@ Static inspection at TryPost commit `4e5b8d67ee44747e13cd9968136c0b3cd7929b59` c
 - YouTube provider-data purge is separate from authored content deletion, but normal channel disconnect also deletes all channel posts and media. This remains incompatible with our content ownership/retention requirement (GP-051).
 
 No live OAuth, provider API, revocation, install or runtime test was performed. Remaining: provider-specific follow-up jobs, full tenant/database ownership constraints, then final adaptation-versus-custom-core assessment.
+
+
+### 2026-12-21 — Provider jobs and database integrity
+
+At pinned TryPost revision `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`:
+
+- YouTube verification checks connected status, active-user/app access and post-history permission before reading stored videos. Expiry cleanup rechecks under a row lock, purges provider data/imported posts, and queues Google grant revocation when app access is lost. This is separate from authored-post retention.
+- The final publishing worker still lacks the YouTube active-user eligibility check immediately before provider I/O.
+- Mastodon status and media-upload calls in `MastodonPublisher` use the saved user-selected instance URL directly rather than a guarded per-request SSRF client. This remains a high-priority security blocker. No exploit or private-network request was attempted.
+- Mastodon status creation uses deterministic idempotency keys and thread checkpoints, a useful provider-specific uncertain-outcome pattern.
+- General channel disconnect deletes all channel posts and owned media, not just imported posts. This conflicts with our requirement to preserve client content/history on disconnect.
+- Posts store workspace and social-account foreign keys separately; reviewed evidence did not show a composite database constraint enforcing that the social account belongs to the same workspace. Application-level checks exist in important paths, but a composite constraint is recommended. A unique index does enforce provider identity uniqueness within a workspace.
+- No runtime or live provider testing was performed.
+
+Remaining audit: provider follow-up jobs and social-account mutation endpoints, then the final adaptation-versus-custom-core assessment.
