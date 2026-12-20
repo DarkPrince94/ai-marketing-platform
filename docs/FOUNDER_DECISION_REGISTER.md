@@ -1,0 +1,115 @@
+# Founder Decision Register
+
+**Status:** Consolidated decision backlog — no pending item is approved by inclusion here.  
+**Prepared:** 21 December 2026  
+**Purpose:** Keep founder choices, technical recommendations, external eligibility checks and deferred decisions visible in one place. Reduce repeated questions and avoid treating silence or a proposed default as approval.
+
+## 1. How to use this register
+
+Each item has:
+- **Decision:** what requires an explicit choice or confirmation.
+- **Recommendation:** the current best-fit proposal, not an approval.
+- **Alternatives / consequence:** what changes if another option is chosen.
+- **Trigger:** when the decision is actually needed.
+- **Status:** Pending, Deferred, External validation, Blocked or Approved.
+- **Evidence:** the authoritative design/research record.
+
+No item is approved merely because a recommendation exists or a document was committed. The founder may decide later. Do not ask for every item at once; raise only the decision whose trigger is imminent. If a decision is changed, update this register, the affected design/acceptance docs and the master log.
+
+## 2. Product, scope and experience
+
+| ID | Decision required | Recommendation / alternatives and consequence | Trigger | Status |
+|---|---|---|---|---|
+| FDR-001 | Approve the proposed first MVP scope and workflow. | Recommendation: one SJ Academy workspace, business onboarding, dated research, brand library, strategy/calendar review, versioned post review, manual handoff and basic sourced reporting. Keep OAuth, auto-publishing, AI generation, billing and advanced partnership/finance modules out. Expanding scope increases security, access, API and operations work. | Before implementation planning after Claude's whole-package audit. | Pending |
+| FDR-002 | Approve the preferred technical stack. | Recommendation: Laravel 13 modular monolith, React 19.3 + TypeScript + Inertia 3, Tailwind 4, PostgreSQL 18, database queue/worker, scheduler, Pest/PHPUnit, Playwright, Pint, GitHub Actions and Laravel Boost in local development only. Alternatives include Livewire or Vue/Inertia. | Before local setup or implementation. | Pending |
+| FDR-003 | Approve local development environment and allow a non-invasive environment inspection. | Options: Docker, native Mac services or another approved setup. Inspect installed tools first; no installation or Mac modification is implied. Docker may simplify reproducibility but adds a local service; native tools may be simpler if already installed. | After stack decision, before issuing install/setup commands. | Pending |
+| FDR-004 | Select the first implementation vertical slice. | Recommendation: identity/workspace boundary → business facts/provenance → versioned content and exact approval → manual handoff. Alternative: begin with a UI prototype, but it must not obscure tenant/approval foundations. | After Claude's complete design audit and stack approval. | Deferred |
+| FDR-005 | Confirm whether the first release is English-only or includes Urdu/RTL. | Recommendation: English first with language-ready architecture; add Urdu/RTL only when translation and RTL tests are planned. Including Urdu in release requires directionality, mixed-script, typography, dates and assistive-technology testing. | Before UI implementation and content entry. | Pending |
+| FDR-006 | Confirm WCAG 2.2 Level AA as the accessibility target. | Recommendation: adopt WCAG 2.2 AA as engineering target, without claiming legal compliance or certification. A lower target increases accessibility risk; higher AAA requirements can be added selectively. | Before UI acceptance tests are finalised. | Pending |
+| FDR-007 | Confirm usability test participants and feedback route. | Recommendation: include representative client-owner and operator participants, and where possible people who use assistive technology. Without real task sessions, usability findings remain incomplete. | Before user acceptance testing. | Pending |
+
+## 3. Roles, approvals and reporting
+
+| ID | Decision required | Recommendation / alternatives and consequence | Trigger | Status |
+|---|---|---|---|---|
+| FDR-008 | Who may approve individual posts in the first release? | Recommendation: client owner only; explicitly delegate later if needed. Alternative: named client contributors may approve, which requires narrower permission grants and additional tests. Strategy/calendar approval never substitutes for post approval. | Before role configuration and approval UI. | Pending |
+| FDR-009 | Who may record publication confirmation after manual handoff? | Recommendation: client or assigned operator may record it, but actor/source must be visible and self-reported must not be called independently verified. Alternative: require client-only confirmation, which may delay reporting. | Before publication status workflow. | Pending |
+| FDR-010 | Should downloadable reports be included in the first release? | Recommendation: on-screen basic report first; defer downloads until secure export, authorisation, retention and audit are tested. Adding downloads increases data leakage and support risk. | Before report implementation. | Deferred |
+| FDR-011 | What invitation and notification delivery route is acceptable? | Recommendation: start with in-app notifications; add email only after provider cost, privacy, deliverability and account setup are verified. SMS/WhatsApp or paid delivery must not be assumed free. | Before invitations or external notifications are implemented. | Deferred |
+| FDR-012 | What support-access policy is acceptable for platform operators? | Recommendation: no routine unrestricted platform-admin access to client content; exceptional support access must be purpose-bound, scoped, time-limited where practical, approved and audited. | Before support tooling or real client data. | Pending |
+
+## 4. Data, privacy and legal policy
+
+| ID | Decision required | Recommendation / alternatives and consequence | Trigger | Status |
+|---|---|---|---|---|
+| FDR-013 | Approve or revise the provisional data retention schedule. | Recommendation: retain category-specific triggers and periods only after legal/contract review. The current 30-day, 24-month, 90-day and 7-day proposals are not approved policy or legal advice. | Before real client data and contractual privacy notice. | Pending |
+| FDR-014 | Confirm legal/privacy review scope and responsible adviser. | Recommendation: obtain qualified review for Pakistan and any other client/data jurisdiction, including privacy notice, service terms, processor terms, retention and cross-border transfers. Do not claim compliance from technical controls alone. | Before client onboarding with real data or third-party processing. | Pending |
+| FDR-015 | Confirm the data minimisation boundary for The SJ Academy. | Recommendation: keep student/customer personal data, student photos, grades, attendance, private parent messages and sensitive family/health data out of routine marketing workflows. Any later use requires a separate purpose, safeguards and approvals. | Before any feature or campaign proposes collecting such data. | Recommended hard boundary; confirm in client policy |
+| FDR-016 | Confirm export/closure service level and client process. | Recommendation: design for export from day one, but defer self-service export until secure packaging and deletion controls are tested. A manual owner-request route may be used only if safely supportable. | Before pilot agreement and workspace closure flow. | Pending |
+
+## 5. Technical and operational decisions
+
+| ID | Decision required | Recommendation / alternatives and consequence | Trigger | Status |
+|---|---|---|---|---|
+| FDR-017 | Confirm database ID convention. | Recommendation: UUIDs using framework-supported conventions unless performance/operability evidence favours another type. Changing later can be costly, so decide before migrations. | Before first schema migration. | Deferred |
+| FDR-018 | Decide whether PostgreSQL Row-Level Security is included. | Recommendation: application policy + tenant-aware constraints are mandatory; RLS may be added as defence in depth after connection pooling/context handling is tested. RLS must not replace application checks. | Before production schema/security implementation. | Deferred |
+| FDR-019 | Decide fixed roles versus configurable role/permission tables for MVP. | Recommendation: fixed role codes plus action-level permission policies for the simple first workspace; keep membership/authority separate from legal ownership and future custom roles. Dynamic role builder increases complexity. | Before identity/permissions schema. | Deferred |
+| FDR-020 | Decide typed business facts versus JSONB/hybrid storage. | Recommendation: typed fields for core searchable/validated facts, with structured extensibility for less common facts and provenance stored explicitly. | Before business-profile schema. | Deferred |
+| FDR-021 | Decide how much immutable versioning applies to strategy and brand rules. | Recommendation: immutable version snapshots for all objects whose approval or content depends on them; lighter history may be acceptable for low-risk metadata. | Before strategy/brand implementation. | Deferred |
+| FDR-022 | Confirm timezone policy for planned content. | Recommendation: store canonical UTC instants plus an explicit IANA timezone for user intent and display; test daylight-saving transitions even if first client is in Pakistan. | Before calendar and scheduling model. | Deferred |
+| FDR-023 | Approve operational pilot targets and responsibilities. | Recommendation: daily DB/media backup, provisional RPO ≤24h, RTO ≤2 business days, seven rolling daily backups, restore rehearsal before real data and quarterly; these remain unverified until demonstrated. Confirm or change targets, support hours, accountable operator and deputy. | Before controlled pilot. | Pending |
+| FDR-024 | Select monitoring/backup services and support channel. | Recommendation: only after no-payment, data processor, region, retention and reliability review. Manual checks may support a tiny pilot but must have a named owner and recorded completion. | Before staging/production operations. | Deferred |
+| FDR-025 | Select production hosting, media storage and deployment route. | Recommendation: do not choose until a candidate passes persistence, daily backup, key recovery, restore, data location, privacy, quota, no-card/no-billing and inactivity checks. If no candidate passes, remain local/synthetic-only. | Before any real client data or public production deployment. | Blocked by evidence / zero-payment gate |
+
+## 6. AI and social-provider decisions
+
+| ID | Decision required | Recommendation / alternatives and consequence | Trigger | Status |
+|---|---|---|---|---|
+| FDR-026 | Should AI generation be included in the first MVP? | Recommendation: no. Keep manual authoring and research workflow usable; AI is a future optional adapter. A limited C0/synthetic experiment can be separately considered but is not required for MVP. | Before any AI feature planning/activation. | Pending |
+| FDR-027 | May the existing Mac be inspected for local AI feasibility? | Recommendation: allow non-invasive hardware/software inspection only if explicitly approved; no install, model download or configuration change is implied. Local inference still has hardware, electricity and model-licence costs. | Before local-model feasibility work. | Pending |
+| FDR-028 | May any C2 client content ever be sent to a hosted AI provider? | Recommendation: default no; only consider after provider contract/processor, retention, region/transfer, training-use, client authorisation and founder approval. C3/C4 and secrets remain prohibited for general-purpose AI. | Before any hosted AI task involving client content. | Pending |
+| FDR-029 | Who reviews AI-generated content and how is AI assistance disclosed? | Recommendation: designated human reviewer checks claims, language, brand and rights; disclose AI assistance where required by client agreement, policy or law. Model cannot self-approve or publish. | Before enabling any AI-assisted client workflow. | Deferred |
+| FDR-030 | Should provider/model/prompt metadata be client-visible? | Recommendation: keep detailed provenance in audit/history; show a simple AI-assisted label to clients if the feature is enabled, without exposing internal prompts or secrets. | Before AI UI design. | Deferred |
+| FDR-031 | Which social platforms and account types are first priorities? | Recommendation: do not implement any until account types, official scopes, app review, eligibility, costs and business need are confirmed. Meta is the first likely candidate, but its scope/Tech Provider requirements remain unresolved; TikTok has intended-use/audit restrictions; LinkedIn has registered-legal-organisation eligibility; X API is paid. | After first MVP and provider access feasibility review. | Deferred / external validation |
+| FDR-032 | Authorise any provider app, OAuth connection or credential handling? | Recommendation: no blanket approval. Each app, scope, account, user consent, credential and publishing capability requires a separate explicit approval. | Immediately before a specific integration. | Blocked until separate approval |
+
+## 7. be.eaze.ness multi-business and partnership governance
+
+| ID | Decision required | Recommendation / alternatives and consequence | Trigger | Status |
+|---|---|---|---|---|
+| FDR-033 | Confirm the legal/administrative owner model per workspace. | Recommendation: do not hard-code one legal owner. Separate workspace membership and delegated authority from optional legal ownership/co-owner agreements. Exact co-owner governance remains business-defined. | Before advanced ownership/partner module. | Deferred |
+| FDR-034 | Decide exact visibility rules for silent partners and partner-to-partner information. | Recommendation: read-only is not unlimited; field/category visibility and owner-controlled partner-to-partner visibility must be explicit per workspace. | Before partnership UI or sensitive records. | Deferred |
+| FDR-035 | Decide active-partner authority and agreement representation. | Recommendation: each active partner receives only individually delegated, auditable permissions; agreement and ownership/profit fields remain optional and access-controlled. | Before advanced partnership/finance features. | Deferred |
+| FDR-036 | Decide whether owner-level consolidated dashboard totals include restricted business metrics. | Recommendation: only aggregate values after permission filtering and disclosure-risk checks; omit unsafe aggregates. | Before multi-business overview implementation. | Deferred |
+
+## 8. Fixed hardlocks — not open decisions
+
+The following are not awaiting a routine choice and must not be weakened by an implementation convenience:
+- No payment, paid subscription, billing activation, payment card or hidden overage without explicit founder approval.
+- No Mac changes, installation or local configuration changes without explicit approval.
+- No provider account, social connection, credentials, OAuth, AI model activation or publishing without separate explicit approval.
+- No unauthorised publishing; every post requires exact-version approval.
+- No invented business facts, testimonials, metrics, fees, credentials or results.
+- No cross-workspace access or private data sharing.
+- AI never grants permissions, approves, schedules, messages or publishes by itself.
+- A manual workflow remains available when AI/provider APIs are unavailable.
+
+## 9. Decision status definitions
+
+- **Pending:** Founder decision required before the stated trigger.
+- **Deferred:** Decision can safely wait until the trigger; do not ask prematurely.
+- **External validation:** Requires a provider, legal adviser or other external source; founder choice alone cannot establish eligibility/compliance.
+- **Blocked:** A hardlock, missing evidence or prerequisite prevents action.
+- **Approved:** Explicit founder decision recorded with date and evidence. Do not use this status without an actual approval.
+
+## 10. Maintenance and audit rule
+
+When an item is decided:
+1. Record the exact choice, date, decision-maker and rationale.
+2. Record rejected alternatives and material consequences.
+3. Update the relevant design, architecture, acceptance and implementation docs.
+4. Update this register and the Master Development Log.
+5. Recheck dependent decisions and tests.
+6. Preserve prior decisions rather than silently overwriting history.
+
+This register is a consolidation of open questions from the architecture, database, screen map, operational, data, AI, social and multi-business records. It does not create new permissions or approve implementation.
