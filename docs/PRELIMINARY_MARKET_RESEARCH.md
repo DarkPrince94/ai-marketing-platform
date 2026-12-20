@@ -1263,3 +1263,54 @@ At pinned TryPost revision `4e5b8d67ee44747e13cd9968136c0b3cd7929b59`:
 - Disconnect is authorised and queue-locked but deletes channel posts/media by design, so remains unsuitable for our client-owned content retention requirements.
 - The reviewed social-account schema has a workspace FK and a unique workspace/platform/provider-identity key, but does not establish a composite FK binding each post's workspace and social-account ownership. GP-053 remains recommended.
 - No live integrations, DB mutation or concurrency/security tests were run. This is static source review, not complete provider audit.
+
+
+## 2026-12-21 — Consolidated preliminary candidate assessment
+
+### Executive conclusion
+
+**TryPost is the strongest technical starting point reviewed so far, but it is not approved for adoption and is not safe to use unchanged for our workflow.** Its workspace model, API/MCP breadth, queueing, analytics, media handling and approval service are substantial reusable foundations. However, the audit found multiple material mismatches with our hard requirements. Treat it as a reference implementation and possible fork candidate, not as a ready-made platform.
+
+### Candidate comparison
+
+| Candidate | Strong points | Material mismatch | Preliminary verdict |
+|---|---|---|---|
+| TryPost | Broad channel support, workspaces, REST/MCP, analytics, queueing, shared approval service, self-hosted source | Approval bypasses, recurring-post bypass, worker lacks immutable approval/version recheck, Mastodon SSRF gap, credential/logging issues, destructive disconnect, tenant DB constraint gap, YouTube final eligibility gap | Best technical reference; substantial hardening required |
+| Postmill | Modern Node stack, org roles, encrypted integration tokens, background workflow | Approval bypasses across multiple write paths and worker; MCP confirmation prompt-only; Node 24 requirement mismatch with current test environment | Not suitable unchanged |
+| Postiz | Broad social-management product, mature workflow stack, strong upstream CI evidence at inspected commit | Heavy infrastructure stack; no universal server-enforced approval gate established; no local runtime audit | No clear advantage under zero-cost/low-ops constraint |
+| Mixpost Lite | Familiar Laravel stack; useful queue/media patterns | Required networks, team workspaces, approvals, API/webhooks/MCP are Pro; Lite lacks tenant/approval foundation | Does not meet requirements |
+
+### TryPost — blockers before any real client use
+
+1. **Approval integrity:** enforce approval for every AI-created post regardless of author role; bind approval to an immutable content/media/destination version; recheck that exact approved version in the final publishing worker and every retry. Recurring occurrences must each require approval or recurrence must remain disabled.
+2. **Provider eligibility:** recheck provider-specific eligibility immediately before every provider API operation, including YouTube active-user/app-access requirements.
+3. **Mastodon SSRF:** route every request to a user-selected instance through guarded per-request DNS/IP validation and pinning; validate redirects or disable them; never forward credentials across untrusted redirects.
+4. **Disconnect and retention:** disconnect/revoke integration credentials without deleting client-owned posts, media or history. Make permanent deletion separate, explicit and auditable.
+5. **Tenant database integrity:** enforce workspace/account ownership with composite database constraints, not application checks alone.
+6. **Credentials and logs:** encrypt Facebook's nested user token and Mastodon's client secret; remove raw provider bodies and exception traces from routine logs; use allowlisted structured logging.
+7. **Scope provenance:** store verified, refused and unknown scopes separately; requested scopes or failed debug lookups are not proof of grants.
+8. **Operational hardening:** verify distributed locks, queue/cache behaviour, backup/restore, key rotation, webhook data exports and deletion/retention policy in runtime tests.
+
+These are not all equally easy fixes. Approval integrity, SSRF and tenant integrity are foundational security work, not cosmetic changes.
+
+### Zero-payment assessment
+
+- TryPost's composer metadata declares **AGPL-3.0-only**. Its README permits self-hosting and commercial use, but network use of a modified version carries AGPL source-availability obligations. Obtain a proper licence review before forking, modifying or incorporating it into a proprietary hosted service.
+- Self-hosting avoids the hosted subscription, not infrastructure costs. Production needs a server, database, persistent storage, backups, monitoring, domain/network availability and maintenance.
+- Social publishing and analytics depend on each provider's developer access, permissions, quotas and policy. X and some other provider capabilities may require paid access or approval. A free codebase does not make provider APIs free.
+- AI generation has a separate model/provider cost unless a genuinely free, locally hosted model and sufficient hardware are available. This has not been validated.
+- Therefore **TryPost cannot currently be declared production-zero-cost**. Under the present hard rule, do not deploy it or connect real accounts until every recurring cost and activation requirement is verified and explicitly approved.
+
+### Recommended direction — preliminary, not yet approved
+
+Do not adopt any candidate unchanged. Preserve TryPost as the leading reference for workflow patterns, but compare the cost and complexity of:
+- a focused custom business/brand research, strategy, calendar, content-generation and client-approval layer; and
+- a separately isolated publishing adapter that only handles approved content and supported official APIs.
+
+This separation may avoid inheriting TryPost's full product surface and destructive defaults. It does **not** eliminate hosting, model or social API costs, nor the need to implement tenant isolation and approval safety correctly.
+
+Before choosing, complete a controlled checkout and local validation of the leading candidate, confirm exact licence text, map the minimum first-client social channels and their current API requirements, and estimate the hardening effort from testable work items. No installation or runtime test has yet been performed by this research.
+
+### Confidence and limitations
+
+This assessment is based on source-level review of pinned snapshots and repository documentation, not a complete security audit. No source was executed; no live provider requests, OAuth connections, database mutation, penetration tests or end-to-end publication were performed. Findings identify code paths and design risks, not proof of exploitation. Estimates of effort and production cost remain open until a supported environment and required channels are confirmed.
