@@ -446,3 +446,30 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** Multi-tenant SaaS, business workspaces, partnerships, agencies and any system where workspace administration is not identical to legal ownership.
 
 **Current example:** The owner-authority clarification in `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md` and the multi-business model in `docs/BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md`. No ownership or permission implementation exists.
+
+
+## GP-070 — Keep provider capability and eligibility platform-specific
+
+**Problem:** A unified content model can create the false impression that every social network supports the same media types, publishing methods, analytics, account types and access rules.
+
+**Practice:** Keep a provider-neutral internal content model but maintain a dated capability/eligibility matrix for each provider and account type. Store source, date checked, scopes, review status, rate limits, media constraints, cost and fallback. Recheck eligibility at the final operation boundary. Use a truthful manual handoff when a capability is missing or blocked.
+
+**When to apply:** Every social network integration, analytics connector and future provider adapter.
+
+**Current reference:** `docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md`. No provider adapter has been implemented.
+
+## GP-071 — Preserve promising tools in a trigger-based candidate register
+
+**Problem:** A useful tool may be rejected prematurely because it is too expensive, complex or unnecessary for the first release, causing the team to rediscover it later.
+
+**Practice:** Record its purpose, benefit, licence/cost/security risks, trigger for reconsideration and current status in `docs/FUTURE_TECHNOLOGY_AND_FEATURE_CANDIDATES.md`. Deferred means not now, not permanently rejected. Do not install or pay for a candidate without separate approval.
+
+**When to apply:** Architecture/tool selection, third-party integrations and feature planning.
+
+## GP-072 — Keep coding-agent access local and least-privileged
+
+**Problem:** Coding agents can inspect files, databases, logs and execute code; unrestricted production access can expose client data or cause consequential changes.
+
+**Practice:** Use tools such as Laravel Boost only in local development with synthetic data. Disable code-execution tools unless specifically needed and approved. Never expose production credentials, real client secrets or unrestricted production database access to an agent. Review generated diffs and tests before accepting changes.
+
+**When to apply:** Claude Code, Codex, IDE agents, MCP development tools and automated code generation.
