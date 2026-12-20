@@ -1428,3 +1428,21 @@ Initial documentation files were created on the default branch and fetched back 
 **Status:** Documentation only. No UI, accessibility fix, automated scan, keyboard test, screen-reader test, usability session or WCAG conformance assessment has been performed. The document is not a certification or legal-compliance claim.
 
 **Accessibility scope clarification:** The 15-item catalogue is a risk-based minimum, not an exhaustive WCAG checklist. Added explicit checks for WCAG 2.2 AA redundant entry (3.3.7), accessible authentication minimum (3.3.8) and pause/stop/hide (2.2.2); clarified that animation from interactions (2.3.3) is AAA and not an AA requirement. Acceptance criteria now include AC-A11Y08 requiring a full applicable WCAG 2.2 AA review before any conformance claim. All remains untested.
+
+
+### 2026-12-21 — deployment and release runbook
+
+**Purpose:** Establish a safe, auditable release process without assuming a hosting provider or inventing executable deployment commands before the environment is approved.
+
+**Created:** `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md` — environment separation, release authority, pre-release checks, migration safety, deployment sequence, smoke tests, rollback/forward-fix, backup/restore, secrets, incident response and release evidence.
+
+**Supporting documents updated:**
+- `docs/OPERATIONAL_SERVICE_OBJECTIVES_AND_INCIDENT_BASELINE.md` — links deployment sequence to hosting/recovery prerequisites.
+- `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md` — links deployment/release controls.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — adds AC-DEP01–AC-DEP08.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — Gap 10 design coverage linked.
+- `docs/GOOD_PRACTICES_REGISTER.md` — GP-077 for reproducible, attributable and recoverable releases.
+
+**Key controls:** Separate local/CI/staging/production; synthetic data below production; immutable reviewed release artifact; pinned dependencies; migration compatibility and pre-change backup; post-deploy smoke tests; no live social/AI action during smoke tests; rollback does not blindly reverse destructive migrations; restore reconciles deletion/holds; no release claim without host confirmation and evidence.
+
+**Status:** Documentation only. No host selected, commands generated, installation, migration, deployment, backup, restore, monitoring, smoke test or rollback exercise performed. Provider-specific instructions await approved stack and host. Zero-payment and founder-approval hardlocks remain in force.
