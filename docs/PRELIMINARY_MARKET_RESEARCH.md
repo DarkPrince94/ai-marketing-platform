@@ -1152,3 +1152,11 @@ Retention settings are a notable mismatch for our intended client-owned workspac
 - YouTube data expiry can purge analytics and imported posts associated with an expired channel.
 
 These policies may be reasonable for TryPost's product, but we should not copy them unchanged. Our platform needs explicit tenant-aware retention, client notice, export and purge controls, and a separate policy for security/approval audit records. See GP-045. Workspace purge also deletes workspace-owned media and cascades data; its full UI authorisation/confirmation and backup lifecycle still need inspection. No cleanup command or destructive operation was executed in this review.
+
+Additional background-workflow findings:
+
+- Google Business reconciliation re-reads post state, only handles PendingReview posts with provider IDs, records remote live/rejected outcomes, and defers transient failures within a bounded review window.
+- RSS fetching uses SafeHttpFetcher with SSRF checks, guarded redirect handling, response-size and deadline bounds.
+- Repurpose processing resolves destination social accounts from the repurpose's workspace and creates posts through the shared post-creation action. Scheduled repurpose posts use the shared approval service and become PendingApproval when approval is required. This is a useful positive example for our own AI/automation-created content.
+- Workspace deletion is policy-authorised in the controller, serialised under an account lock and performed through a transaction-backed purge action. The exact confirmation UX, client export, backup retention and delayed external storage cleanup remain to be reviewed.
+- SafeHttpFetcher disables automatic redirects in guarded requests and revalidates each redirect hop; its guardedRequest pins vetted DNS addresses. This is a strong pattern for URL-fetch features. Mastodon's ordinary direct HTTP requests remain an identified exception.
