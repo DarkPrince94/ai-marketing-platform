@@ -1,9 +1,9 @@
 # Independent Architecture Review Brief for Claude
 
-**Status:** Review brief; no implementation approval.  
+**Status:** Prepared and held pending completion of the full design package; no implementation approval.  
 **Prepared:** 21 December 2026  
 **Repository:** `DarkPrince94/ai-marketing-platform`, branch `main`  
-**Review stage:** Requirements and architecture design, before implementation.
+**Review stage:** Final independent audit after the full requirements, architecture, security, operational and feasibility package is completed. Do not begin the audit until the founder confirms the package is ready.
 
 ## 1. Purpose
 
