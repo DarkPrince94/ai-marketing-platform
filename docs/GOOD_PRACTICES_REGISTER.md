@@ -335,3 +335,14 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** First-client MVP planning, social-provider selection, external publishing-service evaluation and any later migration between providers.
 
 **Current example:** The SJ Academy MVP is scoped for approved content to be handed off for manual publication. Automated Meta integration is deferred until app/business verification, exact permissions, client asset roles and infrastructure constraints are cleared.
+
+
+## GP-060 — Treat AI output as an unverified draft and preserve evidence provenance
+
+**Problem:** Generated or summarised text can blend confirmed business facts, public observations, assumptions and fabricated details. If the platform stores the resulting prose without provenance, later users may mistake an unsupported claim for verified client information.
+
+**Practice:** Store evidence sources with capture dates and identify whether each business claim is client-confirmed, externally observed, hypothesised, recommended or unknown. AI output is draft material, never evidence. Link factual claims to a source or explicit client confirmation; omit unsupported claims or request confirmation. Keep raw measured metrics separate from derived interpretation, and label self-reported results as such.
+
+**When to apply:** Business onboarding, website/social research, competitor analysis, strategy creation, AI-assisted content generation and performance reporting.
+
+**Current example:** The SJ Academy workflow must not invent fees, student numbers, outcomes, testimonials, credentials or other business claims. Public profile observations and client-confirmed information remain distinguishable in the evidence library.
