@@ -291,3 +291,14 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** Before selecting a publishing provider, designing OAuth, estimating launch readiness or promising multi-tenant integrations to clients.
 
 **Current example (checked 21 December 2026):** Meta retired the separate Tech Provider Access Verification process on 9 October 2026. Business Verification and App Review/Advanced Access remain requirements for relevant multi-client permissions. The current Tech Providers documentation page still contains legacy Access Verification wording, so check dated announcements and the live App Dashboard rather than relying on stale documentation. Owner/app-role testing is not evidence of multi-client readiness.
+
+
+## GP-056 — Distinguish free prototypes from dependable production infrastructure
+
+**Problem:** A provider may advertise a free web service while sleeping on idle, losing local files, expiring databases, excluding background workers, imposing short queue retention, requiring a payment card, or charging when quotas are exceeded. Those constraints can silently break scheduled publishing and client data retention.
+
+**Practice:** Map every runtime component (web, database, cache/queue, workers, scheduler, realtime, media, backups, monitoring) to a documented free allowance. Record sleep/reclamation, persistence, backup/restore, card/billing requirements, quota exhaustion behavior, region capacity and SLA. Classify each option as development/demo, pilot, or production; never label it production-ready solely because its starting price is $0. Test backup restoration and job recovery before connecting real client accounts.
+
+**When to apply:** Before choosing hosting, deploying any background-job product, promising scheduled publishing, or accepting client data.
+
+**Current example:** Render Free sleeps and has expiring Postgres/no free workers; Supabase Free pauses after inactivity; Oracle Always Free can run a conventional VM stack but requires card verification and may reclaim idle instances; Cloudflare's free serverless components require a custom architecture rather than running TryPost unchanged.
