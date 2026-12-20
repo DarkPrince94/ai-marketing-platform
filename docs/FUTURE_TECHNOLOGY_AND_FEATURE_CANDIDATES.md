@@ -97,3 +97,14 @@ Before adopting any candidate:
 ## 6. Status
 
 This register deliberately keeps valuable options available for later evaluation. No candidate is installed, connected, paid for or authorised by this document.
+
+
+## AI gateway and provider research update — 21 December 2026
+
+The AI provider register and policy are maintained in `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`. Preserve these candidates without authorising use:
+- **Local Ollama + individually licensed open-weight models:** first technical feasibility candidate because local inference can avoid sending prompts to a hosted provider; inspect hardware, model licence, performance and endpoint security before any install/download.
+- **GroqCloud:** candidate for C0/synthetic benchmarking only; default inference retention is limited, but reliability/abuse logs may retain content up to 30 days and retained customer data location is documented as US. Free quotas are limited; production is not guaranteed.
+- **Gemini API unpaid tier:** blocked for confidential client content because Google's terms permit prompts/responses to be used to improve products and may allow human review. C0/synthetic use only after current terms, region and founder checks.
+- **OpenAI API / Anthropic API:** preserve as quality candidates if future budget is approved; API usage is separately billed and documented retention conditions apply.
+
+All future candidates must pass the same platform-owned input and output gateway. The gateway does not cure an unsuitable provider contract or data transfer. AI SDKs, embeddings, image/video generation and agents remain deferred. No account, key, download, installation, API call, data transfer or provider approval occurred.
