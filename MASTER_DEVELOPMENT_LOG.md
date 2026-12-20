@@ -1253,3 +1253,24 @@ Initial documentation files were created on the default branch and fetched back 
 - Cross-document assessment: existing modular-monolith, tenant isolation, multi-workspace membership, authority separation, immutable approval, provenance, audit and manual-handoff design remain compatible. Stack-related version/tooling details have been clarified. Hosting, object storage, AI provider, legal entity/provider access and external account integrations remain open gates.
 - **Evidence limitations:** official documentation and source-level policy checks only; no API credentials, live provider calls, developer app, code, runtime tests, account connection or production validation. Pricing/free-tier terms and permissions can change and must be rechecked before activation.
 - **Approval status:** preferred stack is a recommendation only, pending founder approval and the planned single consolidated Claude audit. No installation, Mac modification, payment, billing activation or deployment was performed.
+
+
+### 2026-12-21 — action-level permission catalogue
+
+**Purpose:** Close the traceability gap for explicit sensitive actions and translate the be.eaze.ness hierarchy/partnership model into testable, workspace-scoped permission rules.
+
+**Created:** `docs/ACTION_LEVEL_PERMISSION_CATALOGUE.md`.
+
+**Coverage recorded:**
+- Workspace lifecycle and membership actions.
+- Permission grants, revocation, delegation, hierarchy, partner status and read visibility as separate concepts.
+- Business facts, research, brand, strategy, calendar, content and exact-version approvals.
+- Manual handoff, publication status, future integrations, publishing and analytics.
+- Export/download, closure/deletion, exceptional support and audit.
+- Initial MVP bundles, mandatory policy decision sequence, revocation lifecycle, founder decisions and implementation/test obligations.
+
+**Policy safeguards:** Active partner status grants no action by itself; silent partners remain read-only; no onward delegation is recommended for MVP; platform administration does not imply client-content access; approvals bind to immutable version/hash; delayed work rechecks current authority; handoff is not proof of publication.
+
+**Traceability:** Updated `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` to mark the action-catalogue documentation gap as addressed while retaining founder approval and implementation as pending.
+
+**Status:** Documentation created and pushed to `main`; no permission engine, UI, database changes, tests, integrations or runtime behaviour were implemented. Founder decisions remain open as listed in the catalogue.
