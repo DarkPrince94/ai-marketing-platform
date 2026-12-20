@@ -40,7 +40,7 @@ This document also corrects an earlier omission: multi-business identity, busine
 | Analytics & Reporting | Provider/manual performance observations, metric definitions, reports and provenance | Changing published content or fabricating results |
 | Notifications | Notification preferences, delivery intents, delivery status and deduplication | Authority decisions or source business records |
 | Audit & Data Lifecycle | Audit events, export/closure/deletion workflows, retention and recovery evidence | Owning every module's business rules |
-| Consolidated Dashboard | Permission-filtered cross-workspace summaries, totals, notifications and navigation | Authoritative business records or bypassing workspace policy |
+| Consolidated Dashboard | Permission-filtered cross-workspace summaries, totals and navigation; renders authorised notification summaries supplied by Notifications | Authoritative business records, notification delivery or bypassing workspace policy |
 | Platform Operations | Platform health, platform-level administration, abuse/security operations | Automatic access to client content or workspace authority |
 
 These are logical boundaries. Some may be implemented as folders/services within the same application; do not turn each row into a separate service or database.
