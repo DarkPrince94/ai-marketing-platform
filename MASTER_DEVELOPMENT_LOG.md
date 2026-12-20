@@ -1226,3 +1226,13 @@ Initial documentation files were created on the default branch and fetched back 
 - The brief lists the authoritative project documents, founder hardlocks, multi-business/partnership constraints, review areas, evidence standards, severity categories and required report structure.
 - Explicitly instructs Claude not to implement, modify repository files, connect accounts, deploy, spend money or silently resolve open founder decisions.
 - **Status:** review brief saved; Claude review not yet performed. All architecture remains proposed and awaits founder/independent review.
+
+## 21 December 2026 — Requirements traceability baseline created
+
+- Created `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` to map 68 requirement IDs across product workflow, multi-workspace and partnership rules, approvals and AI trust, zero-cost/platform/client constraints, and security/privacy/reliability.
+- Each requirement records its current design coverage, first-MVP coverage and remaining control status. The document explicitly distinguishes covered design, partial coverage, deferred scope, open founder decisions and external research gates.
+- Added a consolidated list of 12 remaining design-control gaps, including action-level permissions, approval invalidation, state-transition tables, threat-to-control-to-test mapping, operational objectives, data classification/retention, AI/provider gates, social-provider readiness, accessibility acceptance, deployment runbook, founder decision register and evidence freshness.
+- Added first-MVP and later multi-workspace/social-automation release gates.
+- Fetched the newly created GitHub file and verified its content and key sections. This is a documentation baseline, not proof that requirements have been implemented or tested.
+- The independent Claude review is intentionally held until the remaining design, research and preparation work is completed, following the founder's sequencing decision.
+- **Status:** traceability matrix committed and content-verified; design remains proposed. No code, local machine, database, accounts, integrations, payment or deployment changed.
