@@ -10,6 +10,16 @@ This document defines observable outcomes that must be true before the first-cli
 
 The first-client MVP supports one isolated workspace for The SJ Academy, with a foundation that can support additional workspaces without redesigning tenant boundaries.
 
+### Release phasing rule
+
+The complete product vision is larger than the first release. Acceptance criteria elsewhere in this file may describe later phases; an ID existing here does **not** automatically make it an MVP launch requirement. The phase assigned below is authoritative until the founder changes it.
+
+- **First-client MVP:** one workspace, confirmed business knowledge, manually researched market/competitors, strategy and calendar, content drafts, exact-version review/approval, manual publishing handoff, basic sourced reporting, and a simple visible daily product allowance.
+- **Next phases:** richer performance analytics, evidence-led optimisation recommendations, automated quota/provider-limit discovery, and opt-in competitor alerts after public-source and platform capability checks.
+- **Later / separately authorised:** paid advertising execution and automated social publishing. These require separate founder approval, provider eligibility and any required budget/cost gate.
+
+The first MVP does not need AI automation to prove the workflow. Manual research and operator-authored content must remain usable.
+
 Included:
 - Platform owner creates a workspace and invites its client owner.
 - Client supplies and confirms business information.
@@ -27,7 +37,7 @@ Excluded:
 - Automatic retries, recurring publishing and autonomous agents.
 - Paid AI/model inference or any service requiring payment/billing activation.
 - Billing, subscriptions, public API/MCP, webhooks and complex role builder.
-- Advanced analytics or unsupported attribution.
+- Advanced analytics or unsupported attribution.\n- Automated competitor monitoring/alerts, automated optimisation and paid advertising execution. Manual competitor research and basic metric recording remain in scope.\n
 
 ## 2. Acceptance criteria by journey
 
@@ -464,36 +474,43 @@ See `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md`. These are proposed controls; no de
 
 
 
-### Performance marketing, optimisation and competitor intelligence — proposed criteria
+### Performance marketing, optimisation and competitor intelligence — phased criteria
 
-**AC-PM01 — Complete marketing cycle is represented**
-- Business learning, research, strategy, calendar, content, exact-version approval, scheduled/manual publication, performance reporting and future recommendations are connected as one traceable workflow.
-- Calendar approval never substitutes for individual post approval. Final execution rechecks the exact approved version and authority.
+These criteria preserve the complete product direction. Their phase labels prevent later capabilities from silently expanding the first release.
 
-**AC-PM02 — Daily post allowance is transparent**
-- Client sees daily allowance, used/remaining count, scheduled reservations, timezone and per-platform breakdown.
+**AC-PM01 — Complete marketing cycle is represented (MVP foundation; later automation deferred)**
+- The MVP connects business learning, manual research, strategy, calendar, content, exact-version approval, manual handoff and basic sourced reporting as one traceable workflow.
+- Later phases may add automated measurement and optimisation. Calendar approval never substitutes for individual post approval; any execution rechecks the exact approved version and authority.
+
+**AC-PM02 — Daily post allowance is transparent (MVP: simple product allowance)**
+- MVP client sees a configured daily product allowance, used/remaining count and scheduled reservations where applicable.
 - Posters, static images, carousels and videos follow documented counting rules; cross-posts to separate destinations count separately.
-- Product quota, platform/account limit and media/AI/storage processing limit are shown separately. Reaching a product limit blocks or defers work clearly; no hidden overage or paid fallback occurs.
+- Do not set a numeric allowance until the actual operating capacity is validated. In the manual-publishing MVP, do not imply that the product knows live platform/account quotas.
+- Later phases may add separate verified platform/account limits and processing/storage/AI quotas, with source and revalidation date. No hidden overage or paid fallback.
 
-**AC-PM03 — Performance metrics have provenance**
-- Every displayed metric includes source, definition, period, capture time and provider/client/calculated status.
-- Organic and paid performance are separated. Missing data is labelled unavailable; unlike platform definitions are not silently combined.
+**AC-PM03 — Performance metrics have provenance (MVP: basic/manual records)**
+- MVP records only metrics actually supplied by a reliable public source or the client/operator; each includes source, definition where known, period, capture time and provider/client/calculated status.
+- Missing data is labelled unavailable. Organic and paid metrics are not combined or compared as though definitions match.
+- Connected-account analytics and advanced attribution are deferred until provider eligibility and data access are verified.
 
-**AC-PM04 — Optimisation is evidence-led and human-controlled**
+**AC-PM04 — Optimisation is evidence-led and human-controlled (next phase)**
 - Recommendations about format, topics, posting time, keywords, local SEO, creative and calls to action explain evidence, sample/window and uncertainty.
 - Recommendations do not silently alter approved content or live schedules. Any material edit creates a new version and requires approval.
+- MVP may record observations and operator notes; it does not require an automated learning/optimisation engine.
 
-**AC-PM05 — Paid activity has a separate approval and budget gate**
+**AC-PM05 — Paid activity has a separate approval and budget gate (later; not MVP)**
 - No ad account connection, paid campaign, boost, spend, bid or budget change occurs without explicit authority and a defined budget cap.
-- Organic workflows remain usable without paid advertising.
+- Organic workflows remain usable without paid advertising. This criterion does not authorise any paid activity.
 
-**AC-PM06 — Competitor monitoring is opt-in and locally relevant**
-- Owner can enable/disable monitoring, configure service/category and geographic radius, add/exclude competitors and mute alert types.
-- Alerts require both relevant service/category overlap and geographic relevance; unrelated trades are excluded.
-- Alerts link to permitted public evidence, show capture time and uncertainty, and never trigger automatic engagement or copying.
+**AC-PM06 — Competitor monitoring is opt-in and locally relevant (later; manual research in MVP)**
+- MVP supports operator-recorded, dated manual competitor research with source, relevance and confidence.
+- A later monitoring feature must let the owner enable/disable monitoring, configure service/category and geographic radius, add/exclude competitors and mute alert types.
+- Automated alerts require both relevant service/category overlap and geographic relevance; they must link to permitted public evidence, show capture time and uncertainty, and never trigger automatic engagement or copying.
+- Do not promise automated monitoring until reliable, permitted source access is verified.
 
-**AC-PM07 — Business learning and competitor data remain private**
-- Business-specific learning, performance, watchlists, notes and alerts are workspace-isolated and cannot be exposed to another client.
+**AC-PM07 — Business learning and competitor data remain private (MVP foundation; feature-specific tests by phase)**
+- Business facts, evidence, drafts and research are workspace-isolated in the MVP.
+- Later performance history, watchlists, notes and alerts must remain workspace-isolated and cannot be exposed to another client.
 - No private account/group access or prohibited scraping/circumvention is used.
 
-See `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md`. These are proposed criteria; no implementation or runtime tests have been performed.
+See `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` for the complete product requirements. These are proposed criteria; no implementation or runtime tests have been performed.
