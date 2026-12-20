@@ -1145,3 +1145,18 @@ Initial documentation files were created on the default branch and fetched back 
 - Added GP-064 on separating identity, tenant authorisation and data protection controls.
 - **No security control has been implemented or tested.** Authentication provider, framework, database, MFA policy, key-management system, hosting/network topology, monitoring and legal/privacy terms remain undecided. No credentials, social accounts, payment details or paid services were used.
 - Research references: OWASP ASVS 5.0.0 (stable), OWASP Authentication/Password Storage/Session Management/CSRF/XSS/SQL Injection/TLS/Cryptographic Storage guidance, and NIST SP 800-63B-4 (published July 2025). Source links are recorded in the security architecture document.
+
+
+### 2026-12-21 — Proposed technical architecture documented
+
+- Created `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md` as a proposed design, not an approved implementation plan.
+- Compared modular monolith, Laravel + Livewire, separate Laravel API + Next.js, Django + React and Cloudflare-first serverless architecture.
+- Leading recommendation: modular monolith; Laravel 13 backend; React 19 + TypeScript + Inertia 3 frontend; PostgreSQL; database-backed queue for local/small MVP workload; private local media storage in development; separate worker process using the same codebase.
+- Documented why microservices, Kubernetes, Redis, Elasticsearch, vector DB, public API/MCP, automated publishing and AI providers are deferred until justified.
+- Added conceptual modules for identity, workspace/access, business knowledge, evidence/research, brand assets, strategy/campaigns, calendar, content/versioning, review/approval, handoff, reporting, integrations and audit/data lifecycle.
+- Reaffirmed approval service and tenant controls as shared application boundaries; provider adapters must not make approval decisions.
+- PostgreSQL RLS is proposed only as defence in depth: official docs note table owners and BYPASSRLS roles can bypass row security. Application checks and constraints remain mandatory.
+- Current version research: Laravel 13 official docs state PHP >= 8.3 and support policy of 18 months bug fixes / 2 years security fixes; official React starter kit uses React 19, TypeScript, Tailwind and Inertia; PostgreSQL 19 was released in Nov 2026, so PostgreSQL 18 is the provisional mature-version preference pending compatibility verification; Next.js self-hosting adds separate runtime/cache/reverse-proxy considerations.
+- Added GP-065 on avoiding premature distributed services.
+- **No stack approved. No software installed, code written, environment changed, database created, account connected, cloud resource deployed or payment made.** Founder/team frontend familiarity, existing Mac tool versions, Docker/native setup, exact PostgreSQL version, hosting and storage remain open.
+- Research sources: Laravel official docs https://laravel.com/php/docs; Laravel starter kits https://laravel.com/php/docs/starter-kits; Laravel releases https://laravel.com/php/docs/releases; PostgreSQL row security https://www.postgresql.org/docs/current/ddl-rowsecurity.html; Next.js self-hosting https://nextjs.org/docs/app/guides/self-hosting; Next.js support policy https://nextjs.org/support-policy.
