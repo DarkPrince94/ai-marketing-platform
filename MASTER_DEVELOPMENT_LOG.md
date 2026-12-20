@@ -1086,3 +1086,17 @@ Initial documentation files were created on the default branch and fetched back 
 - Added proposed first-release roles/permissions and rules for evidence provenance, AI draft status, reporting labels, failure handling and export/deletion considerations.
 - Kept framework, database, hosting, identity, AI inference, Meta integration and detailed retention undecided.
 - No code, schema, migrations, tests, installation, account connection, deployment or payment activity occurred. User approval of domain boundaries and MVP behaviour is still required before implementation.
+
+
+
+### 2026-12-21 — Screen map and role-based user journeys documented
+
+- Created `docs/SCREEN_MAP_AND_USER_JOURNEYS.md` as a proposed, non-implemented UX design for the first-client MVP.
+- Separated platform owner/admin, marketing operator and client experiences, with role-specific navigation and screen inventories.
+- Mapped the minimum first-release screens for workspace creation/access, business onboarding, evidence-backed research, brand library, strategy, calendar, content editing/revisions, client review, per-post approval, manual publishing handoff, confirmation and basic reporting.
+- Documented eight end-to-end journeys: create workspace; client onboarding; research and strategy; calendar planning/review; post drafting and approval; manual publishing handoff; client reporting; and client team membership changes.
+- Specified critical UI behaviours: visible active workspace; tenant-scoped search/media/notifications/exports; explicit, version-bound approvals; separate strategy/calendar/post decisions; accurate distinction between handed-off, client-reported and publicly verified publication; no implied automated publishing.
+- Added responsive and accessibility requirements, including mobile-first client post review, agenda/list alternative to calendar drag-and-drop, keyboard access, focus visibility, scalable text and non-colour-only statuses.
+- Kept first MVP deliberately narrow: no automated OAuth/publishing, recurring posts, public API/MCP, webhooks, autonomous publishing, billing, complex roles, advanced analytics or native mobile app.
+- Recorded five open decisions: who can approve posts; who may confirm publication; report export; first-release language; and invitation/notification delivery. Proposed safe defaults are stated in the design document.
+- **No UI or code was implemented.** No framework, database, hosting, notification provider or language scope was selected. No client/social account was connected and no payment details used.
