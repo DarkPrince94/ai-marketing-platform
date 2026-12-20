@@ -165,7 +165,7 @@ Excluded:
 - Revoked authority, withdrawn approval, changed destination or material snapshot mismatch blocks handoff.
 - Handoff requests are idempotent and create attributable audit evidence.
 
-### G. Reporting
+### G. Workflow transitions and concurrency\n\n**AC-WF01 — Only legal state transitions are accepted**\n- Strategy, calendar, content-version and manual-handoff commands follow the documented transition tables.\n- Invalid transitions are rejected without partial writes.\n- Each accepted transition records actor, workspace, from/to state, time and outcome.\n\n**AC-WF02 — Concurrent changes cannot bypass review**\n- A stale revision cannot overwrite a newer version or approve content different from the review candidate.\n- A withdrawn approval, revoked permission or suspended workspace blocks subsequent handoff.\n- Duplicate transition/handoff commands are idempotent.\n\n**AC-WF03 — Workflow approvals remain separate**\n- Strategy approval does not approve a calendar or post.\n- Calendar approval does not approve a post.\n- A post handoff references one exact approved content version/hash.\n\n### H. Reporting
 
 **AC-R01 — Reports separate four kinds of information**
 - Workflow counts (drafts, approvals, revisions and handoffs).
