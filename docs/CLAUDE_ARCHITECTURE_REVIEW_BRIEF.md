@@ -9,7 +9,7 @@
 
 Perform an independent, critical review of the current AI Marketing Platform product and architecture documents. The goal is to identify material omissions, contradictions, security/privacy weaknesses, unnecessary complexity and decisions that could cause expensive rework later.
 
-This is a review assignment, not an instruction to implement, refactor, install dependencies, connect accounts, deploy, create paid resources or modify the repository.
+This brief defines two separate stages: (1) a read-only independent design audit and (2) a later, founder-authorised development assignment. Stage 1 is the only currently permitted stage. Stage 2 is not authorised by this document and must not begin until the founder explicitly approves implementation.
 
 ## 2. Review rules
 
@@ -30,7 +30,7 @@ This is a review assignment, not an instruction to implement, refactor, install 
 
 ## 3. Core product constraints
 
-- Standalone multi-client AI Marketing Platform, initially for The SJ Academy.
+- Standalone multi-client AI Marketing Platform, initially for The SJ Academy. This is the complete product scope for this assignment.
 - Each business has an isolated workspace; users may belong to multiple workspaces.
 - Business-specific memberships, roles, partnership status, visibility and permissions.
 - A permission-aware consolidated dashboard may summarise multiple authorised businesses but must not leak restricted data through totals, counts, trends, notifications, search or exports.
@@ -267,3 +267,61 @@ Also review the current versions of `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `do
 - Verify AC-PM01–AC-PM07 and identify missing acceptance tests or model/schema/permission implications.
 
 **Additional source:** `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md`. The audit must include this scope in the same single whole-package review; it does not authorise implementation or paid/provider activation.
+
+
+## R. Exact product boundary — what is and is not in scope
+
+Claude is working on the **standalone AI Marketing Platform only**. It is the social media and marketing product within the wider be.eaze.ness vision; it is not an assignment to design or build the entire be.eaze.ness ecosystem.
+
+The multi-business and partnership model document is included only because some of its ideas affect this product's workspace structure, user memberships, hierarchy, delegated authority, visibility and per-business permissions. Use those relevant concepts where they help the marketing platform.
+
+**Out of scope:** building the wider be.eaze.ness ecosystem, unrelated business modules, general finance/accounting, ownership or profit-share administration, and other products. Do not expand this platform into those areas. If an integration boundary is relevant, define only the minimum interface needed and record wider functionality as out of scope.
+
+Keep all marketing capabilities in scope: business learning, market and local competitor research, strategy, content planning, creation, review/approval, publishing handoff, performance measurement, performance marketing design, optimisation, daily quotas and owner alerts. Paid advertising execution remains separately gated by explicit authority and budget approval.
+
+## S. Two-stage Claude responsibility and permission boundary
+
+### Stage 1 — one consolidated design audit (currently permitted only after founder says start)
+
+- Read the supplied complete project ZIP and this brief. Review the full relevant document package together, not just selected files.
+- If a GitHub repository is available to you, use it as a supplementary source. **Do not assume repository file-content access works.** The founder may provide the project as one or more ZIP uploads because Claude cannot reliably access the repository's file contents.
+- Treat the uploaded ZIP as the review source of truth for that audit run. Check its folder structure and identify missing, duplicate, unreadable or apparently outdated files before drawing conclusions.
+- Compare the ZIP's contents with the document inventory in this brief. List any missing files or version/date conflicts. Do not silently fill gaps from guesses.
+- Perform the complete review areas A–R and return one consolidated report using the required output format above.
+- Do not edit files, commit, create pull requests, write code, install packages, connect services or perform implementation during Stage 1.
+- If the package is incomplete, report exactly what is missing and pause conclusions that depend on it.
+
+### Stage 2 — development and verification (NOT authorised yet)
+
+Only after the founder has reviewed the audit, approved the reconciled design and explicitly instructed Claude to begin implementation may Claude act as a coding agent.
+
+When Stage 2 is authorised, Claude must:
+
+1. Work only within the standalone AI Marketing Platform scope defined in section R.
+2. Use the founder-approved design, stack and decisions. Never convert a recommendation into approval.
+3. Start with a short implementation plan, identify dependencies and risks, and build in small, reviewable modules. Do not perform broad refactors without a specific reason and approval.
+4. Implement the approved requirements, database constraints, permission checks, tenant isolation, exact-version approval gates, audit records and failure handling—not just the visible screens.
+5. Add and run appropriate automated tests as each module is built. Include unit, feature/integration, permission, cross-tenant isolation, workflow/state-transition, approval invalidation, queue/retry/idempotency and security tests where relevant. Add accessibility and recovery tests where applicable.
+6. Run the project's formatting/lint, static analysis, build and test commands where configured. Do not claim a check passed unless it was actually run and its result was inspected.
+7. Inspect the final diff for accidental scope changes, secrets, unsafe defaults, missing tests and unrelated edits. Report changed files, commands run, results, failures and remaining risks.
+8. Do not add paid services, paid API calls, billing, card details, paid overages, new external accounts, OAuth connections, social credentials, provider apps, real publishing, ad spend, deployment or changes to the founder's Mac without the specific prior approval required by the project hardlocks.
+9. Do not use real client/student confidential data in tests or external AI providers. Use synthetic fixtures unless separately authorised and protected.
+10. If blocked by missing access, credentials, provider eligibility, cost, infrastructure or a founder decision, stop at that boundary and explain the blocker. Do not bypass it.
+
+Claude may **recommend** a change during Stage 1. Claude may **implement** only during Stage 2 after explicit founder approval. Approval to audit is not approval to code; approval to code is not approval to connect accounts, spend money, publish or deploy.
+
+## T. ZIP handover instructions for the founder and Claude
+
+The founder may download the repository ZIP from GitHub and upload it directly into Claude. This is the expected handover path when Claude cannot read repository file contents.
+
+For a reliable audit:
+
+- Download the ZIP from the intended branch (`main`) after the latest documentation changes have been pushed.
+- Upload the ZIP together with this brief. If Claude's upload limits require multiple ZIPs, keep the original folder paths and include a simple file inventory; do not rename files in a way that hides their paths.
+- Tell Claude the branch and download date, and whether the ZIP is the complete repository or only the documentation package.
+- Claude must inspect the ZIP contents and confirm which files it can actually read before starting the audit.
+- Claude must not claim to have reviewed files that are absent, unreadable or not included in the upload.
+- If the founder later uploads a newer ZIP, Claude must identify it as the newer source and avoid mixing versions without clearly reporting the difference.
+- Do not include secrets, API keys, passwords, access tokens, private client records or student personal data in the ZIP. Remove any such material before upload.
+
+**Founder handover note:** Upload the latest repository ZIP and this brief to Claude. Ask it to confirm the ZIP inventory and readability first. The consolidated audit itself still starts only when you explicitly tell Claude that the package is ready and to begin Stage 1.
