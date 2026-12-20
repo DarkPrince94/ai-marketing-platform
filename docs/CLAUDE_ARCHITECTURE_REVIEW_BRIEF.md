@@ -201,7 +201,7 @@ The 12 documentation gaps have now been addressed at the design/traceability lev
 8. `docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md` — provider-specific API eligibility, scopes, access tiers, quotas and fallbacks.
 9. `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md` — proposed WCAG 2.2 AA target and task-based acceptance.
 10. `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md` — release, migration, backup/restore, rollback and evidence process.
-11. `docs/FOUNDER_DECISION_REGISTER.md` — consolidated 36-item founder decision backlog.
+11. `docs/FOUNDER_DECISION_REGISTER.md` — consolidated 43-item founder decision backlog (FDR-001–FDR-043).
 12. `docs/EVIDENCE_FRESHNESS_AND_REVALIDATION_REGISTER.md` — evidence status and revalidation policy.
 
 Also review the current versions of `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md`, `docs/GOOD_PRACTICES_REGISTER.md`, `docs/ARCHITECTURE_CONSISTENCY_AUDIT.md`, and `MASTER_DEVELOPMENT_LOG.md`. The consistency audit contains a second-pass summary and explicit unresolved issues.
