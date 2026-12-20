@@ -1274,3 +1274,20 @@ Initial documentation files were created on the default branch and fetched back 
 **Traceability:** Updated `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` to mark the action-catalogue documentation gap as addressed while retaining founder approval and implementation as pending.
 
 **Status:** Documentation created and pushed to `main`; no permission engine, UI, database changes, tests, integrations or runtime behaviour were implemented. Founder decisions remain open as listed in the catalogue.
+
+
+### 2026-12-21 — approval invalidation and final-gate rules
+
+**Purpose:** Make the existing immutable-version/hash approval concept precise enough to implement and test safely.
+
+**Created:** `docs/APPROVAL_INVALIDATION_AND_FINAL_GATE_RULES.md`.
+
+**Supporting documents updated:**
+- `docs/DOMAIN_MODEL_AND_WORKFLOW.md` — material snapshot scope and final checks.
+- `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md` — snapshot schema version, immutable decision history and current-effective-decision checks.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — material-field, concurrency, withdrawal, stale-job and final-handoff acceptance criteria.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — marks the design gap addressed while keeping implementation and founder approval pending.
+
+**Key rules:** Audience-facing content and material delivery context are snapshot-bound; material changes require a new version and approval; internal-only metadata does not; connection/provider eligibility can block execution without necessarily altering the content approval; all delayed work rechecks current authority and exact approval; uncertain provider outcomes require reconciliation.
+
+**Status:** Documentation only. No code, schema, tests, provider connections or runtime publishing were implemented.
