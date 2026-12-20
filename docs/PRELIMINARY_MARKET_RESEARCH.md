@@ -1139,3 +1139,16 @@ A YouTube publisher catch block logs exception messages and a full stack trace. 
 - **Google grant revocation:** The encrypted queued revocation job waits while a pending connection may use the grant and skips revocation while another eligible channel still uses it. This is a useful pattern for shared provider grants. Its destination is configuration-derived, not a workspace-supplied URL; no SSRF issue was identified in this path.
 
 - **Queued token-refresh race:** The scheduled token-refresh command checks YouTube eligibility before dispatch, but the queued `RefreshSocialToken` job and `ConnectionVerifier::refreshToken()` do not repeat the check before the provider request. A change in app access between dispatch and execution can therefore leave a stale job able to refresh the token. The eligibility rule must be checked from fresh persisted state inside the job/service at point of use, alongside the publishing and post-publication job checks.
+
+### 2026-12-20 — scheduler and retention follow-up
+
+The pinned TryPost scheduler includes broad operational coverage: publishing, connection checks, token refresh, stuck-post recovery, Google Business reconciliation, TikTok ID resolution, repurpose/RSS polling, analytics, temporary-file cleanup and provider-specific data expiry. Most scheduled entries use overlap prevention and single-server execution. The due-post dispatcher atomically claims scheduled posts before queue dispatch, and rate-limit retries are claimed by clearing their retry timestamp. These are useful patterns, subject to deployment cache/lock configuration and runtime tests.
+
+Retention settings are a notable mismatch for our intended client-owned workspace model:
+
+- Unused temporary uploads default to 24 hours; publisher crops default to seven days; abandoned chunk files follow upload retention.
+- Published post history and associated media are deleted daily after a global environment-level retention, default 730 days. It is configurable for the whole installation, not per client/workspace. A dry-run exists, and invalid/zero values are rejected.
+- Webhook delivery logs older than seven days are deleted.
+- YouTube data expiry can purge analytics and imported posts associated with an expired channel.
+
+These policies may be reasonable for TryPost's product, but we should not copy them unchanged. Our platform needs explicit tenant-aware retention, client notice, export and purge controls, and a separate policy for security/approval audit records. See GP-045. Workspace purge also deletes workspace-owned media and cascades data; its full UI authorisation/confirmation and backup lifecycle still need inspection. No cleanup command or destructive operation was executed in this review.
