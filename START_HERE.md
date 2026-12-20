@@ -54,9 +54,9 @@ Run the proposed manual SJ Academy workflow pilot in `docs/SJ_ACADEMY_MANUAL_MAR
 - No private client/student data in ZIP handovers or external AI tools.
 - Tenant isolation and access controls are mandatory even in a one-client first release.
 
-## 6. What still needs improvement in the project process
+## 6. Documentation quality checks
 
-Before implementation, add a small automated documentation-quality check for duplicate IDs, broken internal file references and inconsistent numbering. It should report findings without automatically rewriting documents. This is a documentation-maintenance task, not application code, and has not been implemented.
+The proposed checker scope is documented in `docs/DOCUMENTATION_MAINTENANCE_CHECKS.md`. It should catch duplicate IDs, broken internal references, numbering issues and missing review-inventory files. It must report rather than automatically rewrite documents. No checker script has been implemented or run.
 
 ## 7. Claude handover
 
