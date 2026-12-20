@@ -1342,3 +1342,14 @@ Meta's App Review documentation says unapproved permissions are restricted to ap
 ### Preliminary conclusion
 
 Meta is a plausible first publishing integration, but **multi-client onboarding is gated by Meta's Tech Provider verification and Advanced Access process**. This is a product launch dependency, not merely a coding task. It is not yet verified that our business meets Meta's Tech Provider eligibility requirements or that requested permissions would be approved. No app has been created, no permission requested, and no account connected.
+
+
+### TryPost Meta integration cross-check (pinned source revision)
+
+A targeted review of the pinned TryPost source at `4e5b8d67ee44747e13cd9968136c0b3cd7929b59` confirms it implements two Instagram connection routes:
+- Direct Instagram Login using a dedicated Instagram Socialite provider, `graph.instagram.com` endpoints and scopes `instagram_business_basic` + `instagram_business_content_publish`.
+- Instagram via Facebook Login, which discovers eligible professional Instagram accounts through Pages and stores the Page access token for publishing.
+
+Its Facebook Page connection separately enumerates managed Pages and stores the Page access token. This is a useful implementation reference for both login patterns. The direct Instagram provider's scope spelling `instagram_business_content_publish` is also explicitly present in Meta's official Tech Providers permission list; use that exact current permission spelling rather than the inconsistent older changelog wording noted above.
+
+**Remaining caveats:** TryPost's Facebook controller stores an additional Facebook user token in ordinary metadata, and the Instagram/Facebook OAuth exception handlers log exception messages and stack traces. These are already tracked as credential/logging blockers. Source inspection does not prove that a real account can connect under our future app's access level; Meta Tech Provider verification and Advanced Access remain separate launch gates. No live OAuth flow was run.
