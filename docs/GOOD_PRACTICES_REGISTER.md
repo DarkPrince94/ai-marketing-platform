@@ -475,7 +475,7 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** Claude Code, Codex, IDE agents, MCP development tools and automated code generation.
 
 
-## GP-070 — Data classification must drive access, retention and disposal
+## GP-080 — Data classification must drive access, retention and disposal
 
 **Principle:** Assign controlled sensitivity classes to data and enforce handling consistently across application access, exports, logs, backups, third-party processing and deletion. Classification is not merely a label.
 
