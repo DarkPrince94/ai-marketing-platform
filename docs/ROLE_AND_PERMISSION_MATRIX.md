@@ -137,3 +137,23 @@ Recommended initial configuration:
 - Confirm whether workspace suspension should allow client export access while blocking other activity.
 
 **Implementation status:** Proposed only. No roles, permission checks, screens, policies or tests have been implemented.
+
+## 8. Multi-business and partnership compatibility correction
+
+This section supplements the earlier first-release matrix. It prevents the initial safe defaults from being mistaken for a permanent single-owner or global-role architecture.
+
+- A user may belong to multiple workspaces. Membership, role, partner status, visibility, delegated authority and approval rights are evaluated separately for each workspace.
+- The same person may have different relationships in different businesses. No permission is inherited from another workspace.
+- “Client owner” in the earlier matrix describes the proposed initial workspace authority/default approver, not a final statement that every business has exactly one legal owner. Multiple formally recognised co-owners and their governance remain open.
+- The business owner has ultimate authority under the recovered be.eaze.ness model. The owner creates membership and approves role/permission grants; delegated managers may act only within explicit owner-approved authority.
+- Active partner is a status, not a permission bundle. A partner may perform only actions explicitly granted for that workspace.
+- Silent partner is read-only with owner-like viewing breadth within the authorised workspace, subject to explicitly confidential/restricted information. Silent status never implies edit, approval, publish or administration rights.
+- Hierarchy/reporting line, partnership status, read visibility, action permission and approval authority are separate. A title or dashboard visibility does not grant an action.
+- Subordinates may see authorised superiors' names/designations, but not private personnel details. Salary and employment details require explicit owner-authorised visibility.
+- Owner-controlled partner visibility does not erase membership or audit history. Removing visibility from a chart is not the same as revoking access.
+- Membership/permission changes must be rechecked for queued work and integrations. Departure revokes access but preserves historical attribution.
+- A consolidated dashboard may show only summaries and totals permitted by the viewer's permissions across the workspaces they can access. It must not leak restricted financial or partner data through aggregates, counts or notifications.
+
+**MVP interpretation:** The first SJ Academy workspace may use one designated owner and owner-only approval as a safe starting configuration. This is a configuration for the first client, not a hard-coded global platform limitation. Co-owner governance, full partner management and advanced custom role editing remain deferred/open.
+
+**Status:** Compatibility correction proposed; no permission implementation has been made.
