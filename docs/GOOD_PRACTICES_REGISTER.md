@@ -546,3 +546,16 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **Evidence:** `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md` and AC-A11Y01–AC-A11Y08 in `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`.
 
 **Status:** Proposed practice; no UI or accessibility test executed.
+
+
+## GP-077 — Make releases reproducible, attributable and recoverable
+
+**Problem:** A deployment can fail or corrupt data even when code tests pass; without environment separation, migration planning, verified backups and rollback evidence, recovery becomes guesswork.
+
+**Practice:** Separate local, CI, staging and production credentials/data. Deploy only reviewed immutable artifacts from a known commit. Require quality/security checks, migration impact review, a verified pre-change backup, post-deploy smoke tests and a documented rollback/forward-fix decision. Treat database restore as disaster recovery, not routine code rollback; reapply deletion/hold records. Record operator, approval, artifact, migrations, backup, tests and outcome. Never claim a release is deployed/verified without host confirmation and smoke-test evidence.
+
+**When to apply:** Every application release, schema change, infrastructure change and production recovery.
+
+**Evidence:** `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md`, AC-DEP01–AC-DEP08 and `docs/OPERATIONAL_SERVICE_OBJECTIVES_AND_INCIDENT_BASELINE.md`.
+
+**Status:** Proposed practice; no deployment or recovery exercise performed.
