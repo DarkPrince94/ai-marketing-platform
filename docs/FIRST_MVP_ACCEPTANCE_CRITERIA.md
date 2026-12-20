@@ -345,3 +345,42 @@ See `docs/DATA_CLASSIFICATION_AND_RETENTION_SCHEDULE.md` for the proposed policy
 - Structured output is schema-validated; unexpected fields/actions are rejected.
 
 See `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`. These are proposed acceptance criteria, not completed implementation or tests.
+
+
+### Social-provider readiness and future publishing gate
+
+**AC-SOC01 — Provider capabilities are explicit and dated**
+- Every provider/account-type capability has an official source, check date, API version, scope, review/access status, media limits, rate limit and cost record.
+- Unknown or stale capability is unavailable; one platform's support is never inferred for another.
+
+**AC-SOC02 — Granted permissions are verified**
+- The system records requested and actually granted scopes separately, with source/provenance.
+- Missing, expired, revoked or unverified scopes block the affected operation.
+- Provider eligibility and account role/task authority are rechecked before consequential actions.
+
+**AC-SOC03 — App and business eligibility are release gates**
+- Required app registration, review, business verification, audit, access tier and legal-entity criteria are evidenced before enabling the provider.
+- Conflicting or ambiguous official requirements remain blocked pending portal/support confirmation.
+
+**AC-SOC04 — Media and privacy settings are explicit**
+- Provider-specific media rules are validated before handoff/publish.
+- YouTube privacy, and any other provider audience/visibility settings, must be explicitly selected and bound to the approved action; provider defaults are never trusted.
+
+**AC-SOC05 — Manual fallback is truthful**
+- If a provider/capability is unavailable, paid, restricted or unapproved, the approved content remains available for manual handoff where appropriate.
+- A handoff is never labelled as successful API publication; user-confirmed publication is distinguished from provider-verified status.
+
+**AC-SOC06 — Final publishing boundary remains authoritative**
+- Any future API publisher rechecks workspace membership, action permission, account authorisation, current provider eligibility, exact approved content version/hash, explicit settings and idempotency immediately before the provider call.
+- Strategy/calendar approval cannot substitute for individual post approval.
+
+**AC-SOC07 — Uncertain outcomes are reconciled safely**
+- Timeout or ambiguous provider response is not blindly retried.
+- The system checks provider status where supported or flags manual reconciliation; duplicate publication is prevented as far as the provider API permits.
+
+**AC-SOC08 — Zero-payment and platform rules are enforced**
+- No paid API/credits or billing activation under the current hardlock.
+- No unofficial scraping or policy bypass is used to imitate unavailable API features.
+- Provider quotas and user/account caps are enforced; no hidden paid fallback.
+
+See docs/SOCIAL_PLATFORM_API_READINESS_MATRIX.md. These are future-release acceptance requirements; no social API integration has been implemented or tested.
