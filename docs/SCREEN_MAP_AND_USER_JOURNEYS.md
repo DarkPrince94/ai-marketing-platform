@@ -387,6 +387,6 @@ Notifications should reveal minimal information on lock screens and email previe
 **Implementation status:** No screens, UI, routes, code, database, integrations or notifications have been implemented. This is a proposed user-experience design awaiting review.
 
 
-## 10. Accessibility acceptance reference
+## 11. Accessibility acceptance reference
 
 The experience principles and responsive requirements in this screen map are converted into measurable tests in `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md`. That plan proposes WCAG 2.2 AA as the target and defines keyboard, screen-reader, contrast, focus, reflow, zoom, touch-target, form-error, status-announcement and task-based usability checks. The target remains subject to founder approval; no conformance claim or completed test is implied.
