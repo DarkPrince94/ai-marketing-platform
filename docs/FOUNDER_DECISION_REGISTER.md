@@ -16,11 +16,15 @@ Each item has:
 
 No item is approved merely because a recommendation exists or a document was committed. The founder may decide later. Do not ask for every item at once; raise only the decision whose trigger is imminent. If a decision is changed, update this register, the affected design/acceptance docs and the master log.
 
+### Current release terminology
+
+As of 21 December 2026, use **First Product Release** for the first substantial customer-usable release. Do not use “MVP” as the name for that release or as a reason to reduce the agreed core quality. Historical references to MVP remain historical records unless explicitly superseded below.
+
 ## 2. Product, scope and experience
 
 | ID | Decision required | Recommendation / alternatives and consequence | Trigger | Status |
 |---|---|---|---|---|
-| FDR-001 | Approve the proposed first MVP scope and workflow. | Recommendation: one SJ Academy workspace, business onboarding, dated research, brand library, strategy/calendar review, versioned post review, manual handoff and basic sourced reporting. Keep OAuth, auto-publishing, AI generation, billing and advanced partnership/finance modules out. Expanding scope increases security, access, API and operations work. | Before implementation planning after Claude's whole-package audit. | Pending |
+| FDR-001 | Approve the proposed first MVP scope and workflow. | Earlier narrow first-client proposal; superseded by the founder's 21 December 2026 First Product Release direction recorded in Section 12. Historical details remain in the dated design record and must not override the newer direction. | Superseded 21 December 2026. | Superseded |
 | FDR-002 | Approve the preferred technical stack. | Recommendation: Laravel 13 modular monolith, React 19.3 + TypeScript + Inertia 3, Tailwind 4, PostgreSQL 18, database queue/worker, scheduler, Pest/PHPUnit, Playwright, Pint, GitHub Actions and Laravel Boost in local development only. Alternatives include Livewire or Vue/Inertia. | Before local setup or implementation. | Pending |
 | FDR-003 | Approve local development environment and allow a non-invasive environment inspection. | Options: Docker, native Mac services or another approved setup. Inspect installed tools first; no installation or Mac modification is implied. Docker may simplify reproducibility but adds a local service; native tools may be simpler if already installed. | After stack decision, before issuing install/setup commands. | Pending |
 | FDR-004 | Select the first implementation vertical slice. | Recommendation: identity/workspace boundary → business facts/provenance → versioned content and exact approval → manual handoff. Alternative: begin with a UI prototype, but it must not obscure tenant/approval foundations. | After Claude's complete design audit and stack approval. | Deferred |
@@ -65,7 +69,7 @@ No item is approved merely because a recommendation exists or a document was com
 
 | ID | Decision required | Recommendation / alternatives and consequence | Trigger | Status |
 |---|---|---|---|---|
-| FDR-026 | Should AI generation be included in the first MVP? | Recommendation: no. Keep manual authoring and research workflow usable; AI is a future optional adapter. A limited C0/synthetic experiment can be separately considered but is not required for MVP. | Before any AI feature planning/activation. | Pending |
+| FDR-026 | Should AI generation be included in the first MVP? | Earlier recommendation to exclude integrated AI is superseded by the founder's 21 December 2026 direction to make strong AI business understanding, marketing planning and content creation part of the First Product Release. Provider activation, client-data transmission, paid API usage and spend remain separately gated. | Superseded 21 December 2026. | Superseded |
 | FDR-027 | May the existing Mac be inspected for local AI feasibility? | Recommendation: allow non-invasive hardware/software inspection only if explicitly approved; no install, model download or configuration change is implied. Local inference still has hardware, electricity and model-licence costs. | Before local-model feasibility work. | Pending |
 | FDR-028 | May any C2 client content ever be sent to a hosted AI provider? | Recommendation: default no; only consider after provider contract/processor, retention, region/transfer, training-use, client authorisation and founder approval. C3/C4 and secrets remain prohibited for general-purpose AI. | Before any hosted AI task involving client content. | Pending |
 | FDR-029 | Who reviews AI-generated content and how is AI assistance disclosed? | Recommendation: designated human reviewer checks claims, language, brand and rights; disclose AI assistance where required by client agreement, policy or law. Model cannot self-approve or publish. | Before enabling any AI-assisted client workflow. | Deferred |
@@ -129,3 +133,22 @@ This register is a consolidation of open questions from the architecture, databa
 | FDR-043 | What competitor alert frequency and quiet hours should apply? | Recommendation: owner-configurable digest/instant alert, mute and pause controls; avoid noisy notifications and expose why each alert matched. | Before notification implementation. | Deferred |
 | FDR-044 | What public competitor information may the platform collect and retain, and through which sources? | Recommendation: restrict observations to information viewable by an ordinary member of the public, without private access or restriction bypass; separately validate each source's terms, API rules, permitted fields, retention, attribution, eligibility, reliability and cost. Public visibility alone is not collection permission. Show coverage gaps and never promise complete or real-time monitoring. | Before selecting or activating any discovery/monitoring connector. | External validation / Deferred |
 | FDR-045 | How should competitor comparisons differ across physical, digital and hybrid business models? | Recommendation: classify the business model with owner correction; use proximity/service area for physical businesses, served markets plus public pricing/package/service comparisons for digital businesses, and a justified combination for hybrid businesses. Use category-specific explainable dimensions/weights, preserve price units and uncertainty, and never force a ranking when evidence is not comparable. | Before competitor comparison scoring and dashboard acceptance. | Deferred / Design recommendation recorded |
+
+
+## 12. Founder direction — First Product Release (21 December 2026)
+
+**Approved direction:** Stop using “MVP” as the name for the first build. The first substantial customer-usable release is the **First Product Release**. This is a terminology and product-direction decision, not permission to incur costs or activate providers.
+
+**First Product Release quality and capability expectation:** Build the core marketing workflow to a high standard from the beginning:
+- Understand each business deeply and maintain its source-backed, continuously updated Business Knowledge Profile.
+- Plan its marketing, including research-informed strategy, campaigns and content calendars.
+- Create business-specific marketing content.
+- Obtain and preserve explicit approval for each exact content version.
+- Support publishing through a controlled workflow; the exact manual/integration capabilities remain subject to provider, permissions, cost and feasibility gates.
+- Build performance measurement foundations alongside the core workflow, then make advanced measurement, analytics and optimisation available as their evidence, reliability and readiness allow. These capabilities must not unnecessarily hold back the core release.
+
+**Release principle:** Build the complete core product architecture; release additional capabilities progressively when ready. Do not weaken the core workflow merely to launch sooner, and do not delay the core release until every advanced capability is complete.
+
+**AI direction:** OpenAI is the proposed initial primary AI provider, with Claude and Gemini retained as alternatives/benchmarks. This is a design direction only. API activation, client-data transmission to a hosted provider, paid usage, image/video services and any billing remain subject to separate explicit approval and the existing zero-payment hardlock.
+
+**Not approved by this decision:** Any API key creation or use, payment method, billing activation, paid model call, social OAuth/account connection, automated publishing, advertising spend, production hosting or deployment.
