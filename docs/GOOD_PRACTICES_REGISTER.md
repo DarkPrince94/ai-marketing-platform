@@ -436,3 +436,13 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **When to apply:** Multi-business accounts, agency dashboards, portfolio views, cross-workspace reporting and notification systems.
 
 **Current example:** `docs/PROPOSED_APPLICATION_MODULE_BOUNDARIES.md` and `docs/BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md` define the proposed permission-filtered consolidated dashboard. No dashboard has been implemented or tested.
+
+## GP-069 — Separate workspace authority from legal ownership
+
+**Problem:** A platform may need a designated person who can administer a workspace even when legal ownership, partnership arrangements or co-owner decision rights are more complex, private or not recorded. Treating a membership role as proof of legal ownership can hard-code the wrong business model and make owner transfer unsafe.
+
+**Practice:** Model workspace membership and delegated platform authority separately from optional legal ownership/partnership records. Maintain an explicit authorised workspace authority invariant, but do not assume it must equal exactly one legal owner or one membership row. Keep the first-client configuration simple while leaving co-owner governance as an explicit policy decision. Never infer legal shares or rights from an application role.
+
+**When to apply:** Multi-tenant SaaS, business workspaces, partnerships, agencies and any system where workspace administration is not identical to legal ownership.
+
+**Current example:** The owner-authority clarification in `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md` and the multi-business model in `docs/BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md`. No ownership or permission implementation exists.
