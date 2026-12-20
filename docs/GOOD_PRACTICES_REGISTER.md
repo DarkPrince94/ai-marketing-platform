@@ -559,3 +559,16 @@ These clarifications are based on static source inspection of TryPost's pinned d
 **Evidence:** `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md`, AC-DEP01–AC-DEP08 and `docs/OPERATIONAL_SERVICE_OBJECTIVES_AND_INCIDENT_BASELINE.md`.
 
 **Status:** Proposed practice; no deployment or recovery exercise performed.
+
+
+## GP-078 — Keep founder decisions explicit, triggered and traceable
+
+**Problem:** Recommendations can be mistaken for approval, and asking every unresolved question too early creates decision fatigue while silently guessing can hard-code the wrong product or legal policy.
+
+**Practice:** Maintain one decision register with a unique ID, options, recommendation, consequences, trigger, status and evidence. Separate founder approval from technical recommendation and external validation. Ask only when a decision's trigger is imminent. Record explicit approval, rationale and date; update dependent docs and preserve prior decisions. Fixed hardlocks are not treated as open preferences.
+
+**When to apply:** Product scope, architecture, privacy, operational policy, provider adoption, business governance and release approval.
+
+**Evidence:** `docs/FOUNDER_DECISION_REGISTER.md` and `MASTER_DEVELOPMENT_LOG.md`.
+
+**Status:** Register created; founder decisions remain pending unless explicitly marked approved.
