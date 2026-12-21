@@ -12,7 +12,7 @@ Build a complete, independently usable and sellable AI marketing workplace for b
 
 The product is standalone. It has its own identity, user authentication, business workspaces, data, permissions and complete marketing workflows. It must not depend on the wider be.eaze.ness platform, its hierarchy, partnership model or management system. A future be.eaze.ness integration should use clean, documented APIs/events and stable module boundaries; it is not a first-release dependency.
 
-**First Product Release** means the first substantial customer-usable release. It is not a deliberately crippled demo. Build sound foundations for the core product, then expose capabilities when their quality, safety, legal eligibility and operating cost are validated. Advanced capabilities do not all have to be switched on at launch.
+**First Product Release** means the first substantial customer-usable release. It is not a deliberately crippled demo. Build sound foundations for the core product, then expose capabilities when their quality, safety and legal eligibility are validated. Detailed cost planning is deferred to a later phase. Advanced capabilities do not all have to be switched on at launch.
 
 ### Controlling rules
 
@@ -117,7 +117,7 @@ Proposed pattern:
 - Deterministic application services own identity, permissions, tenant scope, approvals, quotas, workflow state and publication guards.
 - AI services assist with interpretation, research synthesis, planning, drafting, localisation and explanation.
 - A platform-owned context builder selects approved workspace knowledge and permitted evidence.
-- Input/output gateways enforce data classification, minimisation, provider/task allowlists, cost controls, schema validation and evidence checks.
+- Input/output gateways enforce data classification, minimisation, provider/task allowlists, technical usage safeguards, schema validation and evidence checks.
 - Model output is treated as untrusted and validated before being stored or shown as factual.
 - The model receives no unrestricted tools for consequential actions in the first release.
 - Provider adapters allow models/services to be changed without rewriting business workflows.
@@ -217,7 +217,7 @@ A notification should include the competitor name, platform/source, concise fact
 
 Users can correct/remove a competitor and mute or pause notifications. No alert should be sent merely because a competitor posted something. Coverage may be incomplete or delayed; never promise comprehensive or real-time monitoring.
 
-Use only permitted public sources. Validate source terms, official API eligibility, permitted fields, retention, privacy, freshness, reliability and cost before activating a source. No private access, credentials, circumvention or prohibited scraping. Alerts do not prove sales, popularity or internal competitor performance.
+Use only permitted public sources. Validate source terms, official API eligibility, permitted fields, retention, privacy, freshness and reliability before activating a source. No private access, credentials, circumvention or prohibited scraping. Alerts do not prove sales, popularity or internal competitor performance.
 
 ### Later roadmap — preserve, do not build into the first alert scope
 
@@ -272,7 +272,7 @@ A modular application is preferred as a design direction, not an approved implem
 15. Notifications and preferences.
 16. AI orchestration, context and provider gateways.
 17. Voice interaction and speech provider adapters.
-18. Usage, capacity and cost metering.
+18. Usage and capacity safeguards (without cost planning in this phase).
 19. Audit, privacy, export and workspace lifecycle.
 
 Modules communicate through explicit application interfaces/events. Avoid circular dependencies and avoid making a model provider or social network the centre of the domain model.
@@ -294,7 +294,7 @@ Core records should be tenant-scoped and carry ownership, timestamps and lifecyc
 - Handoff/publication evidence.
 - Performance observations and reports.
 - AI task/provider/model metadata where appropriate.
-- Usage and cost events.
+- Basic technical usage and capacity events only where needed to prevent abuse or protect service stability; no financial cost model in this phase.
 - Security and audit events.
 
 External pages, files, social posts and user-supplied text are untrusted inputs. Prompt injection must not override system rules or grant access. Do not place private student/customer data or secrets in general-purpose AI prompts.
@@ -341,18 +341,18 @@ OpenAI is the proposed initial primary AI provider, with Claude and Gemini as al
 
 Local inference may be evaluated, but do not assume the founder's Mac can run production-quality multilingual voice or media generation. Hosted AI and media services may create variable costs and data-transfer obligations.
 
-## 16. Cost model and zero-payment gate
+## 16. No-cost development phase; cost planning deferred
 
-Track separately:
-- Shared fixed platform costs: hosting, database, backups, monitoring, domain and baseline storage.
-- Per-workspace or per-client variable costs: AI requests/tokens, speech input/output, search/research, storage and processing.
-- Media costs: image generation, video generation, transcoding and delivery.
-- Provider-specific costs: social API tiers, email/notification delivery and external integrations.
-- Human operational costs: review, support and maintenance.
+The current phase is to remain no-cost. Do not add cost estimates, budgets, pricing models, subscription plans, monetisation calculations or a financial operating-cost model to the current product planning scope.
 
-Do not present a total monthly estimate until provider pricing, actual workload, usage assumptions, hosting and backup requirements are verified. Show assumptions and low/typical/high scenarios. Track usage by workspace and task; provide limits, warnings and hard stops. No hidden paid fallback, overage or billing activation.
+The existing zero-payment hardlock remains in force:
+- No paid APIs, model calls, subscriptions, provider plans, paid hosting, paid domains or paid infrastructure.
+- No payment methods, billing activation, paid trials that convert automatically, hidden paid fallback or unapproved overages.
+- Do not transmit client data to a third-party provider or activate a service merely because a free tier is advertised; privacy, terms, permissions and explicit founder approval still apply.
+- Prefer genuinely no-cost, local, open-source or manual paths where suitable, but do not assume a tool is free without checking its licence and conditions.
+- If a capability cannot be delivered safely without a paid dependency, leave it disabled or use a manual alternative. Do not silently introduce a charge.
 
-WhatsApp Business Platform costs are not part of the initial cost model unless a future requirement explicitly introduces that integration. Ordinary manual WhatsApp communication is not the same as API use.
+Detailed cost evaluation, provider price comparisons, hosting budgets, per-client cost calculations and commercial pricing are deliberately deferred until the founder asks to begin that phase. This is a scope decision, not a claim that the eventual product can operate indefinitely at zero cost.
 
 ## 17. First Product Release capability boundary
 
@@ -370,7 +370,7 @@ WhatsApp Business Platform costs are not part of the initial cost model unless a
 - Manual publishing handoff until official integration eligibility is validated and separately authorised.
 - Basic sourced performance reporting.
 - Opt-in narrow notifications for relevant posts from confirmed competitors, where permitted source access is validated.
-- Workspace-level usage visibility and cost controls.
+- Basic technical usage/capacity safeguards where needed; no cost dashboard or financial metering in this phase.
 - Security, privacy, audit, accessibility, backup and recovery foundations.
 
 ### Capabilities that may be progressively enabled after validation
@@ -430,7 +430,7 @@ This blueprint does not authorise:
 Do not ask all questions at once. Raise each when its trigger is near. Current important decisions include:
 - Exact first-release account ownership, workspace membership and basic role model.
 - How region-based language suggestions are generated and confirmed by the business owner; which languages/capabilities are validated for each served region, with native-speaker acceptance criteria.
-- Voice input/output provider strategy and whether voice must be available at first public launch or enabled only after quality/cost gates.
+- Voice input/output provider strategy and whether voice must be available at first public launch or enabled only after quality, privacy and eligibility gates.
 - Accessibility target and usability test participants.
 - First implementation vertical slice.
 - AI provider data classes and client consent for hosted processing.
