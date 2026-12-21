@@ -182,8 +182,9 @@ Excluded:
 ### F. Manual publishing handoff
 
 **AC-H01 — Only an approved exact version can be handed off**
-- Handoff rechecks membership, permission, workspace ownership, version integrity and approval.
+- Handoff rechecks the operator's current authority, workspace assignment/scope, resource ownership, version integrity and exact-version approval.
 - A draft, rejected version, changed version or cross-workspace destination is blocked.
+- Client membership checks are future-state only and are not a first-release prerequisite.
 
 **AC-H02 — Handoff is not represented as publication**
 - Completing handoff records that approved material was passed to a person.
@@ -199,9 +200,9 @@ Excluded:
 - No automated publishing or scheduling operation is available.
 
 **AC-H05 — Final handoff gate rechecks current authority**
-- Handoff checks current workspace membership, exact action permission, workspace/resource consistency, immutable version/hash, current approval, destination and workflow state.
-- Revoked authority, withdrawn approval, changed destination or material snapshot mismatch blocks handoff.
-- Handoff requests are idempotent and create attributable audit evidence.
+- Handoff checks current operator authority, operator-to-workspace assignment/scope, workspace/resource consistency, immutable version/hash, current external approval evidence, destination and workflow state.
+- Revoked operator authority, withdrawn approval, changed destination or material snapshot mismatch blocks handoff.
+- Handoff requests are idempotent and create attributable audit evidence. Client membership/role checks belong to future-state multi-user access.
 
 ### G. Workflow transitions and concurrency
 
