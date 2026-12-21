@@ -400,7 +400,7 @@ Use a staged pilot rather than pretending a manual exercise proves the full soft
 3. Record operator workload, revisions, approval turnaround, content actually used, available metrics and relevant vs irrelevant competitor observations.
 4. Test multilingual copy with native speakers; record quality issues and factual consistency.
 5. Test voice with consented, non-sensitive sample commands only after a provider/local test path is separately approved.
-6. Keep provider/API experiments on synthetic or non-sensitive data until the data-transfer and cost gate is approved.
+6. Keep any separately authorised provider/API experiments on synthetic or non-sensitive data until the privacy, terms and data-transfer gate is approved. Do not undertake cost planning in this phase.
 7. Produce findings and revise acceptance criteria before implementation approval.
 
 The manual pilot does not prove voice quality, AI provider security, hosting reliability, multi-tenant security or automated competitor coverage.
