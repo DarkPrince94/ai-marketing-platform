@@ -43,7 +43,7 @@ The first MVP can still deliver the core workflow using evidence-backed research
 
 **Important:** public information can still contain personal information or third-party copyrighted material. C0 classification does not waive privacy, source terms or copyright obligations. Minimise and cite source material.
 
-## 4. Provider research snapshot
+## 4. Limited provider privacy/terms screening (not an endorsement)
 
 The following records limited privacy/terms screening only. It is not a provider comparison or endorsement. Financial pricing, budgets, usage-cost estimates and commercial plan comparisons are intentionally deferred until the founder requests that phase.
 
@@ -65,22 +65,6 @@ The following records limited privacy/terms screening only. It is not a provider
 - Ollama model and licence catalogue: https://ollama.com/library
 
 These links are reference pointers only. They do not establish current eligibility, approval, price, privacy suitability or permission to use a provider.
-
-### Official sources checked
-
-- Google Gemini API pricing: https://aistudio.google.com/docs/pricing
-- Google Gemini API Additional Terms (effective 23 March 2026): https://aistudio.google.com/docs/terms
-- Groq data controls: https://console.groq.com/docs/your-data
-- Groq rate limits: https://console.groq.com/docs/rate-limits
-- Groq billing FAQ: https://console.groq.com/docs/billing-faqs
-- OpenAI API data controls: https://developers.openai.com/api/docs/guides/your-data
-- OpenAI API pricing: https://developers.openai.com/api/docs/pricing
-- OpenAI API billing is separate from ChatGPT: https://help.openai.com/en/articles/9039756-managing-billing-for-the-api-platform
-- Anthropic API retention: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
-- Anthropic API pricing and no-free-tier statement: https://platform.claude.com/docs/en/about-claude/pricing
-- Ollama quickstart: https://docs.ollama.com/quickstart
-- Ollama hardware support: https://docs.ollama.com/gpu
-- Ollama model library: https://ollama.com/library
 
 ## 5. Recommended evaluation order
 
