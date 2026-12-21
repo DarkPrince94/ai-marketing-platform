@@ -4,6 +4,9 @@
 **Prepared:** 21 December 2026  
 **Purpose:** Keep founder choices, technical recommendations, external eligibility checks and deferred decisions visible in one place. Reduce repeated questions and avoid treating silence or a proposed default as approval.
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. First release: one minimally authenticated platform operator, one initial The SJ Academy workspace, strict server-enforced workspace isolation, external client review with exact-version approval evidence recorded by the operator, and manual publishing handoff. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models below are future-state references unless expressly marked First Product Release. This note controls conflicting wording in this file.
+
 ## 1. How to use this register
 
 Each item has:
@@ -167,3 +170,10 @@ The following decisions were identified while consolidating the blueprint. They 
 | FDR-050 | Confirm first-release account membership and approval permissions. | Recommendation: workspace owner can approve exact post versions; any additional approver must be explicitly delegated and audited. Decide whether a second member role is needed at launch. | Before identity and approval UI. | Pending |
 | FDR-051 | Confirm first-release AI data-transfer policy and provider task allowlist. | Recommendation: no client-data transmission until provider terms, retention, region, training use, subprocessors, client authorisation and cost are reviewed and separately approved. | Before hosted AI integration. | Pending |
 | FDR-052 | Confirm the implementation vertical slice after architecture audit. | Recommendation: identity/workspace isolation → business facts/provenance and memory → AI context boundary → content/versioning/exact approval → manual handoff. Build a small coherent end-to-end slice before broad module expansion. | After independent audit and stack approval. | Deferred |
+
+
+## FDR-053 — First Product Release operator-first boundary
+
+**Decision:** First release uses one minimally authenticated platform operator and one initial The SJ Academy workspace. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in this release. Client review is external; the operator records explicit approval evidence against the exact content version. AI/voice/provider activation remains subject to separate privacy, quality, zero-payment and founder-approval gates.
+
+**Status:** Founder-directed reconciliation accepted in conversation on 21 December 2026; recorded for documentation consistency. This does not approve implementation, a technology stack, providers, payments or deployment.
