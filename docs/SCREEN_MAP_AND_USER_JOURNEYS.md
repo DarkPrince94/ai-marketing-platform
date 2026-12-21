@@ -63,7 +63,7 @@ Client-facing navigation:
 - Reports
 - Team and settings (owner only, with a small first-release permission set)
 
-Client pages should use plain language and explain what an action means. The client should not be expected to understand terms such as OAuth, queue worker, provider adapter or evidence schema.
+Any client-facing review material shared outside the product should use plain language and explain the requested decision. The client should not be expected to understand terms such as OAuth, queue worker, provider adapter or evidence schema.
 
 ## 3. Screen inventory
 
@@ -216,15 +216,14 @@ Do not imply that the platform itself published the post. Do not mark a post “
 
 **Controls:** No client invitation, client membership or social credentials are requested. No cross-workspace content is visible. Workspace creation and access are audited.
 
-### Journey 2 — Client completes business onboarding
+### Journey 2 — Operator completes business onboarding with external client confirmation
 
-1. Client opens the invitation and enters the workspace.
-2. Client sees a plain-language introduction and a short business profile checklist.
-3. Client confirms the business name, location, contact details, offerings, audience, goals and restrictions.
-4. Client uploads or supplies approved brand assets where available.
-5. Missing details remain marked as not supplied; the interface does not fill them with guesses.
-6. Operator reviews the information and asks follow-up questions where needed.
-7. Client confirms corrections or additional facts.
+1. Operator opens the The SJ Academy workspace and reviews the business profile checklist.
+2. Operator enters only known business details and marks missing information as unknown/not supplied.
+3. Operator requests confirmation or correction from the named client approver through an agreed external channel.
+4. Client supplies corrections and approved brand assets outside the product.
+5. Operator records the source, confirmation date and evidence/reference for each client-confirmed fact.
+6. Operator asks follow-up questions where required; unconfirmed details remain unverified.
 
 **SJ Academy example:** O Levels and Sindh Board are in scope; A Levels are excluded. English Language, Office and Digital/IT skills are listed. Fees, student numbers, outcomes and testimonials remain unknown unless the client supplies evidence.
 
@@ -254,19 +253,19 @@ Do not imply that the platform itself published the post. Do not mark a post “
 
 **Controls:** Calendar approval authorises the plan only. It does not approve any individual post.
 
-### Journey 5 — Operator drafts a post and client approves it
+### Journey 5 — Operator drafts a post and records external client approval
 
 1. Operator opens a calendar item and creates a draft.
 2. Operator prepares the caption, channel-specific variant and creative asset/brief.
 3. Operator checks factual claims against evidence and brand rules.
-4. Operator saves a new immutable content version.
-5. Operator submits that version for review.
-6. Client opens the post on desktop or mobile and inspects the exact text, media, destination and planned time.
-7. Client approves the version or requests changes with a comment.
-8. If changes are requested, operator creates a new version and resubmits.
-9. If approved, the system stores the decision against the exact version and snapshot hash.
+4. Operator saves a new immutable content version and prepares a review copy showing the exact text, media, destination and planned time.
+5. Operator sends that exact candidate to the named client approver through the agreed external channel.
+6. Client approves that version or requests changes externally.
+7. Operator records the approver identity, decision, timestamp, confirmation method and evidence/reference against the exact version and snapshot hash.
+8. If changes are requested, operator creates a new version and repeats review.
+9. If confirmation is absent or ambiguous, the version remains unapproved.
 
-**Controls:** No approval is inherited by a materially edited version. A client contributor can approve only if explicitly granted that permission.
+**Controls:** No approval is inherited by a materially edited version. The operator cannot self-approve; no client account is required.
 
 ### Journey 6 — Operator performs manual publishing handoff
 
@@ -281,16 +280,16 @@ Do not imply that the platform itself published the post. Do not mark a post “
 
 **Controls:** The platform does not claim it published the post. No OAuth, token storage or automated publishing is part of this MVP.
 
-### Journey 7 — Client reviews progress and reports
+### Journey 7 — Operator prepares a progress update and report
 
-1. Client opens the workspace home.
-2. Client sees pending decisions and recently completed work.
-3. Client opens the report.
+1. Operator opens the workspace overview.
+2. Operator reviews pending decisions and recently completed work.
+3. Operator prepares a report for sharing through an agreed external channel.
 4. Report separates workflow counts, confirmed publication records, performance observations and interpretation.
 5. Each metric identifies its source and measurement period.
 6. If no reliable performance data is available, the report says so and does not fabricate a number.
 
-### Journey 8 — Client team member joins or leaves
+### Future journey — Client team member joins or leaves (not first release)
 
 1. Client owner invites a team member and selects a predefined role.
 2. Invitee accepts and becomes a workspace member.
