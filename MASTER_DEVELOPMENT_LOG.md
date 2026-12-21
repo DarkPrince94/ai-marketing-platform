@@ -1674,3 +1674,14 @@ Initial documentation files were created on the default branch and fetched back 
 **Terminology control:** Use “First Product Release” in current planning and future design records. Preserve older “MVP” references as historical context unless a document is actively revised; do not interpret the old narrower MVP scope or old AI-exclusion recommendation as the current product direction. The Founder Decision Register records the superseded items and current direction.
 
 **Status:** Decision and documentation only. No code, API key, provider connection, payment, billing, publishing integration, hosting or deployment was activated.
+
+
+### 2026-12-21 — First Product Release competitor notification scope clarified
+
+- **Status:** Founder direction confirmed in conversation; requirements documentation updated on `main` and fetched back for verification.
+- **Decision:** Include narrowly scoped competitor activity notifications in the First Product Release. Notify only when a post from a confirmed competitor is relevant to the client's own business (category/service/product and geographic or served-market fit).
+- **Notification content:** competitor and platform/source, concise factual excerpt/summary, exact original-post link, observation time, and uncertainty where relevant. Extract product/service names, advertised prices, discounts or offer conditions only when the post makes them clearly readable; do not guess. The original post remains the source of truth.
+- **Explicit boundary:** This is notification only. No competitor strategy analysis, price benchmarking, popularity/sales inference, recommendations or lengthy reports in the First Product Release. Those broader capabilities remain in the existing later-phase product vision and are not removed or rewritten.
+- **Source constraints:** Use only permitted, accessible public sources; do not promise complete or real-time coverage. Source terms, API eligibility, privacy, reliability and cost must be checked before activating any connector. No provider, account, paid service or monitoring connection is authorised by this requirements update.
+- **Documents updated:** `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md`, `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md`, and this log.
+- **Verification:** Pending GitHub write and fetch-back checks; no application code or runtime tests involved.
