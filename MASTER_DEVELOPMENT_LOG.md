@@ -1739,3 +1739,5 @@ Those contradictions have now been corrected in the affected documents. The Firs
 Files updated in this pass: `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`, `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `docs/DOMAIN_MODEL_AND_WORKFLOW.md`, `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md`, `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`, and `docs/ROLE_AND_PERMISSION_MATRIX.md`.
 
 Verification required: fetch each changed file from the branch, inspect the controlling sections and search for remaining first-release references to client accounts/memberships/invitations/multi-workspace access. Fetch-back verifies persistence and the reviewed wording only; no implementation, runtime, security, legal, provider, payment or deployment work is implied.
+
+Additional files corrected in this semantic pass: `docs/FOUNDER_DECISION_REGISTER.md` (FDR-046 and FDR-050 moved to future-state) and `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` (REQ-060 aligned with the operator-first release). The full changed-file set remains the 16 files listed in the PR.
