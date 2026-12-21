@@ -408,16 +408,18 @@ The manual pilot does not prove voice quality, AI provider security, hosting rel
 ## 19. Implementation readiness gates
 
 Do not begin application implementation until:
-1. This blueprint and the reconciled first-release requirements are reviewed by the founder.
-2. Conflicts in older documents are resolved or explicitly superseded.
-3. The independent architecture audit is completed against a confirmed repository snapshot.
-4. Business/account/workspace model and initial permission matrix are approved.
-5. Module boundaries, domain model, data schema and approval invariants are coherent.
-6. Stack and local development environment are approved.
-7. Security, privacy, accessibility, test and operational acceptance criteria are complete.
-8. First-release language/voice coverage is defined with measurable tests.
-9. Hosting and provider feasibility/costs are evidenced without breaching the zero-payment gate.
-10. A vertical-slice implementation plan and test plan are approved.
+1. The founder has reviewed and accepted the First Product Release scope and relevant requirements.
+2. The independent whole-repository audit has been completed against a recorded branch/commit snapshot and its findings reconciled.
+3. The first-release operator/workspace model and external approval-evidence standard are resolved.
+4. Module boundaries, domain model, data schema, versioning and approval invariants are coherent.
+5. The stack and local development environment are explicitly approved before installation or coding.
+6. Security, privacy, accessibility, testing and operational acceptance criteria are complete enough for the chosen implementation slice.
+7. Language and voice capabilities have measurable quality criteria; unsupported capabilities remain disabled.
+8. Provider, hosting, legal, data-transfer and external integration gates are satisfied before any relevant activation or real client-data use.
+9. A vertical-slice implementation plan, test plan and rollback approach are reviewed.
+10. The founder explicitly authorises implementation as a separate step.
+
+No-cost remains the current planning/development constraint. Do not add cost estimates or financial modelling until the founder explicitly asks. If a required capability cannot be delivered safely within the no-cost constraint, defer it or provide a manual alternative; do not assume a paid dependency.
 
 ### Separate approvals still required
 
@@ -430,23 +432,27 @@ This blueprint does not authorise:
 
 ## 20. Open founder decisions and external validation
 
-Do not ask all questions at once. Raise each when its trigger is near. Current important decisions include:
-- Exact first-release account ownership, workspace membership and basic role model.
-- How region-based language suggestions are generated and confirmed by the business owner; which languages/capabilities are validated for each served region, with native-speaker acceptance criteria.
-- Voice input/output provider strategy and whether voice must be available at first public launch or enabled only after quality, privacy and eligibility gates.
-- Accessibility target and usability test participants.
+Do not ask all questions at once. Raise each only when its trigger is near. The first-release operator-first model and external client approval route are already the controlling baseline; do not reopen client membership, invitation or multi-workspace design as a first-release decision.
+
+Current unresolved items include:
+- External approval evidence details and confirmation method (see FDR-054).
+- Region-aware language suggestion and owner-confirmation details, plus native-speaker quality thresholds.
+- Voice input/output strategy and whether validated voice is available at first public launch or enabled later.
+- Accessibility target confirmation and representative usability-test participants.
 - First implementation vertical slice.
-- AI provider data classes and client consent for hosted processing.
-- Stack, local environment and hosting route.
-- First social platform/account eligibility and whether manual handoff remains the only launch route.
-- Competitor source permissions, coverage, alert frequency and owner-configurable service-area matching.
-- Daily post allowance and resource metering.
-- Privacy/legal review, retention, support access, backup targets and incident responsibilities.
+- AI provider data classes, client authorisation and whether any hosted processing can be permitted.
+- Stack, local environment and hosting route; all remain unapproved.
+- Social platform/account eligibility and the point at which any integration may be separately authorised.
+- Competitor source permissions, coverage, relevance thresholds and alert frequency.
+- Daily post allowance and resource/capacity rules; do not invent numerical limits.
+- Privacy/legal review, retention, support access, backup/recovery targets and incident responsibilities.
 
 ## 21. Current status
 
-**Completed in this document:** consolidated product direction and proposed blueprint.  
-**Not completed:** founder approval, independent architecture audit, resolution of all document conflicts, final technical/provider choices, implementation, tests, deployment or live pilot.  
-**No paid services, API keys, accounts, social connections or production infrastructure were activated.**
+**Completed:** product direction consolidated; operator-first first-release boundary reconciled across the controlling scope and supporting documents; major technical/safety design gaps documented; second semantic consistency pass recorded.
 
-The blueprint is the proposed product-level reference. The acceptance criteria, traceability matrix, architecture, data model, security design, decision register and master log must be reconciled to it before implementation.
+**Still pending:** independent Claude audit, reconciliation of its findings, founder approval of relevant proposals/decisions, final stack and implementation plan, implementation, tests, deployment and live pilot.
+
+**Not implied:** no application implementation, runtime/security test, legal review, provider eligibility approval, API activation, account connection, payment, hosting or deployment has occurred by virtue of this blueprint.
+
+The controlling authority document governs first-release scope. Older multi-user, membership, invitation and client-portal passages elsewhere in this blueprint are future-state only. Historical references must be labelled as such and must not contradict the current operating baseline.
