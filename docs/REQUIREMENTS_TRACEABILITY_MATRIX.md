@@ -5,6 +5,9 @@
 **Repository:** `DarkPrince94/ai-marketing-platform` (`main`)  
 **Purpose:** Connect the founder's product requirements and hard constraints to the proposed design and observable MVP acceptance criteria. This matrix is a coverage check, not proof that a feature exists or has passed testing.
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. First release: one minimally authenticated platform operator, one initial The SJ Academy workspace, strict server-enforced workspace isolation, external client review with exact-version approval evidence recorded by the operator, and manual publishing handoff. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models below are future-state references unless expressly marked First Product Release. This note controls conflicting wording in this file.
+
 ## 1. Status and interpretation
 
 - **Covered:** A relevant design and/or acceptance criterion exists. It remains subject to independent review.
