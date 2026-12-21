@@ -232,3 +232,6 @@ Corrections made on the reconciliation branch:
 The standalone scope, one initial The SJ Academy workspace, strict server-side isolation, exact-version external approval evidence, manual handoff, gated AI/provider capability and no-cost planning constraint remain unchanged. This pass changes documentation only. It does not approve a stack, schema, implementation, provider, payment, deployment or legal position.
 
 **Verification status:** The changed files were fetched back from the branch after updates. Remaining references to memberships, invitations, client roles and multiple workspaces are retained only as clearly identified future-state design, or as controls explicitly excluded from the first release. This is semantic document review, not runtime/security/legal verification. PR remains unmerged.
+
+
+Additional conflict resolved during the same fourth pass: `docs/FOUNDER_DECISION_REGISTER.md` still marked customer-owned accounts and first-release membership as pending, and `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` still listed customer accounts as a First Product Release requirement. FDR-046 and FDR-050 are now explicitly future-state; REQ-060 now traces the operator-first first-release boundary and defers customer identity/multi-workspace access. These updates are part of the same semantic reconciliation.
