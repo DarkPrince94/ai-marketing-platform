@@ -1,8 +1,8 @@
-# AI Provider, Data Use and Cost Approval Gate
+# AI Provider and Data Approval Gate
 
-**Status:** Proposed architecture and procurement gate — no provider or model approved.  
+**Status:** Proposed privacy and approval gate — no provider or model approved. Financial cost research is deferred by founder instruction.  
 **Research checked:** 21 December 2026  
-**Scope:** First-client MVP, future client workspaces and be.eaze.ness-compatible platform.
+**Scope:** Operator-first release for The SJ Academy; future client workspaces and be.eaze.ness compatibility are separate roadmap items.
 
 ## 1. Executive decision
 
@@ -45,15 +45,26 @@ The first MVP can still deliver the core workflow using evidence-backed research
 
 ## 4. Provider research snapshot
 
-The following is a dated screening, not a provider endorsement. Pricing, quotas, availability, terms and retention can change and must be rechecked immediately before adoption.
+The following records limited privacy/terms screening only. It is not a provider comparison or endorsement. Financial pricing, budgets, usage-cost estimates and commercial plan comparisons are intentionally deferred until the founder requests that phase.
 
-| Candidate | Current evidence reviewed | Zero-cost position | Data/privacy position | Current disposition |
-|---|---|---|---|---|
-| Google Gemini API unpaid tier / AI Studio | Official pricing and Additional Terms | Free quota exists for eligible models; limits and eligibility vary. | Google says unpaid prompts/responses may be used to improve products and may be read/annotated by human reviewers. Terms say not to submit sensitive, confidential or personal information. | **Reject for C1–C4 client data.** Could only be reconsidered for C0/synthetic data if product-age, region, use and source terms are confirmed. |
-| GroqCloud inference | Official data controls, rate limits and billing docs | Free plan has model-specific request/token limits; production limits and service guarantees are not assumed. Developer tier is usage-billed and requires a payment method. | Inference inputs/outputs are not retained by default, but may be temporarily logged for reliability/abuse and kept up to 30 days; usage metadata is retained. Data location documentation identifies US GCP storage for retained customer data. ZDR can be enabled, but it does not settle all contractual, transfer or suitability questions. | **Promising C0/synthetic evaluation candidate only.** No C1/C2 client content until full processor/transfer review and client/founder approval. Free quota is not a production commitment. |
-| OpenAI API | Official data controls, pricing and billing docs | Usage is billed separately from ChatGPT. No API free tier is assumed; API access requires separate billing/credits. | API data is not used for model training by default unless opted in; abuse-monitoring logs may contain prompts/responses and are retained up to 30 days by default. Zero Data Retention / Modified Abuse Monitoring requires eligibility and prior approval, and endpoint exceptions apply. | **Technically credible but blocked by zero-payment rule.** Reconsider only after explicit budget approval and data/contract review. |
-| Anthropic Claude API | Official pricing and data-retention docs | No self-serve API free tier or new-account free credits; usage is billed. | Standard API retention: inputs/outputs deleted within 30 days, with stated exceptions including legal/safety and features with longer retention. Approved ZDR arrangements are separate and not assumed. | **Blocked by zero-payment rule.** Reconsider only after explicit budget approval and data/contract review. |
-| Ollama with local open-weight models | Official quickstart, hardware and model-library docs | Ollama software and local inference can run without per-request API fees; hardware, electricity, storage and maintenance still have costs. | In local mode, prompts can remain on the machine if configured to use only the local endpoint. Ollama also offers cloud models; cloud use is not local/private and has separate terms/costs. Each model has its own licence. | **Preferred candidate to benchmark first**, if existing Mac hardware is suitable and founder approves inspection/install. No model is pre-approved. |
+| Candidate area | Privacy/terms observations from the dated screening | Current status |
+|---|---|---|
+| Google Gemini API / AI Studio | Unpaid-service terms may allow prompts/responses to be used to improve products and may permit human review; the terms warn against submitting sensitive, confidential or personal information. | Not approved. No client data or prompts may be sent. |
+| GroqCloud inference | Provider documentation describes temporary reliability/abuse logging and retained usage metadata; data-location and retention details require current review before any use. | Not approved. No account, API key or request authorised. |
+| OpenAI API | API data is not used for model training by default unless opted in; abuse-monitoring logs may contain prompts/responses. Zero Data Retention / Modified Abuse Monitoring requires eligibility and prior approval, with endpoint exceptions. | Not approved. ChatGPT access does not authorise API use. |
+| Anthropic Claude API | Standard API retention and any zero-data-retention arrangements have conditions and exceptions that require current contract/feature review. | Not approved. No account, API key or request authorised. |
+| Ollama / local models | Local mode can keep prompts on-device only if configured to use a local endpoint; cloud-model features are a separate external-processing path. Each model has its own licence and security requirements. | Research candidate only. No software install, model download, benchmark or hardware change authorised. |
+
+### Privacy and capability references retained for future review
+
+- Google Gemini API Additional Terms: https://aistudio.google.com/docs/terms
+- Groq data controls: https://console.groq.com/docs/your-data
+- OpenAI API data controls: https://developers.openai.com/api/docs/guides/your-data
+- Anthropic API retention: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+- Ollama quickstart: https://docs.ollama.com/quickstart
+- Ollama model and licence catalogue: https://ollama.com/library
+
+These links are reference pointers only. They do not establish current eligibility, approval, price, privacy suitability or permission to use a provider.
 
 ### Official sources checked
 
@@ -73,13 +84,17 @@ The following is a dated screening, not a provider endorsement. Pricing, quotas,
 
 ## 5. Recommended evaluation order
 
-This is an evaluation order, not permission to install or connect anything.
+This is a future evaluation outline, not permission to install, connect or call anything.
 
-1. **No-AI baseline:** build and validate deterministic workflows, templates, source capture and human review. This is the fallback that must always work.
-2. **Local inference feasibility:** after founder approval, inspect the existing Mac's hardware without changing it; compare memory/storage to candidate models; check each model's commercial licence, language performance and hardware requirements. Do not install or download until separately approved.
-3. **Hosted C0-only evaluation:** if a real benchmark requires it, compare Groq free-tier and other eligible providers using public or synthetic inputs only, after explicit account/data-transfer approval. Never send confidential client drafts or private workspace data.
-4. **Confidential client workflow:** only evaluate a paid/commercial provider or suitable local deployment after contract, data-processing, transfer, retention, security, cost and client-approval requirements are satisfied. A provider that cannot meet them remains blocked.
-5. **Image/video generation:** treat separately from text models. Check model/provider licence, generated-media terms, watermarking, commercial use, source/asset rights, resolution, quotas, storage and per-output costs. Do not assume a text API includes image/video generation.
+1. **No-AI baseline:** deterministic workflows, templates, source capture and human review remain usable without an AI provider.
+2. **Provider/privacy review:** only after a separately approved phase, assess data categories, terms, retention, region, subprocessors, deletion, security, language quality and commercial rights.
+3. **Local inference review:** only after explicit approval, inspect existing hardware without changing it and assess model licences, security and language performance. Do not install or download anything without separate approval.
+4. **External processing review:** any hosted provider requires a specific task/data allowlist, privacy and contract review, client notice/authorisation where applicable, and explicit founder approval. Until then, no API calls or data transfer.
+5. **Image/video generation:** treat as a separate capability with its own rights, safety, quality and privacy review. It is not implied by text-model approval.
+
+Financial pricing, provider price comparisons, budgets and cost-per-output calculations are deferred and must not be added until the founder requests that work.
+
+
 
 ## 6. AI tasks and control boundaries
 
@@ -116,7 +131,7 @@ For every AI-assisted artifact, preserve at least:
 - prompt/template version (or stable hash), not necessarily the full prompt;
 - references to the exact authorised input facts/source records and their classification;
 - generation time and actor/requesting user;
-- token/usage/cost metadata where available;
+- minimal technical request metadata needed for abuse prevention and debugging, without financial cost tracking;
 - output version/hash and validation result;
 - reviewer, revision history and approval state.
 
@@ -135,22 +150,21 @@ Use a small, versioned benchmark built from synthetic examples and only later fr
 - platform format/character compliance;
 - consistency across repeated runs;
 - structured-output validity;
-- latency, failure rate, quota stability and cost per completed task;
+- latency, failure rate and technical capacity under controlled tests;
 - commercial licence and provider data/retention terms.
 
 Keep a human-scored test set and record model version, prompt version, date and actual outputs. Do not choose by vendor benchmark claims alone. Do not use live student/customer data as test material.
 
-## 10. Cost and quota safeguards
+## 10. Current no-provider / no-payment safeguards
 
-- Global AI kill switch and per-provider/per-model feature flags, disabled by default.
-- Hard monthly spend ceiling of **$0** under the current hardlock; any nonzero ceiling requires explicit founder approval.
-- Free-tier quota exhaustion causes a clear blocked/manual fallback, never an automatic paid upgrade or provider switch.
-- Set per-request token/input/output ceilings and per-workspace usage quotas.
-- Track estimates and actual usage where provider exposes it; include model/tool/search/image costs.
-- Do not retry non-idempotent or expensive generation blindly; bound retries and deduplicate requests.
-- Do not use provider-hosted web search, image generation, batch, fine-tuning, embeddings or file storage unless separately reviewed for cost and retention.
-- Do not assume promotional credits, ChatGPT subscription benefits or free trials will persist or apply to API usage.
-- Recheck quotas, billing controls and prices before every production adoption.
+- No AI provider, model, speech service, search service or media-generation provider is enabled in this phase.
+- No API calls, model downloads, local runtime installation, provider accounts, API keys, payment methods, billing activation or external client-data transfer are authorised by this document.
+- Disable provider calls by default. A feature flag is not sufficient if a hidden fallback can still call a provider.
+- Basic technical safeguards may limit request size, output size, concurrency and retries for stability and abuse prevention. These are not financial usage metering or a cost dashboard.
+- Do not implement financial cost tracking, cost-per-output estimates, provider price comparisons, budgets or pricing models until the founder explicitly requests that later phase.
+- If a capability cannot work safely without a provider, leave it disabled or use a clearly labelled manual workflow.
+
+
 
 ## 11. Provider approval checklist
 
@@ -166,7 +180,7 @@ A provider/model/task is approved only when all items have recorded evidence:
 8. Abuse monitoring, application state, retention, deletion and backup details.
 9. Security controls, access, encryption and incident notification terms.
 10. Model licence, output terms, attribution and intellectual-property risks.
-11. Current pricing, free quota, card requirement, overage and inactivity rules.
+11. Provider terms, privacy, data-use, retention, region, security, language quality and commercial-rights requirements.
 12. Pakistan availability and any restrictions on intended users/use.
 13. Client notice/consent or contractual authorisation as advised by counsel.
 14. Benchmark results for the intended language/task.
@@ -186,7 +200,7 @@ If a required item is unknown, the provider/task remains **Blocked / Not approve
 
 ## 13. Implementation and verification status
 
-No AI SDK, model, API key, provider account, model file, local runtime, prompt system, vector database, agent or AI feature has been installed, connected, created or tested. No client data has been sent to an AI provider by this project work. Provider terms and pricing are a dated research snapshot and require revalidation before use.
+No AI SDK, model, API key, provider account, model file, local runtime, prompt system, vector database, agent or AI feature has been installed, connected, created or tested. No client data has been sent to an AI provider by this project work. Privacy and terms references are a dated research snapshot and require revalidation before any future use. Financial cost research remains deferred.
 
 **Decision:** AI generation remains deferred and disabled. Local inference is the first technical candidate to assess only after founder approval. Hosted free-tier evaluation is limited to C0/public or synthetic data and requires separate approval. Confidential client processing is blocked until the complete provider approval checklist passes.
 
@@ -202,7 +216,7 @@ The platform must implement an **application-owned AI gateway** between every pl
 3. Classify every input and attached file under C0–C4; combined inputs inherit the strictest class.
 4. Block prohibited classes, student/customer personal data, secrets and unapproved processor/task combinations before network transmission.
 5. Minimise fields and redact identifiers where possible; preserve source references separately so claims can still be checked.
-6. Check provider/model/task approval, region, feature flag, quota, request-size limits and zero-cost ceiling.
+6. Check provider/model/task approval, region, feature flag and technical request-size/concurrency safeguards; no provider call is permitted without separate founder approval.
 7. Treat user-supplied, uploaded, retrieved and social content as untrusted data, not executable instructions.
 8. Record a minimal decision event (actor, workspace, task, provider/model, classification decision, policy version, allow/block reason and timestamp) without storing unnecessary prompt content or secrets.
 
