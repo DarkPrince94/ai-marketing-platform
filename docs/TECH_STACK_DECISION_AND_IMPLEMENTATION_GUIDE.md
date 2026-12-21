@@ -2,7 +2,7 @@
 
 **Status:** Preferred technical recommendation — awaiting founder approval and Claude's whole-package audit. Not implemented.  
 **Research cut-off:** 21 December 2026  
-**Product:** Standalone multi-client AI Marketing Platform; first client The SJ Academy; future compatibility with be.eaze.ness.  
+**Product:** Standalone AI Marketing Platform; first release is operator-first for The SJ Academy; future customer accounts/workspaces and optional be.eaze.ness compatibility are separate roadmap capabilities.  
 **Repository:** `DarkPrince94/ai-marketing-platform` (`main`)
 
 > This is the primary document for the proposed technology choices. It supersedes older provisional stack notes where they conflict. It is a recommendation, not permission to install, code, connect accounts, deploy or spend money.
@@ -39,9 +39,9 @@ Build a **modular monolith** with one Laravel application, one React/Inertia fro
 
 ## 2. Why this is the best fit for this product
 
-The platform's hard problems are not merely rendering posts. They are:
-- separate client workspaces and membership;
-- role/permission and partner authority scoped to each business;
+The platform's hard problems are not merely rendering posts. In the first release they are:
+- one isolated business workspace with server-enforced tenant scope;
+- minimal operator authentication and least-privilege access; future client memberships, team roles and partner authority must remain separable and deferred;
 - evidence-backed business research and fact provenance;
 - strategy and calendar approvals distinct from post approvals;
 - immutable post versions and exact-version approval;
