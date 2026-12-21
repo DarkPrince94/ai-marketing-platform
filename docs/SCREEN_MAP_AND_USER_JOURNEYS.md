@@ -299,7 +299,7 @@ Do not imply that the platform itself published the post. Do not mark a post “
 5. Revocation blocks subsequent access and invalidates outstanding actions where required.
 6. The audit trail retains the membership change.
 
-**Controls:** Avoid a complicated custom role builder in the first release. Start with owner and contributor permissions; add operator membership separately.
+**Controls:** Client owner/contributor roles and operator membership are future-state only. The first release uses one authenticated operator and external client review; no client role builder or membership screen is present.
 
 ## 6. First MVP screen set
 
@@ -376,7 +376,7 @@ Notifications should reveal minimal information on lock screens and email previe
 
 ## 10. Open decisions before implementation
 
-1. Confirm whether client contributors may approve posts by default, or whether only the client owner can approve in the first release. Proposed safer default: owner only, with explicit delegation later.
+1. Future-state decision: whether client contributors may approve posts by default, or whether approval remains owner-only with explicit delegation. This is not a first-release decision because client accounts are excluded.
 2. Confirm whether the marketing operator may record publication confirmation, or whether client confirmation is required. Proposed default: either may record it, but the source/actor must be visible and “client-reported” must remain distinct from independently verified.
 3. Confirm whether client-facing reports should include downloadable exports in the first release. Proposed default: on-screen basic report first; export after access and data handling are specified.
 4. During onboarding, suggest locally relevant languages based on the business's country, region/state, city, neighbourhood where useful, served markets and owner-confirmed audience. Let the owner add, remove and prioritise languages. Do not impose a fixed global language list or infer an individual's language from sensitive traits. Show separately which languages are validated for text, speech input, speech output and creative assets; test RTL/mixed-script layouts where relevant.
