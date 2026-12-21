@@ -2,7 +2,7 @@
 
 **Status:** Documentation review completed; proposals remain unapproved.  
 **Audit date:** 21 December 2026  
-**Repository:** `DarkPrince94/ai-marketing-platform` (`main`)  
+**Historical baseline:** `main` (21 December 2026); this original audit predates the operator-first reconciliation branch.  
 **Purpose:** Check whether the current product, domain, module, data, permission, security, user-journey and MVP documents describe one coherent proposed system.
 
 ## 1. Scope reviewed
@@ -261,3 +261,22 @@ Security/privacy architecture; threat-control-test traceability; data classifica
 7. Stack and dependency versions require current compatibility/security review and explicit founder approval before installation or implementation.
 
 **Limitations:** This is a document-level technical/safety review. It is not a penetration test, legal opinion, provider eligibility decision, implementation review or runtime verification.
+
+
+## 8. Final historical-status clarification and pre-Claude cleanup — 21 December 2026
+
+The original findings and conclusions in Sections 1–5 are a **historical audit snapshot** of the earlier multi-user/workspace design. They must not be read as the current first-release baseline. In particular, statements that the first release requires client-owner membership, user memberships across workspaces, workspace switching, partner roles or consolidated dashboards are superseded for the First Product Release.
+
+The current controlling baseline is `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` on branch `docs/reconcile-first-release-scope-2026-12-21`:
+- one minimally authenticated platform operator;
+- one initial The SJ Academy workspace;
+- strict server-enforced workspace isolation;
+- external client review and operator-recorded exact-version approval evidence;
+- manual publishing handoff;
+- no client accounts, portals, invitations, memberships, teams or multi-workspace dashboard in the first release.
+
+Historical multi-user and partnership design remains useful only as future-state reference. The current Claude audit brief must target the reconciliation branch and apply the controlling authority, not the old `main` snapshot.
+
+**Final cleanup performed:** updated the Claude audit brief, blueprint readiness/open-decision sections, first-release approval acceptance criteria and this audit's historical-status label. The master log records the exact changes and limitations.
+
+**Status:** Documentation corrections only. No code, schema, runtime behaviour, legal compliance, provider eligibility or security control was implemented or tested. The branch remains unmerged; `main` is unchanged.
