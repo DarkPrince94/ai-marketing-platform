@@ -299,7 +299,6 @@ All links below were checked for this review date; versions, permissions, terms 
 - YouTube videos.insert: https://developers.google.com/youtube/data/reference/rest/v3/videos/insert
 - YouTube Data API revision history: https://developers.google.com/youtube/data/revision_history
 - Pinterest Create Pin: https://developer.pinterest.com/docs/api/v5/pins-create/
-- X API pricing: https://docs.x.com/x-api/getting-started/pricing
 - Canva developer APIs: https://www.canva.com/help/canva-api/
 
 ## 16. Status
