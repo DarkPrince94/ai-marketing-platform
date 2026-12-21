@@ -6,6 +6,9 @@
 
 This document translates the proposed domain model and MVP into user-facing screens and journeys. It does not select a framework, visual design system, database, hosting provider or implementation approach.
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. First release: one minimally authenticated platform operator, one initial The SJ Academy workspace, strict server-enforced workspace isolation, external client review with exact-version approval evidence recorded by the operator, and manual publishing handoff. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models below are future-state references unless expressly marked First Product Release. This note controls conflicting wording in this file.
+
 ## 1. Experience principles
 
 1. **One workspace at a time.** A user can belong to multiple workspaces, but the active workspace must be visible and every data request must be authorised against it. Never rely on a hidden or mutable workspace selector as the security boundary.
