@@ -177,3 +177,12 @@ The following decisions were identified while consolidating the blueprint. They 
 **Decision:** First release uses one minimally authenticated platform operator and one initial The SJ Academy workspace. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in this release. Client review is external; the operator records explicit approval evidence against the exact content version. AI/voice/provider activation remains subject to separate privacy, quality, zero-payment and founder-approval gates.
 
 **Status:** Founder-directed reconciliation accepted in conversation on 21 December 2026; recorded for documentation consistency. This does not approve implementation, a technology stack, providers, payments or deployment.
+
+
+## FDR-054 — External client approval evidence standard
+
+**Decision required:** Define the accepted external channels and minimum evidence needed before the operator records client approval against an exact content version.
+
+**Recommendation:** Name the authorised client approver in the workspace record; preserve the exact review candidate/version/hash; record the approver's identity, explicit decision, timestamp, confirmation channel and a proportionate evidence reference; treat ambiguous, missing or contradictory confirmation as unapproved. Do not rely on screenshots alone where a stronger traceable record is available. Keep private client messages and unnecessary personal data out of routine marketing storage.
+
+**Status:** Open design decision; must be resolved before implementation of the approval-recording workflow or acceptance of real client content.
