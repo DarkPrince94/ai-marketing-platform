@@ -81,3 +81,7 @@ A modular monolith is the provisional design direction: one application, one aut
 ## 8. Status and validation
 
 This document describes proposed logical boundaries, not implemented code or database tables. No module, API, connector, AI provider, social account or deployment has been activated. Validate these boundaries against the screen map, domain workflow, schema, security controls and MVP acceptance criteria before implementation approval.
+
+## First Product Release blueprint reconciliation — 21 December 2026
+
+See `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md` as the controlling product-level reference. The older operator-only access description is superseded: design a standalone customer product with its own identity and isolated business workspaces. Keep the initial membership/role model simple, but do not create an architecture that requires a rebuild to support customer-owned accounts. Add explicit module boundaries for voice interaction, multilingual localisation/variant management, SEO/trend intelligence, AI context/memory and usage/cost metering. AI remains subordinate to deterministic identity, permission, approval, quota and workflow services. Keep physical, digital and hybrid business-market logic explicit. Future be.eaze.ness integration remains optional and API/event-boundary based. These are proposed boundaries; founder approval and implementation remain pending.
