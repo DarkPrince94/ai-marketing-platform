@@ -1787,3 +1787,6 @@ This stage remains a documentation review, not an independent penetration test, 
 **Unchanged:** `START_HERE.md` already points to the controlling authority and correct reading order; no change was necessary. The controlling scope authority remains unchanged.
 
 **Verification boundary:** After writes, fetch all six changed files back from the named branch, verify key markers and inspect the final diff/PR. This verifies saved documentation only. It is not a complete semantic audit of every sentence in every repository file, a code review, runtime/security test, legal review or provider eligibility check. Claude's independent whole-repository audit remains necessary. No implementation, provider activation, payment, account connection, merge or deployment is authorised.
+
+
+**Final verification follow-up:** A fetch-back phrase check exposed two remaining first-release handoff criteria that still referred to client membership. Updated AC-H01 and AC-H05 in `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` to check the operator's current authority and workspace assignment/scope, while explicitly reserving client membership/role checks for future-state multi-user access. This additional correction is part of the same final cleanup.
