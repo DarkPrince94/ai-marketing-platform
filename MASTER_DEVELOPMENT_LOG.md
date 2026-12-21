@@ -1790,3 +1790,5 @@ This stage remains a documentation review, not an independent penetration test, 
 
 
 **Final verification follow-up:** A fetch-back phrase check exposed two remaining first-release handoff criteria that still referred to client membership. Updated AC-H01 and AC-H05 in `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` to check the operator's current authority and workspace assignment/scope, while explicitly reserving client membership/role checks for future-state multi-user access. This additional correction is part of the same final cleanup.
+
+**Additional no-cost/open-decision cleanup:** Removed the remaining references that could imply current cost-planning work or first-release client-owner/member decisions: pilot validation now refers to privacy/terms/data-transfer approval rather than a cost gate; acceptance criteria now defer financial estimates, remove the obsolete owner-vs-contributor approval question and invitation-route decision, use payment/contract status rather than provider price records, and state the no-payment hosting gate. These are documentation clarifications only.
