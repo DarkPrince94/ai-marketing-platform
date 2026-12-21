@@ -1706,3 +1706,12 @@ Initial documentation files were created on the default branch and fetched back 
 - **Capability distinction:** Text, speech input, speech output and creative-generation language support must be represented separately. Do not claim a language/capability as supported until appropriate native-speaker and quality tests pass. RTL and mixed-script requirements apply where relevant.
 - **Documents updated:** `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`, `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md`, `docs/FOUNDER_DECISION_REGISTER.md` and `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`.
 - **Status:** Documentation update committed and fetched back from `main`; expected region-aware selection language verified in the blueprint, acceptance criteria, traceability matrix, decision register and onboarding journey. This confirms document persistence and key wording, not implementation or runtime behaviour. No language providers, APIs, accounts or paid services activated.
+
+
+### 2026-12-21 — Cost planning deferred by founder
+
+- **Founder direction:** Keep the current project phase no-cost; do not add cost estimates, budgets, pricing models, subscription/monetisation plans or financial operating-cost breakdowns yet. Cost planning is for a later phase when explicitly requested.
+- **Hardlock retained:** No paid APIs/model calls, subscriptions, provider plans, payment methods, billing activation, paid hosting/domains/infrastructure, hidden paid fallback or unapproved overages. Free-tier availability does not override privacy, terms, eligibility or explicit approval.
+- **Product planning adjustment:** Remove detailed cost-model planning from the current First Product Release blueprint. Keep only technical usage/capacity safeguards where required for stability and abuse prevention; do not add a financial cost dashboard or cost metering to current release scope.
+- **Documents updated:** `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`, `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `START_HERE.md`.
+- **Status:** Documentation update only; fetch-back verification pending. No paid services, provider accounts, API keys or billing activated.
