@@ -1,10 +1,26 @@
-# First MVP Acceptance Criteria
+# First Product Release Acceptance Criteria
 
-**Status:** Proposed testable requirements — not approved for implementation  
+**Status:** Proposed testable requirements — not approved for implementation. Historical MVP criteria are subordinate to the controlling blueprint.  
 **Date:** 21 December 2026  
+**Controlling product document:** `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`.
 **Related documents:** `docs/ARCHITECTURE_OPTIONS_AND_MVP.md`, `docs/DOMAIN_MODEL_AND_WORKFLOW.md`, `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`
 
 This document defines observable outcomes that must be true before the first-client MVP can be called usable. It is framework-neutral and does not imply that any feature has been built or tested.
+
+## Controlling First Product Release direction — 21 December 2026
+
+The older single-operator / one-client / no-AI MVP boundary below is historical and is superseded where it conflicts with `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`. The First Product Release is a standalone customer-usable product with its own accounts and isolated business workspaces. The exact initial membership/role model remains a founder decision, but an operator-only architecture is not acceptable as the product's long-term foundation.
+
+The following capability areas are part of the First Product Release product design and must have testable criteria before implementation:
+- AI-assisted business understanding and context-aware assistance, with deterministic application controls retaining authority.
+- Text and first-class voice interaction, with recognition uncertainty surfaced and consequential instructions confirmed.
+- Native regional-language interaction/content quality; language coverage is only claimed after native-speaker testing. Interaction language, content language and asset-level language are independently configurable.
+- Linked but independently editable and approvable multilingual campaign/post variants; changes to one variant do not overwrite another.
+- Evidence-aware SEO, local/neighbourhood keyword and trend intelligence; verified data, estimates, AI suggestions and unknowns are clearly distinguished. No fabricated search volumes.
+- Relevant-post notifications only for confirmed competitors, with category/service/audience and served-market relevance, source link, observation time, factual excerpt and uncertainty. No broad competitor analysis in this release.
+- Business-model support for physical, digital and hybrid businesses.
+
+AI/provider activation, client-data transfer, voice/media/search services, social OAuth, automated publishing, paid services and production deployment remain subject to separate cost, privacy, eligibility and founder-approval gates. Exact-version human approval remains mandatory.
 
 ## 1. Release boundary
 
