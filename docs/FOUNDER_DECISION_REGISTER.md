@@ -152,3 +152,18 @@ This register is a consolidation of open questions from the architecture, databa
 **AI direction:** OpenAI is the proposed initial primary AI provider, with Claude and Gemini retained as alternatives/benchmarks. This is a design direction only. API activation, client-data transmission to a hosted provider, paid usage, image/video services and any billing remain subject to separate explicit approval and the existing zero-payment hardlock.
 
 **Not approved by this decision:** Any API key creation or use, payment method, billing activation, paid model call, social OAuth/account connection, automated publishing, advertising spend, production hosting or deployment.
+
+
+## 13. First Product Release blueprint decisions
+
+The following decisions were identified while consolidating the blueprint. They remain pending unless explicitly approved later.
+
+| ID | Decision required | Recommendation / alternatives and consequence | Trigger | Status |
+|---|---|---|---|---|
+| FDR-046 | Approve the standalone customer account and business-workspace model for the First Product Release. | Recommendation: customer-owned accounts and isolated business workspaces from day one; keep initial role complexity small, but do not build an operator-only product. Decide workspace ownership, account recovery, basic member roles and support access before identity implementation. | Before identity/workspace schema and UI. | Pending |
+| FDR-047 | Select the initial native-language support set and acceptance threshold. | Recommendation: design for English, Urdu, Roman Urdu, Sindhi, Pashto and Punjabi, but only claim each language after native-speaker testing of writing, comprehension, cultural fit, mixed-script/RTL where relevant and factual consistency. | Before language-specific UI/content acceptance is finalised. | Pending |
+| FDR-048 | Confirm voice availability and launch gating. | Recommendation: voice is a core interaction alongside text; enable each language/provider combination only after quality, privacy, latency, accessibility and cost checks. Keep typed interaction fully usable. | Before voice provider selection or first public launch. | Pending / external validation |
+| FDR-049 | Approve the SEO/trend evidence policy and source shortlist. | Recommendation: distinguish verified source data, first-party data, estimates, AI suggestions and unknowns; never fabricate volumes. Source licensing, geography, freshness and cost must be reviewed. | Before search/trend source activation. | Pending / external validation |
+| FDR-050 | Confirm first-release account membership and approval permissions. | Recommendation: workspace owner can approve exact post versions; any additional approver must be explicitly delegated and audited. Decide whether a second member role is needed at launch. | Before identity and approval UI. | Pending |
+| FDR-051 | Confirm first-release AI data-transfer policy and provider task allowlist. | Recommendation: no client-data transmission until provider terms, retention, region, training use, subprocessors, client authorisation and cost are reviewed and separately approved. | Before hosted AI integration. | Pending |
+| FDR-052 | Confirm the implementation vertical slice after architecture audit. | Recommendation: identity/workspace isolation → business facts/provenance and memory → AI context boundary → content/versioning/exact approval → manual handoff. Build a small coherent end-to-end slice before broad module expansion. | After independent audit and stack approval. | Deferred |
