@@ -107,7 +107,7 @@ Legend: **Yes** = allowed by default; **Limited** = only within assigned workspa
 - Workspace closure is a separate process from member removal.
 - Platform admin may suspend access for a documented security/operational reason, but must not silently purge client data.
 
-## 5. First-release safe defaults
+## 5. Future multi-user safe defaults (not part of the first release)
 
 Recommended initial configuration:
 1. Client owner is the only post approver.
@@ -131,7 +131,7 @@ Recommended initial configuration:
 - Audit records are append-only to normal users. Any privileged correction must itself be recorded.
 - Test direct URL/API access and stale sessions, not just the interface.
 
-## 7. Open questions
+## 7. Open questions for a future multi-user release
 
 - Confirm owner-only post approval for first release (recommended).
 - Confirm whether client owner may delegate approval to named contributors later.
