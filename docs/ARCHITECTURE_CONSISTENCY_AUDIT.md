@@ -215,3 +215,20 @@ Resolved first-release model:
 Broader customer identity, membership, role, hierarchy, multi-workspace and dashboard designs are future-state references only. They must not be used as first-release implementation requirements. The operator-first decision does not reduce authentication, workspace isolation, least privilege, auditability, provenance, privacy, backup/recovery or exact-version approval requirements.
 
 This pass is a documentation reconciliation, not an implementation, legal/security review, stack approval or runtime test. All changed files must be fetched back and checked; any residual conflicting section must be corrected before the independent whole-package review.
+
+
+## 9. Fourth consistency pass — semantic operator-first reconciliation (21 December 2026)
+
+A deeper review of PR #1 found that the initial authority banners did not remove several contradictory first-release descriptions in the body of supporting documents. In particular, the blueprint still described self-service customer registration and workspace membership as first-release baseline; acceptance criteria and schema subsets still included client invitations/memberships; and the screen map still described in-product client onboarding, approvals and reports.
+
+Corrections made on the reconciliation branch:
+- `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`: replaced the conflicting proposed first-release customer-account baseline with the operator-first release baseline; broader account/workspace membership model is future-state.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`: corrected controlling release statement and workspace-access acceptance criteria; customer-facing daily allowance is future-state, not MVP.
+- `docs/DOMAIN_MODEL_AND_WORKFLOW.md`: replaced the first-release client-role permission table with the single-operator/external-approver model; clarified the domain reconciliation.
+- `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md`: corrected the proposed MVP table subset to exclude client membership and invitation tables; clarified no financial cost metering in this phase.
+- `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`: corrected initial workspace setup, onboarding, external review/approval, reporting and future team journeys.
+- `docs/ROLE_AND_PERMISSION_MATRIX.md`: labelled multi-user defaults and open questions as future-state only.
+
+The standalone scope, one initial The SJ Academy workspace, strict server-side isolation, exact-version external approval evidence, manual handoff, gated AI/provider capability and no-cost planning constraint remain unchanged. This pass changes documentation only. It does not approve a stack, schema, implementation, provider, payment, deployment or legal position.
+
+**Verification status:** The changed files were fetched back from the branch after updates. Remaining references to memberships, invitations, client roles and multiple workspaces are retained only as clearly identified future-state design, or as controls explicitly excluded from the first release. This is semantic document review, not runtime/security/legal verification. PR remains unmerged.
