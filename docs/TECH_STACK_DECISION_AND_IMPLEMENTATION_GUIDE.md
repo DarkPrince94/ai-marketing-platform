@@ -7,6 +7,8 @@
 
 > This is the primary document for the proposed technology choices. It supersedes older provisional stack notes where they conflict. It is a recommendation, not permission to install, code, connect accounts, deploy or spend money.
 
+> **First-release scope:** This stack is being evaluated for one minimally authenticated platform operator and one initial The SJ Academy workspace. Client accounts, invitations, memberships, team roles and multi-workspace switching are future-state only. The stack and modular-monolith recommendation remain unapproved; verify current supported versions, security advisories and compatibility before any separately authorised implementation.
+
 ## 1. Executive decision
 
 Build a **modular monolith** with one Laravel application, one React/Inertia frontend, one PostgreSQL database, and separately runnable background workers using the same codebase.
