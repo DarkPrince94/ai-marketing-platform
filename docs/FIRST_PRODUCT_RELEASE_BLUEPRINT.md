@@ -36,16 +36,16 @@ The product is standalone. It has its own identity, user authentication, busines
 
 The product should support multiple independent customers and businesses from its foundations. Each business has an isolated workspace. One customer account may eventually manage more than one business, and a business may later have multiple authorised members.
 
-**Proposed first-release account baseline:**
-- A person can register/sign in to the standalone product.
-- An authenticated user can create and manage an authorised business workspace.
-- Each workspace has an owner and a clear authority boundary.
-- Workspace data, files, AI context, research, notifications, approvals, reports and usage are tenant-scoped.
-- The initial release may keep team/role administration deliberately simple, but it must not be architected as a private operator-only tool that would need rebuilding to become a customer product.
-- A limited, audited support/operator role may exist for operating the service; it must not imply routine unrestricted access to client content.
-- Invitations, delegated roles and larger teams can be staged, but account ownership, workspace ownership, access revocation and tenant isolation must be designed from day one.
+**First Product Release operating baseline (controlling):**
+- One minimally authenticated platform operator signs in to the standalone product.
+- The operator works in one initial The SJ Academy business workspace.
+- No client login, client portal, invitation, client membership, team seat, client-managed role or multi-workspace switcher is included.
+- The workspace is a strict server-enforced data boundary for every record, file, search, export, notification and background task.
+- The named client approver remains an external person. The operator records explicit approval evidence against the exact immutable content version only after receiving the client's confirmation.
+- The data model may preserve clean expansion paths, but future customer accounts, multiple workspaces and team access are not first-release dependencies or launch features.
+- Platform/operator access does not grant unrestricted access beyond the operator's assigned workspace and duties.
 
-This proposed baseline supersedes older descriptions of the First Product Release as a single operator-only workspace with no client login. The exact first-release member/role matrix remains a founder decision before identity implementation.
+This operator-first baseline supersedes the broader customer-account and membership proposals elsewhere in this blueprint for the First Product Release. Those broader models are future-state only and require a separate founder-approved scope.
 
 ### 2.2 Supported business models
 
