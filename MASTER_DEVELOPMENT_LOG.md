@@ -1772,7 +1772,7 @@ This stage remains a documentation review, not an independent penetration test, 
 
 ## 2026-12-21 — Final pre-Claude documentation cleanup
 
-**Status:** Executed on `docs/reconcile-first-release-scope-2026-12-21`; fetch-back verification pending in this operation. This is documentation reconciliation only.
+**Status:** Executed on `docs/reconcile-first-release-scope-2026-12-21`; fetch-back verification completed: all targeted documents were re-fetched from this branch and key scope/approval/no-cost markers were checked. This is documentation reconciliation only.
 
 **Reason:** A focused final review found stale current-instruction wording in the old Claude audit brief, the blueprint's implementation gates/open decisions, several approval acceptance criteria, and the original architecture audit's historical conclusions.
 
@@ -1792,3 +1792,5 @@ This stage remains a documentation review, not an independent penetration test, 
 **Final verification follow-up:** A fetch-back phrase check exposed two remaining first-release handoff criteria that still referred to client membership. Updated AC-H01 and AC-H05 in `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` to check the operator's current authority and workspace assignment/scope, while explicitly reserving client membership/role checks for future-state multi-user access. This additional correction is part of the same final cleanup.
 
 **Additional no-cost/open-decision cleanup:** Removed the remaining references that could imply current cost-planning work or first-release client-owner/member decisions: pilot validation now refers to privacy/terms/data-transfer approval rather than a cost gate; acceptance criteria now defer financial estimates, remove the obsolete owner-vs-contributor approval question and invitation-route decision, use payment/contract status rather than provider price records, and state the no-payment hosting gate. These are documentation clarifications only.
+
+**Final fetch-back result:** The updated Claude brief, blueprint, acceptance criteria, architecture audit, founder decision register and this log were re-fetched from the working branch. The current branch target, read-only audit boundary, operator-first approval/handoff criteria, no-cost planning constraint, historical audit label and FDR-008 supersession were confirmed. The controlling authority and `START_HERE.md` were also re-fetched; both remain consistent. The branch's draft PR is still open and unmerged. This is documentation persistence and targeted consistency verification, not proof that every sentence in the entire repository is contradiction-free.
