@@ -340,7 +340,7 @@ If any critical item cannot be delivered safely within the approved zero-payment
 - Log storage, monitoring and incident alert route.
 - Upload scanning/re-encoding capability and allowed file formats.
 - Legal privacy notice, service terms, processor agreements and incident notification obligations.
-- Security testing tools and independent penetration-test budget/timing.
+- Security testing tools and independent penetration-test scope/timing, subject to later feasibility review.
 
 ## 17. Current implementation status
 
