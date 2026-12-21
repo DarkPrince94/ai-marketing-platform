@@ -199,3 +199,22 @@ These additions are product/design documentation only. They do not verify free-s
 | Exact client approval without client login | Product-first scope decision; approval invalidation/final gate rules | Required | Named external approver; operator records explicit confirmation, method, time and evidence against exact version/hash. No confirmation means unapproved. |
 | Client accounts, memberships, invitations, roles and management | Role matrix and action-level catalogue (future reference) | Deferred | Add later as a separable layer; not an MVP dependency. |
 | Wider be.eaze.ness hierarchy, partnership and multi-business management | `docs/BEEAZENESS_MULTI_BUSINESS_AND_PARTNERSHIP_MODEL.md` | Excluded | Wider ecosystem reference only; future integration requires separate design. |
+
+
+## 13. First Product Release blueprint reconciliation — 21 December 2026
+
+The controlling product-level reference is `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`. Earlier rows that describe a single operator-only workspace, English-only or no integrated AI first release are historical proposals and must not be used to narrow the newer product direction. This reconciliation does not approve implementation or paid/provider activation.
+
+| ID | Requirement | Design coverage | First Product Release coverage | Status / remaining control |
+|---|---|---|---|---|
+| REQ-060 | Standalone customer accounts and isolated business workspaces, independent of be.eaze.ness. | First Product Release Blueprint Sections 1–2 and 12. | Account/workspace foundation required; exact initial membership/role matrix pending. | **Partial / founder decision.** Reconcile identity, access and permission documents; do not retain operator-only architecture. |
+| REQ-061 | Integrated AI business understanding and context-aware assistance. | Blueprint Sections 4 and 13; existing AI provider gateway/security design. | Core product capability; provider/data/cost gates remain separate. | **Partial.** Define context, retrieval, correction, provenance and acceptance tests. |
+| REQ-062 | First-class voice input/output alongside text. | Blueprint Section 5. | Core interaction direction; language/provider quality must be validated. | **Partial / external validation.** No provider activated. |
+| REQ-063 | Native regional-language interaction and marketing content, including independent interaction/content/asset language settings. | Blueprint Section 6. | Core product direction; individual languages are only claimed after native-speaker tests. | **Partial.** Define launch language set, script/RTL tests and voice coverage. |
+| REQ-064 | Linked multilingual content variants that remain independently editable and approvable. | Blueprint Sections 6–7. | Required; each material version has its own approval state. | **Partial.** Add domain/schema and concurrency tests. |
+| REQ-065 | Evidence-aware local SEO, keyword and trend intelligence. | Blueprint Section 8 and existing performance-marketing design. | Core product direction; source availability and metrics must be verified. | **Partial / research gate.** Never fabricate search volumes or trends. |
+| REQ-066 | First-release competitor notifications only for relevant posts from confirmed competitors. | Blueprint Section 9 and competitor-intelligence design. | Included with permitted public-source access, match explanation, source link and timestamp. | **Partially covered.** Validate each source's terms, API eligibility, permitted fields, freshness and cost. |
+| REQ-067 | Support physical, digital and hybrid business models. | Blueprint Sections 2.2 and 9. | Required in the business model and relevance logic. | **Partial.** Add representative acceptance scenarios for each model. |
+| REQ-068 | Future be.eaze.ness integration is optional and API/event-boundary based. | Blueprint Sections 1 and 12. | No dependency in standalone release. | **Covered as design direction.** Integration contract remains future work. |
+
+The detailed acceptance tests must be added to the relevant journey-specific criteria before implementation. No row in this matrix means a feature has been built, provider-enabled or tested.
