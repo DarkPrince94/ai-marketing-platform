@@ -5,6 +5,9 @@
 **Product:** Standalone AI Marketing Platform (independent product; no be.eaze.ness hierarchy dependency)  
 **First client:** The SJ Academy
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. First release: one minimally authenticated platform operator, one initial The SJ Academy workspace, strict server-enforced workspace isolation, external client review with exact-version approval evidence recorded by the operator, and manual publishing handoff. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models below are future-state references unless expressly marked First Product Release. This note controls conflicting wording in this file.
+
 ## 1. Decision context
 
 The platform must support isolated business workspaces, client-owned brand and social data, evidence-backed research, strategy and content planning, individual post approvals, revision history, controlled publishing and reporting. The current hard rule is no paid services, payment details, billing activation or unapproved account connections. Client content must never publish without explicit approval of the exact version being published.
