@@ -1715,3 +1715,16 @@ Initial documentation files were created on the default branch and fetched back 
 - **Product planning adjustment:** Remove detailed cost-model planning from the current First Product Release blueprint. Keep only technical usage/capacity safeguards where required for stability and abuse prevention; do not add a financial cost dashboard or cost metering to current release scope.
 - **Documents updated:** `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`, `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `START_HERE.md`.
 - **Status:** Documentation update fetched back from `main`; the no-cost scope and deferred cost-planning wording were verified in the blueprint, acceptance criteria and project entry guide. This confirms document persistence and key wording only. No paid services, provider accounts, API keys or billing activated.
+
+
+## 2026-12-21 — First-release scope reconciliation
+
+**Status:** Executed on branch `docs/reconcile-first-release-scope-2026-12-21`; pending review/merge. The founder asked that the repository be made consistent after the initial audit and accepted the operator-first reconciliation direction.
+
+The controlling first-release boundary is now recorded in `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md`. It resolves conflicting descriptions as follows: one minimally authenticated platform operator; one initial The SJ Academy workspace; strict server-enforced workspace isolation; external client review with exact-version approval evidence recorded by the operator; manual publishing handoff. Customer/client accounts and portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching and consolidated dashboards are deferred. AI, voice, regional-language and external-provider capabilities remain design goals but are not treated as enabled until their individual quality, privacy, zero-payment and founder-approval gates pass.
+
+No-cost planning remains in force. No costs/pricing work, paid service, provider activation, payment, deployment or application implementation is authorised by this documentation change. Existing proposed architecture, stack, security and operational controls remain unapproved/unimplemented until separately reviewed and accepted.
+
+Files reconciled in this change: `START_HERE.md`, `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`, `docs/PRODUCT_FIRST_SCOPE_AND_SEPARATION_DECISION.md`, `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `docs/ARCHITECTURE_OPTIONS_AND_MVP.md`, `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md`, `docs/PROPOSED_APPLICATION_MODULE_BOUNDARIES.md`, `docs/DOMAIN_MODEL_AND_WORKFLOW.md`, `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md`, `docs/ROLE_AND_PERMISSION_MATRIX.md`, `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`, `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md`, `docs/FOUNDER_DECISION_REGISTER.md`, `docs/ARCHITECTURE_CONSISTENCY_AUDIT.md`, and this log.
+
+Verification required after writes: fetch every changed file from the working branch, confirm the scope authority marker and key boundary statements, inspect the resulting diff/PR, and report any remaining contradictions. Fetch-back confirms persistence and marker presence; it does not prove semantic completeness, implementation, runtime behaviour or security.
