@@ -381,7 +381,7 @@ Notifications should reveal minimal information on lock screens and email previe
 1. Confirm whether client contributors may approve posts by default, or whether only the client owner can approve in the first release. Proposed safer default: owner only, with explicit delegation later.
 2. Confirm whether the marketing operator may record publication confirmation, or whether client confirmation is required. Proposed default: either may record it, but the source/actor must be visible and “client-reported” must remain distinct from independently verified.
 3. Confirm whether client-facing reports should include downloadable exports in the first release. Proposed default: on-screen basic report first; export after access and data handling are specified.
-4. Confirm the first release language requirement. Proposed default: English first, with language-ready layout and no hard-coded English-only assumptions; Urdu can be added when translation and RTL requirements are approved.
+4. During onboarding, suggest locally relevant languages based on the business's country, region/state, city, neighbourhood where useful, served markets and owner-confirmed audience. Let the owner add, remove and prioritise languages. Do not impose a fixed global language list or infer an individual's language from sensitive traits. Show separately which languages are validated for text, speech input, speech output and creative assets; test RTL/mixed-script layouts where relevant.
 5. Confirm invitation and notification delivery route only after free-tier, privacy and reliability checks.
 
 **Implementation status:** No screens, UI, routes, code, database, integrations or notifications have been implemented. This is a proposed user-experience design awaiting review.
