@@ -20,7 +20,7 @@ The following capability areas are part of the First Product Release product des
 - Relevant-post notifications only for confirmed competitors, with category/service/audience and served-market relevance, source link, observation time, factual excerpt and uncertainty. No broad competitor analysis in this release.
 - Business-model support for physical, digital and hybrid businesses.
 
-AI/provider activation, client-data transfer, voice/media/search services, social OAuth, automated publishing, paid services and production deployment remain subject to separate cost, privacy, eligibility and founder-approval gates. Exact-version human approval remains mandatory.
+AI/provider activation, client-data transfer, voice/media/search services, social OAuth, automated publishing, paid services and production deployment remain subject to separate privacy, eligibility and founder-approval gates; detailed cost planning is deferred, and no paid dependency is allowed. Exact-version human approval remains mandatory.
 
 ## 1. Release boundary
 
@@ -335,7 +335,7 @@ The MVP must not be declared ready for real client data until all applicable gat
 5. **Data gate:** export, retention, deletion, backup and recovery behaviour are documented and tested.
 6. **Accessibility gate:** core client review tasks pass keyboard and mobile checks.
 7. **Operations gate:** runtime components, secrets, logs, monitoring and restore/recovery are understood.
-8. **Cost gate:** every required runtime and inference component has a documented no-payment route within quotas; no payment card or billing activation is assumed.
+8. **Cost gate:** the current development and planning scope uses no paid dependencies; no payment card, billing activation or paid fallback is allowed. Detailed cost estimates and financial planning are deferred.
 9. **Licence gate:** all selected dependencies and any reused source are reviewed for commercial use and copyleft obligations.
 10. **Client gate:** The SJ Academy confirms business facts, brand assets, approver identities and the manual handoff process.
 
