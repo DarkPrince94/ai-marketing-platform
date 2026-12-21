@@ -559,8 +559,8 @@ These criteria preserve the complete product direction. Their phase labels preve
 - The MVP connects business learning, manual research, strategy, calendar, content, exact-version approval, manual handoff and basic sourced reporting as one traceable workflow.
 - Later phases may add automated measurement and optimisation. Calendar approval never substitutes for individual post approval; any execution rechecks the exact approved version and authority.
 
-**AC-PM02 — Daily post allowance is transparent (MVP: simple product allowance)**
-- MVP client sees a configured daily product allowance, used/remaining count and scheduled reservations where applicable.
+**AC-PM02 — Daily post allowance is transparent (future customer-facing quota feature; not first release)**
+- In a future customer-facing release, a client may see a configured daily product allowance, used/remaining count and scheduled reservations where applicable.
 - Posters, static images, carousels and videos follow documented counting rules; cross-posts to separate destinations count separately.
 - Do not set a numeric allowance until the actual operating capacity is validated. In the manual-publishing MVP, do not imply that the product knows live platform/account quotas.
 - Later phases may add separate verified platform/account limits and processing/storage/AI quotas, with source and revalidation date. No hidden overage or paid fallback.
