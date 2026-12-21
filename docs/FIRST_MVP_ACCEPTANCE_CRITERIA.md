@@ -7,6 +7,9 @@
 
 This document defines observable outcomes that must be true before the first-client MVP can be called usable. It is framework-neutral and does not imply that any feature has been built or tested.
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. The first release is operator-first: one minimally authenticated platform operator and one initial The SJ Academy workspace. No client logins/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. Client approval is collected externally and recorded against the exact content version. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models described below are future-state references unless expressly marked First Product Release. This note controls any conflicting wording in this file.  
+
 ## Controlling First Product Release direction — 21 December 2026
 
 The older single-operator / one-client / no-AI MVP boundary below is historical and is superseded where it conflicts with `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`. The First Product Release is a standalone customer-usable product with its own accounts and isolated business workspaces. The exact initial membership/role model remains a founder decision, but an operator-only architecture is not acceptable as the product's long-term foundation.
