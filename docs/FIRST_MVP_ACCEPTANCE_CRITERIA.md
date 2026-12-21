@@ -14,8 +14,8 @@ The first-client MVP supports one isolated workspace for The SJ Academy, with a 
 
 The complete product vision is larger than the first release. Acceptance criteria elsewhere in this file may describe later phases; an ID existing here does **not** automatically make it an MVP launch requirement. The phase assigned below is authoritative until the founder changes it.
 
-- **First-client MVP:** one workspace, confirmed business knowledge, manually researched market/competitors, strategy and calendar, content drafts, exact-version review/approval, manual publishing handoff, basic sourced reporting, and a simple visible daily product allowance.
-- **Next phases:** richer performance analytics, evidence-led optimisation recommendations, automated quota/provider-limit discovery, and opt-in competitor alerts after public-source and platform capability checks.
+- **First Product Release:** one workspace, confirmed business knowledge, manually researched market/competitors, strategy and calendar, content drafts, exact-version review/approval, manual publishing handoff, basic sourced reporting, a simple visible daily product allowance, and narrowly scoped notifications about relevant posts from confirmed competitors where permitted public-source access is available.
+- **Next phases:** richer performance analytics, evidence-led optimisation recommendations, automated quota/provider-limit discovery, and expanded competitor intelligence (such as broader monitoring, strategic analysis and comparisons) after public-source and platform capability checks.
 - **Later / separately authorised:** paid advertising execution and automated social publishing. These require separate founder approval, provider eligibility and any required budget/cost gate.
 
 The first MVP does not need AI automation to prove the workflow. Manual research and operator-authored content must remain usable.
@@ -38,7 +38,7 @@ Excluded:
 - Paid AI/model inference or any service requiring payment/billing activation.
 - Billing, subscriptions, public API/MCP, webhooks and complex role builder.
 - Advanced analytics or unsupported attribution.
-- Automated competitor monitoring/alerts, automated optimisation and paid advertising execution. Manual competitor research and basic metric recording remain in scope.
+- Broad or comprehensive automated competitor monitoring, competitor strategy analysis, price comparisons and popularity/sales inference; automated optimisation and paid advertising execution. The limited relevant-post notifications defined in AC-PM06 are included in the First Product Release. Manual competitor research and basic metric recording remain in scope.
 
 
 ## 2. Acceptance criteria by journey
@@ -559,9 +559,12 @@ These criteria preserve the complete product direction. Their phase labels preve
 - No ad account connection, paid campaign, boost, spend, bid or budget change occurs without explicit authority and a defined budget cap.
 - Organic workflows remain usable without paid advertising. This criterion does not authorise any paid activity.
 
-**AC-PM06 — Competitor monitoring is opt-in, public-information-only and locally relevant (later; manual research in MVP)**
-- MVP supports operator-recorded, dated manual competitor research with source, relevance and confidence.
-- Later workflow: confirm business category/location; let the owner define the radius or service area; discover candidate competitors through permitted sources; show source and relevance; require owner review before adding candidates to the monitored list; then monitor only selected public websites/profiles through source-specific permitted methods.
+**AC-PM06 — Competitor activity notifications are narrowly relevant; expanded intelligence is later (First Product Release + later phases)**
+- First Product Release: allow the business owner/operator to maintain a confirmed competitor list. Notify the client only when a permitted, accessible public post from one of those competitors is relevant to the client's own confirmed business category, products/services, audience or service area. Do not notify for every competitor post or unrelated activity.
+- Each notification is concise and factual: competitor name, platform/source, link to the exact original post, observation time, and a short excerpt/summary of the relevant activity. Where clearly readable, extract relevant product/service names, advertised prices, discounts or offer conditions. Label uncertain, incomplete or ambiguous extraction; never guess missing details. The original post remains the source of truth.
+- Apply category/service overlap and geographic or served-market relevance so unrelated businesses are filtered out. The owner can correct or remove a competitor and mute/pause notifications.
+- This initial capability is an activity alert, not a competitor-analysis product: no strategy assessment, price benchmarking, product popularity/sales inference, recommendations or lengthy reports are required in the First Product Release.
+- Later workflow may expand discovery: confirm business category/location; let the owner define the radius or service area; discover candidate competitors through permitted sources; show source and relevance; require owner review before adding candidates to the monitored list; then monitor selected public websites/profiles through source-specific permitted methods.
 - Only information viewable by an ordinary member of the public without another person's login, private-group membership, credentials or restriction bypass may be considered. Public visibility does not itself grant permission to scrape, store, index, copy or reuse content; source terms, API rules, privacy requirements and applicable law still apply.
 - Later monitoring may detect permitted public posts/site changes, stated products/services, promotions/discounts/offers and publicly visible engagement counters. Catalogue matches must point to a client-confirmed catalogue item; promotion classifications must show evidence and uncertainty.
 - Every observation/alert links to its public source and records capture time, last-checked time, relevance, confidence and source coverage. Owners can correct, exclude, pause or remove competitors and mute/dismiss alerts.
