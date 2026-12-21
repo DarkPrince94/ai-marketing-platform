@@ -6,6 +6,9 @@
 **First pilot business:** The SJ Academy  
 **Authority:** This blueprint consolidates the founder's recorded product direction and identifies proposals/open decisions. It does not authorise code, installation, provider activation, account connections, payments, hosting or deployment.
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. The first release is operator-first: one minimally authenticated platform operator and one initial The SJ Academy workspace. No client logins/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. Client approval is collected externally and recorded against the exact content version. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models described below are future-state references unless expressly marked First Product Release. This note controls any conflicting wording in this file.  
+
 ## 1. Purpose and controlling product direction
 
 Build a complete, independently usable and sellable AI marketing workplace for businesses. It must make marketing understandable and manageable for owners without requiring marketing or technical expertise. The experience should be simple; the underlying system should be capable.
