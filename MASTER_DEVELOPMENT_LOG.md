@@ -1728,3 +1728,14 @@ No-cost planning remains in force. No costs/pricing work, paid service, provider
 The new controlling file `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` was added. Files reconciled in this change: `START_HERE.md`, `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`, `docs/PRODUCT_FIRST_SCOPE_AND_SEPARATION_DECISION.md`, `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `docs/ARCHITECTURE_OPTIONS_AND_MVP.md`, `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md`, `docs/PROPOSED_APPLICATION_MODULE_BOUNDARIES.md`, `docs/DOMAIN_MODEL_AND_WORKFLOW.md`, `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md`, `docs/ROLE_AND_PERMISSION_MATRIX.md`, `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`, `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md`, `docs/FOUNDER_DECISION_REGISTER.md`, `docs/ARCHITECTURE_CONSISTENCY_AUDIT.md`, and this log.
 
 Verification required after writes: fetch every changed file from the working branch, confirm the scope authority marker and key boundary statements, inspect the resulting diff/PR, and report any remaining contradictions. Fetch-back confirms persistence and marker presence; it does not prove semantic completeness, implementation, runtime behaviour or security.
+
+
+## 2026-12-21 — Second semantic consistency pass
+
+**Status:** Executed on `docs/reconcile-first-release-scope-2026-12-21`; pending review/merge. A deeper read of the PR found that authority banners alone did not resolve all contradictory first-release wording. The blueprint, acceptance criteria, domain model, proposed schema and screen journeys still contained older customer-account, client-membership, invitation and in-product client-portal assumptions.
+
+Those contradictions have now been corrected in the affected documents. The First Product Release remains one minimally authenticated operator and one initial The SJ Academy workspace, with strict server-enforced workspace isolation; client review occurs externally and exact-version approval evidence is recorded by the operator; publishing handoff is manual. Client accounts/portals, invitations, memberships, teams, multi-workspace switching and customer-facing quota views are future-state only. The proposed MVP schema subset no longer calls for client membership or invitation tables. Financial cost metering remains out of scope.
+
+Files updated in this pass: `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`, `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `docs/DOMAIN_MODEL_AND_WORKFLOW.md`, `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md`, `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`, and `docs/ROLE_AND_PERMISSION_MATRIX.md`.
+
+Verification required: fetch each changed file from the branch, inspect the controlling sections and search for remaining first-release references to client accounts/memberships/invitations/multi-workspace access. Fetch-back verifies persistence and the reviewed wording only; no implementation, runtime, security, legal, provider, payment or deployment work is implied.
