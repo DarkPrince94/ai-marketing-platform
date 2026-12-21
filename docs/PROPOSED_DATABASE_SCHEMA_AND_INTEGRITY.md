@@ -531,3 +531,7 @@ For the initial MVP:
 - keep future user identity, membership, roles and permissions in a separable layer so they can be added without changing the marketing-domain ownership model.
 
 The earlier multi-business/partnership compatibility section is retained as historical future-design context only and is not a reason to build those tables now. This override does not weaken authentication, workspace isolation, exact-version approval, auditability or deletion/recovery safeguards. No schema or code has been implemented.
+
+## First Product Release blueprint reconciliation — 21 December 2026
+
+Reconcile this proposed schema with `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md` before migrations are approved. In particular, verify that the schema can represent standalone user accounts, business workspaces and explicit memberships/authority; provenance-aware business facts and corrections; AI task/context metadata without storing unnecessary prompts or secrets; speech/language preferences; independently versioned multilingual content variants and per-version approvals; SEO/trend observations with evidence class, source, geography, period and freshness; competitor alert match reasons and original post links; business model and served-market distinctions; and per-workspace usage/cost metering. Preserve tenant isolation across relational records, search, files, queues, caches and notifications. This is a reconciliation checklist, not an approved schema or claim of implementation.
