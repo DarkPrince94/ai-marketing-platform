@@ -4,6 +4,9 @@
 **Applies to:** AI Marketing Platform product design and first implementation scope  
 **Supersedes:** Any earlier assumption that the wider be.eaze.ness hierarchy, partnership model or management system is a dependency of this product.
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. The first release is operator-first: one minimally authenticated platform operator and one initial The SJ Academy workspace. No client logins/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. Client approval is collected externally and recorded against the exact content version. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models described below are future-state references unless expressly marked First Product Release. This note controls any conflicting wording in this file.  
+
 ## 1. Founder direction
 
 Build the AI Marketing Platform as a standalone product first. Do not import, reproduce or depend on the organisational hierarchy designed for the wider be.eaze.ness ecosystem.
