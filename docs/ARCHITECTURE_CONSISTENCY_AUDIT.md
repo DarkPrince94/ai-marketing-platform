@@ -197,3 +197,21 @@ Current authoritative scope is `docs/PRODUCT_FIRST_SCOPE_AND_SEPARATION_DECISION
 - mandatory workspace isolation, operator security, auditability, provenance and exact-version approval remain.
 
 The older hierarchy/partnership material is retained only for the separate wider be.eaze.ness ecosystem. The architecture consistency audit must be rerun against the corrected scope before the independent Claude audit is authorised. No implementation or runtime verification is implied.
+
+
+## 8. Third consistency pass — operator-first release boundary (21 December 2026)
+
+The initial audit identified conflicting standalone-customer-account and operator-only descriptions. The founder asked for repository-wide consistency and accepted the operator-first reconciliation direction. The controlling interpretation is now `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md`.
+
+Resolved first-release model:
+- One minimally authenticated platform operator.
+- One initial The SJ Academy workspace; enforce workspace scoping everywhere from the start.
+- No customer/client login, portal, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated multi-business dashboard in the first release.
+- Client review occurs externally; the operator records explicit approval evidence against the exact immutable content version.
+- Manual publishing handoff; automated publishing remains separately gated.
+- AI, voice, regional-language, creative and research-provider capabilities are product direction but remain disabled unless individual provider/privacy/quality/zero-payment and founder approval gates pass.
+- No-cost planning remains in force; no cost estimates or pricing work until requested.
+
+Broader customer identity, membership, role, hierarchy, multi-workspace and dashboard designs are future-state references only. They must not be used as first-release implementation requirements. The operator-first decision does not reduce authentication, workspace isolation, least privilege, auditability, provenance, privacy, backup/recovery or exact-version approval requirements.
+
+This pass is a documentation reconciliation, not an implementation, legal/security review, stack approval or runtime test. All changed files must be fetched back and checked; any residual conflicting section must be corrected before the independent whole-package review.
