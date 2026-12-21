@@ -12,7 +12,7 @@ This document defines observable outcomes that must be true before the first-cli
 
 ## Controlling First Product Release direction — 21 December 2026
 
-The older single-operator / one-client / no-AI MVP boundary below is historical and is superseded where it conflicts with `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`. The First Product Release is a standalone customer-usable product with its own accounts and isolated business workspaces. The exact initial membership/role model remains a founder decision, but an operator-only architecture is not acceptable as the product's long-term foundation.
+The operator-first scope in `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` controls this document. The first release is a usable standalone operator product for one initial The SJ Academy workspace. Future customer accounts, client memberships, invitations, team roles and multi-workspace access are deferred; they are not first-release acceptance requirements.
 
 The following capability areas are part of the First Product Release product design and must have testable criteria before implementation:
 - AI-assisted business understanding and context-aware assistance, with deterministic application controls retaining authority.
@@ -33,15 +33,15 @@ The first-client MVP supports one isolated workspace for The SJ Academy, with a 
 
 The complete product vision is larger than the first release. Acceptance criteria elsewhere in this file may describe later phases; an ID existing here does **not** automatically make it an MVP launch requirement. The phase assigned below is authoritative until the founder changes it.
 
-- **First Product Release:** one workspace, confirmed business knowledge, manually researched market/competitors, strategy and calendar, content drafts, exact-version review/approval, manual publishing handoff, basic sourced reporting, a simple visible daily product allowance, and narrowly scoped notifications about relevant posts from confirmed competitors where permitted public-source access is available.
+- **First Product Release:** one operator and one isolated The SJ Academy workspace; confirmed business knowledge; permitted manual market/competitor research; strategy and calendar; content drafts; externally obtained exact-version client approval recorded by the operator; manual publishing handoff; basic sourced reporting; basic technical capacity/abuse safeguards; and narrowly scoped notifications about relevant posts from confirmed competitors where permitted public-source access is validated. No client accounts or memberships.
 - **Next phases:** richer performance analytics, evidence-led optimisation recommendations, automated quota/provider-limit discovery, and expanded competitor intelligence (such as broader monitoring, strategic analysis and comparisons) after public-source and platform capability checks.
 - **Later / separately authorised:** paid advertising execution and automated social publishing. These require separate founder approval, provider eligibility and any required budget/cost gate.
 
-The first MVP does not need AI automation to prove the workflow. Manual research and operator-authored content must remain usable.
+The first release must remain usable if gated AI, voice, creative-generation or external research providers are unavailable. Manual research and operator-authored content are the baseline; no unapproved provider is assumed to work.
 
 Included:
-- Platform owner creates a workspace and invites its client owner.
-- Client supplies and confirms business information.
+- The authenticated platform operator creates and manages the initial isolated The SJ Academy workspace.
+- The operator collects and records business information; the named client approver confirms material facts externally, and the operator records the source and confirmation evidence.
 - Operator records dated public research and evidence.
 - Operator maintains a basic brand library.
 - Operator proposes strategy and calendar for separate client decisions.
@@ -64,15 +64,16 @@ Excluded:
 
 ### A. Workspace creation and access
 
-**AC-W01 — Create an isolated workspace**
-- Given an authorised platform owner, when they create a workspace with valid minimum details, then a new workspace is created with a unique identity and no client content from another workspace.
-- The initial client owner is invited to that workspace only.
-- The creation event and actor are recorded.
+**AC-W01 — Create the initial isolated workspace**
+- The authenticated platform operator can create or initialise the single The SJ Academy workspace.
+- The workspace receives a unique identity and no data from any other workspace.
+- The creation event and operator are recorded.
 
-**AC-W02 — Workspace membership controls access**
-- A user can access a workspace only with an active membership and appropriate permission.
-- Removing membership prevents subsequent requests from reading or changing that workspace's protected data.
-- A stale browser tab, guessed record ID or direct API request cannot bypass the check.
+**AC-W02 — Operator access is workspace-scoped**
+- The authenticated operator can access only the workspace explicitly assigned to the operator for the current session/task.
+- Every read, write, search, file, export, notification and background task is scoped and checked server-side against that workspace.
+- A stale browser tab, guessed record ID, altered workspace identifier or direct API request cannot bypass the check.
+- Client membership, invitations and client-managed roles are not required for this release.
 
 **AC-W03 — Multiple workspace memberships (future multi-workspace release gate; not required to launch the first SJ Academy workspace)**
 - A user who belongs to two workspaces can switch between them.
