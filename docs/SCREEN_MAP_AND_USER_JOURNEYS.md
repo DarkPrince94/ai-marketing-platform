@@ -11,7 +11,7 @@ This document translates the proposed domain model and MVP into user-facing scre
 
 ## 1. Experience principles
 
-1. **One workspace at a time.** A user can belong to multiple workspaces, but the active workspace must be visible and every data request must be authorised against it. Never rely on a hidden or mutable workspace selector as the security boundary.
+1. **One initial workspace.** The operator works in the The SJ Academy workspace; no multi-workspace switcher or client account is part of this release. Every data request must still be authorised server-side against the workspace scope. Never rely on a hidden or mutable workspace selector as the security boundary.
 2. **Different jobs, different interfaces.** Platform administration, marketing production and client review should not be mixed into one crowded dashboard.
 3. **Evidence before claims.** Business facts and research observations show their source and status. Unknown information stays visibly unknown.
 4. **Approval is explicit and version-specific.** Strategy, calendar and individual content approvals are separate. A calendar approval never approves a post for publication.
@@ -73,7 +73,7 @@ Client pages should use plain language and explain what an action means. The cli
 |---|---|---|---|
 | Platform overview | Show workspace count, onboarding state and operational attention items | Open workspace, inspect issue | Yes, minimal |
 | Workspace list | Find and manage client workspaces | Create, open, suspend with reason | Yes |
-| Create workspace | Establish a tenant and invite its owner | Enter business name, assign initial owner | Yes |
+| Initialise The SJ Academy workspace | Establish the pilot tenant | Enter confirmed business identity and minimum setup details | Yes |
 | Workspace access view | Not required in the MVP | Client memberships and role management are deferred | No |
 | Platform activity | Trace administrative and sensitive actions | Filter and inspect audit events | Minimal audit view |
 | System health | Show whether core services are operating | Inspect status and failures | Defer detailed monitoring |
@@ -206,18 +206,15 @@ Do not imply that the platform itself published the post. Do not mark a post “
 
 ## 5. User journeys
 
-### Journey 1 — Platform owner creates the first client workspace
+### Journey 1 — Operator initialises The SJ Academy workspace
 
-1. Owner opens Platform Overview.
-2. Owner chooses Create Workspace.
-3. Owner enters the business name and the minimum workspace details.
-4. Owner invites the authorised client owner.
-5. System creates an isolated workspace and owner membership.
-6. Owner assigns a marketing operator to that workspace.
-7. Owner sees the workspace onboarding status.
-8. Client receives an invitation and completes sign-in.
+1. The authenticated platform operator opens the product.
+2. The operator initialises the single The SJ Academy workspace.
+3. The system creates the isolated workspace and records the operator's authorised workspace scope.
+4. The operator sees the workspace onboarding status and completes the business profile.
+5. The operator records the named external client approver and the agreed confirmation channel; no client account is created.
 
-**Controls:** No social credentials requested. No cross-workspace content visible. All invitations and membership changes are audited.
+**Controls:** No client invitation, client membership or social credentials are requested. No cross-workspace content is visible. Workspace creation and access are audited.
 
 ### Journey 2 — Client completes business onboarding
 
@@ -308,10 +305,11 @@ Do not imply that the platform itself published the post. Do not mark a post “
 
 To keep the first release small, the minimum practical screen set is:
 
-**Platform owner**
-1. Platform overview / workspace list.
-2. Create workspace and invite owner.
-3. Workspace access and basic audit view.
+**Platform operator**
+1. Sign-in.
+2. The SJ Academy workspace overview.
+3. Business profile and evidence.
+4. Basic audit/status view.
 
 **Marketing operator**
 1. Assigned workspace overview.
@@ -325,14 +323,11 @@ To keep the first release small, the minimum practical screen set is:
 9. Manual publishing handoff and confirmation.
 10. Basic reports.
 
-**Client**
-1. Home / attention list.
-2. Business profile confirmation.
-3. Strategy review.
-4. Calendar review.
-5. Post review and decision.
-6. Handoff/published list.
-7. Basic reports.
+**External client review (outside the product)**
+1. Receive review material through an agreed external channel.
+2. Confirm facts or provide feedback.
+3. Approve or request changes to the exact content version.
+4. Operator records the decision, approver identity, timestamp, confirmation method and evidence/reference in the product.
 8. Minimal team settings for the owner.
 
 These are logical screens, not necessarily separate pages. Related views can share a page if that makes the workflow simpler. Do not create a large number of screens just to mirror database entities.
