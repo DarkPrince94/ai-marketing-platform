@@ -344,21 +344,21 @@ The MVP must not be declared ready for real client data until all applicable gat
 3. **Approval gate:** exact-version approval and handoff checks pass, including direct-route negative tests.
 4. **Evidence gate:** claims retain provenance and unsupported business facts cannot be presented as verified.
 5. **Data gate:** export, retention, deletion, backup and recovery behaviour are documented and tested.
-6. **Accessibility gate:** core client review tasks pass keyboard and mobile checks.
+6. **Accessibility gate:** operator-facing workflows and external approval-evidence capture have task-based keyboard, mobile and assistive-technology acceptance criteria.
 7. **Operations gate:** runtime components, secrets, logs, monitoring and restore/recovery are understood.
-8. **Cost gate:** the current development and planning scope uses no paid dependencies; no payment card, billing activation or paid fallback is allowed. Detailed cost estimates and financial planning are deferred.
+8. **No-cost gate:** the current development/planning scope uses no paid dependencies; no payment card, billing activation or paid fallback is allowed. Detailed cost estimates and financial planning remain deferred.
 9. **Licence gate:** all selected dependencies and any reused source are reviewed for commercial use and copyleft obligations.
-10. **Client gate:** The SJ Academy confirms business facts, brand assets, approver identities and the manual handoff process.
+10. **Client gate:** The SJ Academy confirms business facts, brand assets, the named external approver and the manual review/handoff process.
 
 Automated social publishing has its own later gate and is not part of this MVP release.
 
 ## 6. Decisions still requiring user approval
 
-- Whether only the client owner can approve posts initially (recommended safe default), or selected contributors may also approve.
-- Whether operator and client may both record publication confirmation, with provenance shown (recommended), or client confirmation is mandatory.
+- The external client approval evidence and confirmation method before the approval-recording workflow is implemented (see FDR-054).
+- Whether the client, operator or both may record publication confirmation, with actor and source provenance shown.
 - Whether downloadable reports are needed in the first release (recommended: defer until access/export controls are designed).
-- How region-aware language suggestions, owner confirmation and per-capability language availability are presented; do not assume an English-only or fixed-language launch. Define measurable native-speaker tests for each language/capability enabled.
-- Which no-cost invitation/notification route is acceptable after privacy and reliability checks.
+- How region-aware language suggestions, owner confirmation and per-capability language availability are presented; define measurable native-speaker tests for each language/capability enabled.
+- Future client invitations/notifications are not first-release decisions and remain deferred.
 
 ## 7. Current implementation status
 
@@ -444,7 +444,7 @@ See `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`. These are proposed accept
 ### Social-provider readiness and future publishing gate
 
 **AC-SOC01 — Provider capabilities are explicit and dated**
-- Every provider/account-type capability has an official source, check date, API version, scope, review/access status, media limits, rate limit and cost record.
+- Every provider/account-type capability has an official source, check date, API version, scope, review/access status, media limits, rate limit and payment/contract-requirement status. Do not add financial estimates or provider price comparisons in the current phase.
 - Unknown or stale capability is unavailable; one platform's support is never inferred for another.
 
 **AC-SOC02 — Granted permissions are verified**
@@ -548,7 +548,7 @@ See `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md`. Criteria are proposed
 - Application rollback is not assumed to reverse data migrations; database restore is treated as disaster recovery, with deletion/hold reconciliation.
 
 **AC-DEP07 — Operational prerequisites are proven**
-- Hosting meets the approved cost, persistence, privacy, backup, key-recovery, restore, monitoring and support requirements before real client data is accepted.
+- Any proposed hosting route must satisfy the no-payment, persistence, privacy, backup, key-recovery, restore, monitoring and support gates before real client data is accepted. No hosting route is approved by this criterion.
 - RPO/RTO are claimed only after timed restore evidence.
 
 **AC-DEP08 — Release evidence is complete**
