@@ -5,6 +5,9 @@
 **Scope:** First-client MVP for The SJ Academy, with a path to multiple isolated client workspaces  
 **Framework/database:** Intentionally unspecified
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. First release: one minimally authenticated platform operator, one initial The SJ Academy workspace, strict server-enforced workspace isolation, external client review with exact-version approval evidence recorded by the operator, and manual publishing handoff. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models below are future-state references unless expressly marked First Product Release. This note controls conflicting wording in this file.
+
 ## 1. Design principles
 
 1. **Workspace-first:** Every client-owned record belongs to one isolated workspace. The initial product uses one authenticated operator; client approval is recorded from a named external approver. No client membership or role system is required.
