@@ -2,11 +2,11 @@
 
 **Status:** Proposed acceptance and test plan — not approved as a compliance claim.  
 **Prepared:** 21 December 2026  
-**Target:** WCAG 2.2 Level AA for the first web release, with task-based usability acceptance for client and operator workflows.
+**Target:** WCAG 2.2 Level AA for the first operator-facing web release, with task-based usability acceptance for operator workflows. External client review occurs outside the application in this release.
 
 ## 1. Purpose and scope
 
-Turn the screen-map accessibility principles into observable tests. This plan covers the responsive web application used by platform owners, marketing operators and client reviewers. It includes keyboard-only use, screen-reader semantics, visual contrast, reflow/zoom, forms, errors, focus, touch targets and the core approval journeys.
+Turn the screen-map accessibility principles into observable tests. This plan covers the responsive first-release application used by the authenticated platform operator. It includes keyboard-only use, screen-reader semantics, visual contrast, reflow/zoom, forms, errors, focus, touch targets and the operator's recording of externally obtained client decisions. Future client-facing screens require a separate test pass.
 
 WCAG 2.2 AA is the engineering target, not a certification or legal-compliance statement. Applicable local laws and contractual accessibility duties require separate review. Automated scans alone cannot prove conformance.
 
@@ -54,22 +54,18 @@ The app must not be described as accessible or WCAG-conformant until the impleme
 
 Test with representative users or participants who have not been coached through the interface. Do not use only the person who built the feature.
 
-### Client owner tasks
-1. Open the correct workspace and identify what needs review.
-2. Confirm or correct a business fact and understand its source/status.
-3. Review a strategy and distinguish approval from a request for changes.
-4. Review a calendar using an agenda/list alternative.
-5. Open a post and identify channel, destination, exact text, media, schedule and timezone.
-6. Approve the exact version or request changes with a meaningful comment.
-7. Compare a revised version with the prior version and understand why an earlier approval no longer applies.
-8. Find a handed-off post and distinguish handoff from verified publication.
+### Platform operator tasks
+1. Open the The SJ Academy workspace and identify what needs attention.
+2. Add or correct a business fact and understand its source/confirmation status.
+3. Review research evidence and distinguish observation, hypothesis, recommendation and unknown.
+4. Prepare a strategy/calendar and record its external review status.
+5. Create/edit a content draft and understand that saving a draft is not approval.
+6. Prepare the exact review candidate for the named external client approver.
+7. Record the client's approval or change request against the exact version, including evidence/reference.
+8. Hand off only the exact approved version and understand a blocked handoff reason.
 
-### Marketing operator tasks
-1. Find the assigned workspace and understand the active workspace context.
-2. Add a dated research source and label a finding as observed, hypothesis, recommendation or unknown.
-3. Create/edit a content draft and understand that saving a draft is not approval.
-4. Respond to client feedback and submit a new version.
-5. Hand off only the exact approved version and understand a blocked handoff reason.
+### Future client-facing tasks (not first-release application acceptance)
+Client-facing portal tasks, in-app review, approval and reporting require a separately approved scope and their own accessibility/usability test plan.
 
 ### Usability pass conditions
 - User completes the task without facilitator intervention for the primary path.
