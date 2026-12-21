@@ -72,3 +72,6 @@ Stage 1 is read-only and produces one consolidated audit. Stage 2 coding begins 
 ## 8. User and management layer
 
 The product must have its own customer identity and account model, with business workspaces and server-enforced isolation from day one. The exact initial membership/role matrix and advanced team administration remain open decisions and may be staged. Do not interpret older operator-only wording as the controlling product direction. Partnership statuses, reporting hierarchy and the wider be.eaze.ness management model are outside this product's scope.
+
+
+**Current cost scope:** Keep planning and development no-cost. Do not add budgets, pricing models, subscriptions, cost estimates or financial cost breakdowns yet. The zero-payment hardlock remains: no paid APIs, provider plans, billing, paid hosting or hidden paid fallback. Detailed cost planning is a later phase, only when the founder requests it.
