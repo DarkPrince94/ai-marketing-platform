@@ -234,7 +234,7 @@ A minimal self-hosted deployment may eventually contain:
 - private object storage;
 - backup process and off-host backup destination.
 
-Each process, storage layer and backup has its own cost, availability, security and recovery requirements. A single server is a failure domain; a free tier is not a production SLA. Do not accept real client data until restore, monitoring, key management and deletion procedures are verified. The provisional pilot operating targets and hosting acceptance checklist are in `docs/OPERATIONAL_SERVICE_OBJECTIVES_AND_INCIDENT_BASELINE.md`.
+Each process, storage layer and backup has its own availability, security and recovery requirements. A single server is a failure domain; a free tier is not a production SLA. Do not accept real client data until restore, monitoring, key management and deletion procedures are verified. The provisional pilot operating targets and hosting acceptance checklist are in `docs/OPERATIONAL_SERVICE_OBJECTIVES_AND_INCIDENT_BASELINE.md`.
 
 ## 13. Options comparison
 
