@@ -5,7 +5,7 @@
 **Controlling product document:** `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`.
 **Related documents:** `docs/ARCHITECTURE_OPTIONS_AND_MVP.md`, `docs/DOMAIN_MODEL_AND_WORKFLOW.md`, `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`
 
-This document defines observable outcomes that must be true before the first-client MVP can be called usable. It is framework-neutral and does not imply that any feature has been built or tested.
+This document defines observable outcomes for the First Product Release and later phases. It is framework-neutral and does not imply that any feature has been built or tested. Historical MVP terminology is retained only where needed to explain older records.
 
 
 > **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. The first release is operator-first: one minimally authenticated platform operator and one initial The SJ Academy workspace. No client logins/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. Client approval is collected externally and recorded against the exact content version. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models described below are future-state references unless expressly marked First Product Release. This note controls any conflicting wording in this file.  
@@ -136,9 +136,10 @@ Excluded:
 - A material edit to caption, channel variant, media, destination or planned time creates a new version or otherwise invalidates the old approval.
 - Earlier versions and decisions remain inspectable.
 
-**AC-P02 — Client sees the exact approval candidate**
-- The review screen shows the exact caption, channel, destination, media and planned time/timezone being approved.
-- The reviewer can inspect the attached media itself, not only its filename.
+**AC-P02 — External reviewer receives the exact approval candidate**
+- The operator can provide the exact caption, channel, destination, media and planned time/timezone to the named external client approver using an agreed external communication method.
+- The approver can inspect the actual attached media, not only its filename.
+- The operator records which exact version was sent for review and the evidence/reference for the response. An in-product client review screen is future-state only.
 
 **AC-P03 — Approval binds to immutable content**
 - An approval identifies one immutable content version and a deterministic snapshot/hash.
@@ -149,9 +150,12 @@ Excluded:
 - No post becomes approved through opening, previewing, commenting, editing, bulk selection or a notification click.
 - Approval is recorded with the authorised reviewer and timestamp.
 
-**AC-P05 — Permission is enforced beyond the interface**
-- A contributor without approval permission cannot approve by calling a direct route/API or manipulating client-side controls.
-- Operator accounts cannot approve client posts unless separately and explicitly authorised.
+**AC-P05 — External approval evidence is recorded without client login (First Product Release)**
+- The client approver is an external named contact; no client account, membership, invitation or portal is required.
+- The operator records the approver identity, explicit decision, confirmation method, timestamp and evidence/reference against the exact immutable content version.
+- The operator cannot create, infer or self-grant client approval. Missing, ambiguous or mismatched confirmation leaves the version unapproved.
+- The approval record is attributable and auditable; any later correction or withdrawal is recorded without erasing the original event.
+- Future client accounts and delegated approval permissions are separate future-state capabilities.
 
 **AC-P06 — Request changes creates an actionable review loop**
 - A reviewer can request changes with a comment.
@@ -164,10 +168,12 @@ Excluded:
 - A change to any bound field creates a new version and requires new approval.
 - Internal-only metadata does not invalidate approval unless it becomes audience/provider-visible.
 
-**AC-P08 — Approval and execution are concurrency-safe**
-- Concurrent edits cannot cause approval of a version different from the one shown to the reviewer.
-- Approval withdrawal, version supersession, membership/permission revocation or workspace suspension blocks later handoff.
-- A stale queued job cannot rely on an earlier approval/permission check.
+**AC-P08 — Approval and handoff are concurrency-safe**
+- The operator records approval only for the exact immutable version and material context presented to the external client.
+- Concurrent edits cannot cause approval of a version different from the one confirmed by the client.
+- Approval withdrawal, version supersession, operator authority revocation or workspace suspension blocks later handoff.
+- A stale queued job cannot rely on an earlier approval or authority check.
+- Client membership and permission revocation checks are future-state only and are not first-release prerequisites.
 
 **AC-P09 — Approval decisions remain immutable**
 - Withdrawal/correction is recorded as a new decision/event; the original approval remains in history.
