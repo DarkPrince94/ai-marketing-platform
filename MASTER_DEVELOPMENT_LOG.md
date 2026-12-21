@@ -1768,3 +1768,22 @@ Technical review findings and release gates:
 7. Proposed stack/version choices require a fresh compatibility/security check and explicit founder approval before installation or coding.
 
 This stage remains a documentation review, not an independent penetration test, legal opinion, provider eligibility decision or runtime verification. PR remains draft and unmerged; `main` remains unchanged.
+
+
+## 2026-12-21 — Final pre-Claude documentation cleanup
+
+**Status:** Executed on `docs/reconcile-first-release-scope-2026-12-21`; fetch-back verification pending in this operation. This is documentation reconciliation only.
+
+**Reason:** A focused final review found stale current-instruction wording in the old Claude audit brief, the blueprint's implementation gates/open decisions, several approval acceptance criteria, and the original architecture audit's historical conclusions.
+
+**Files corrected:**
+- `docs/CLAUDE_ARCHITECTURE_REVIEW_BRIEF.md` — replaced the outdated brief with a single whole-repository, read-only audit assignment targeting this reconciliation branch; removed conflicting multi-client first-release assumptions; stated the no-cost hardlock and current operator-first scope.
+- `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md` — removed the stale first-release membership decision, aligned readiness gates to the operator/external-approval model, and made no-cost planning explicit without adding cost estimates.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — clarified external approval evidence and exact-version review; removed first-release client membership/permission checks from approval criteria; retained client UI/roles as future-state.
+- `docs/ARCHITECTURE_CONSISTENCY_AUDIT.md` — labelled the original multi-user conclusions as historical and superseded for first release.
+- `docs/FOUNDER_DECISION_REGISTER.md` — marked FDR-008 superseded by the operator/external-approver baseline and linked its evidence standard to FDR-054.
+- `MASTER_DEVELOPMENT_LOG.md` — this record.
+
+**Unchanged:** `START_HERE.md` already points to the controlling authority and correct reading order; no change was necessary. The controlling scope authority remains unchanged.
+
+**Verification boundary:** After writes, fetch all six changed files back from the named branch, verify key markers and inspect the final diff/PR. This verifies saved documentation only. It is not a complete semantic audit of every sentence in every repository file, a code review, runtime/security test, legal review or provider eligibility check. Claude's independent whole-repository audit remains necessary. No implementation, provider activation, payment, account connection, merge or deployment is authorised.
