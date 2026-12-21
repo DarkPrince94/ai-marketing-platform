@@ -1697,3 +1697,12 @@ Initial documentation files were created on the default branch and fetched back 
 - **Important correction:** The older operator-only, single-client and no-AI First Product Release description is superseded where it conflicts with the new blueprint. The exact initial membership/role model is not silently assumed; it remains pending founder approval.
 - **Not done:** no application code, schema migration, local installation, AI provider/API key, speech/image/video provider, social OAuth/account connection, paid call, payment/billing activation, hosting, production deployment or runtime test.
 - **Next:** fetch back and verify all changed documents; then perform a consistency review across remaining domain, schema, security, screen-map, AI gateway, technology and acceptance documents. Complete independent architecture audit before implementation approval.
+
+
+### 2026-12-21 — Region-aware language selection decision
+
+- **Founder direction:** Replace the proposed fixed list of English, Urdu, Roman Urdu, Sindhi, Pashto and Punjabi with region-aware language selection.
+- **Requirement:** Suggest locally relevant languages using the business's country/region, city and relevant neighbourhood, actual served markets and owner-confirmed audience needs. The business owner can add, remove and prioritise languages, including languages outside the immediate region. Do not hard-code a permanent global list or infer an individual's language from sensitive traits.
+- **Capability distinction:** Text, speech input, speech output and creative-generation language support must be represented separately. Do not claim a language/capability as supported until appropriate native-speaker and quality tests pass. RTL and mixed-script requirements apply where relevant.
+- **Documents updated:** `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`, `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md`, `docs/FOUNDER_DECISION_REGISTER.md` and `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`.
+- **Status:** Documentation update only; fetch-back verification pending. No language providers, APIs, accounts or paid services activated.
