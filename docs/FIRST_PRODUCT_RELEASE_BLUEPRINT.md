@@ -146,14 +146,14 @@ Language is not a single global setting. Separate at least:
 2. **Content language:** language used for marketing output.
 3. **Asset-level language:** language for each caption, headline, graphic, story, subtitle, voiceover and other creative element.
 
-Initial language direction includes English, Urdu, Roman Urdu, Sindhi, Pashto and Punjabi, with an extensible language catalogue. Exact first-release language coverage must be validated rather than assumed.
+Language availability must be region-aware, not a fixed global list. During onboarding and later profile updates, use the business location (country, province/state, city and relevant neighbourhood where useful), its actual served markets, audience and customer language preferences to suggest locally relevant languages. These suggestions are a starting point, not a restriction: the owner can add, remove or prioritise languages, including languages used by customers outside the immediate region. The catalogue must be extensible and must not hard-code a permanent list of launch languages. Language suggestions must not infer an individual's language from sensitive traits or demographic stereotypes; use geography as a relevance hint and let the business confirm its audience. Actual availability for text, speech input, speech output and creative generation is capability-specific and must be disclosed honestly. Validate each offered language/capability combination before claiming native-quality support.
 
 Quality requirements:
 - Native-quality writing and understanding, not merely literal English-to-language translation.
 - Understand dialects, idioms, cultural context, local expressions, register, tone and code-switching.
 - Distinguish Urdu script from Roman Urdu and handle mixed-script text.
 - Correct directionality and layout for right-to-left scripts, including mixed RTL/LTR content, numbers, punctuation and brand names.
-- Native-speaker review and representative acceptance tests for every language claimed as supported.
+- Native-speaker review and representative acceptance tests for every language/capability combination claimed as supported; prioritise testing based on the regions and customer markets the product actually serves.
 - The user may converse in Roman Urdu, receive an explanation in Urdu, and create English marketing content without changing the whole application language.
 - The user may create one post in one language, separate linked language variants, or a naturally mixed-language post.
 - Campaign variants remain linked to the campaign but each language/version is independently editable, reviewable and approvable. Editing one must never overwrite another.
@@ -161,7 +161,7 @@ Quality requirements:
 - Adapt for the audience and platform; do not translate word-for-word when that would sound unnatural or change meaning.
 - Preserve factual meaning, prices, dates, conditions, names and disclaimers consistently across all language variants.
 
-A language should not be advertised as fully supported until text, voice (if claimed), RTL/layout (where relevant), cultural quality and factual consistency have passed defined tests.
+A language should not be advertised as fully supported until the relevant text, voice input/output (if claimed), RTL/layout (where relevant), cultural quality and factual consistency have passed defined tests. A language may be available for text but not voice, or vice versa, and the interface must show that distinction.
 
 ## 7. Marketing planning, content and creative production
 
@@ -429,7 +429,7 @@ This blueprint does not authorise:
 
 Do not ask all questions at once. Raise each when its trigger is near. Current important decisions include:
 - Exact first-release account ownership, workspace membership and basic role model.
-- Which regional languages are launch-claim languages versus staged support; native-speaker acceptance criteria.
+- How region-based language suggestions are generated and confirmed by the business owner; which languages/capabilities are validated for each served region, with native-speaker acceptance criteria.
 - Voice input/output provider strategy and whether voice must be available at first public launch or enabled only after quality/cost gates.
 - Accessibility target and usability test participants.
 - First implementation vertical slice.
