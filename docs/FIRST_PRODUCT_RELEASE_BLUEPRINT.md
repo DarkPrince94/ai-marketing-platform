@@ -1,0 +1,449 @@
+# First Product Release Blueprint
+
+**Status:** Consolidated design proposal — founder review required; not approved for implementation.  
+**Prepared:** 21 December 2026  
+**Product:** Standalone AI Marketing Platform  
+**First pilot business:** The SJ Academy  
+**Authority:** This blueprint consolidates the founder's recorded product direction and identifies proposals/open decisions. It does not authorise code, installation, provider activation, account connections, payments, hosting or deployment.
+
+## 1. Purpose and controlling product direction
+
+Build a complete, independently usable and sellable AI marketing workplace for businesses. It must make marketing understandable and manageable for owners without requiring marketing or technical expertise. The experience should be simple; the underlying system should be capable.
+
+The product is standalone. It has its own identity, user authentication, business workspaces, data, permissions and complete marketing workflows. It must not depend on the wider be.eaze.ness platform, its hierarchy, partnership model or management system. A future be.eaze.ness integration should use clean, documented APIs/events and stable module boundaries; it is not a first-release dependency.
+
+**First Product Release** means the first substantial customer-usable release. It is not a deliberately crippled demo. Build sound foundations for the core product, then expose capabilities when their quality, safety, legal eligibility and operating cost are validated. Advanced capabilities do not all have to be switched on at launch.
+
+### Controlling rules
+
+1. Recommendations in this document are proposals unless explicitly marked as already approved.
+2. Do not invent business facts, metrics, search volumes, competitor information, prices, customer results or platform capabilities.
+3. Preserve sources, timestamps, freshness, confidence and the distinction between fact, user-provided information, estimate, inference, hypothesis and unknown.
+4. A model is an assistant, not an authority. It cannot approve or publish its own work or execute consequential actions autonomously.
+5. Every post requires approval of its exact immutable version before handoff or any future publishing execution.
+6. No paid API, provider account, API key, payment method, billing activation, paid model call, paid hosting, social OAuth, account connection, automated publishing, advertising spend or production deployment without separate explicit founder approval.
+7. Public visibility does not itself grant permission to collect or retain information. Respect source terms, official APIs, privacy and platform restrictions.
+8. No private account/group access, credential sharing, access-control bypass or prohibited scraping.
+9. The SJ Academy is the first pilot, not the only supported business type.
+10. Do not weaken security, privacy, accessibility, tenant isolation or approval integrity to meet a date or cost target.
+
+## 2. Product boundary and users
+
+### 2.1 Standalone product model
+
+The product should support multiple independent customers and businesses from its foundations. Each business has an isolated workspace. One customer account may eventually manage more than one business, and a business may later have multiple authorised members.
+
+**Proposed first-release account baseline:**
+- A person can register/sign in to the standalone product.
+- An authenticated user can create and manage an authorised business workspace.
+- Each workspace has an owner and a clear authority boundary.
+- Workspace data, files, AI context, research, notifications, approvals, reports and usage are tenant-scoped.
+- The initial release may keep team/role administration deliberately simple, but it must not be architected as a private operator-only tool that would need rebuilding to become a customer product.
+- A limited, audited support/operator role may exist for operating the service; it must not imply routine unrestricted access to client content.
+- Invitations, delegated roles and larger teams can be staged, but account ownership, workspace ownership, access revocation and tenant isolation must be designed from day one.
+
+This proposed baseline supersedes older descriptions of the First Product Release as a single operator-only workspace with no client login. The exact first-release member/role matrix remains a founder decision before identity implementation.
+
+### 2.2 Supported business models
+
+The product must not assume every customer is a local shop. Business profiles should support:
+- Physical businesses: location, catchment area, service radius, walk-in/visit intent.
+- Digital businesses: online services/products, served countries/regions, delivery markets and online pricing.
+- Hybrid businesses: a combination of physical and digital markets.
+
+Industry, offerings, target audience, geography, operating model, goals and constraints are configurable business knowledge, not hard-coded to education or Karachi.
+
+### 2.3 The SJ Academy pilot
+
+Use confirmed facts only:
+- Official name: The SJ Academy.
+- Website: https://darkprince94.github.io/the-sj-academy/
+- Instagram: https://www.instagram.com/thesjacademy/
+- Facebook: https://www.facebook.com/p/The-SJ-Academy-61592103922502/
+- Location: Bihar Colony / Jamshed Road 3, Karachi, Pakistan.
+- Brand palette: white, black and burnt orange #B7410E.
+- Brand belief: “Quality education should not be a privilege.”
+- Approved homepage headline: “Big potential deserves a fair chance.”
+- Academics: O Levels and Sindh Board only. Do not advertise A Levels.
+- Skills programmes: English Language, Office, Digital/IT.
+- Contact: 0312 283 3429; thesjacademy@gmail.com.
+- Delivery: physical tuition with some online classes.
+
+Never invent fees, enrolment, student numbers, results, testimonials, staff credentials, schedules or other missing facts. Student records, student photos, grades, attendance, private parent messages and sensitive personal/family/health information are outside routine marketing data collection.
+
+## 3. Core customer experience
+
+The user should be able to understand the whole business marketing workflow from one clear workspace:
+1. Tell the platform about the business in a natural conversation or structured onboarding.
+2. Confirm the business profile, offerings, audience, geography, goals, brand voice, facts and prohibited claims.
+3. Let the intelligence layer organise and maintain that approved business knowledge.
+4. Review useful market, audience, search and competitor information with sources and freshness.
+5. Ask for a marketing plan or campaign in ordinary language or voice.
+6. Review a practical content calendar.
+7. Generate platform-specific content and creative assets in the required language(s).
+8. Edit, compare, approve or request changes to each exact version.
+9. Hand off approved content for native publication; automated publishing is separately gated.
+10. Review available results and learnings without unsupported attribution.
+11. Receive only relevant, explainable notifications that help the owner act.
+
+The interface should reveal complexity progressively. Use plain language, clear next actions, understandable statuses and sensible defaults. Avoid exposing internal agent names, prompt engineering, model settings or technical workflow machinery to ordinary business owners.
+
+## 4. Integrated business intelligence layer
+
+AI is a core product capability, not a decorative chatbot bolted onto the side.
+
+### 4.1 Business knowledge foundation
+
+Maintain a structured, versioned business knowledge profile containing:
+- Business identity, business model, locations and markets served.
+- Products/services, attributes, prices and offer conditions where owner-confirmed.
+- Audiences, customer needs and buying/use contexts.
+- Goals, constraints, seasonality and campaign priorities.
+- Brand voice, positioning, visual identity and approved assets.
+- Confirmed facts, unsupported claims, prohibited topics and unknowns.
+- Sources, who supplied/confirmed a fact, confirmation date, freshness and correction history.
+
+The business owner must be able to inspect and correct important facts. A correction must not silently rewrite historical content or approved campaigns.
+
+### 4.2 Context and memory
+
+The intelligence layer should retrieve only relevant workspace context for each task. It must keep businesses isolated, avoid mixing facts between customers and distinguish current approved knowledge from old or unverified material.
+
+Memory should be inspectable and correctable. Retain provenance and dates. Stale facts should be flagged for re-confirmation rather than silently treated as current.
+
+### 4.3 AI architecture and authority
+
+Proposed pattern:
+- Deterministic application services own identity, permissions, tenant scope, approvals, quotas, workflow state and publication guards.
+- AI services assist with interpretation, research synthesis, planning, drafting, localisation and explanation.
+- A platform-owned context builder selects approved workspace knowledge and permitted evidence.
+- Input/output gateways enforce data classification, minimisation, provider/task allowlists, cost controls, schema validation and evidence checks.
+- Model output is treated as untrusted and validated before being stored or shown as factual.
+- The model receives no unrestricted tools for consequential actions in the first release.
+- Provider adapters allow models/services to be changed without rewriting business workflows.
+
+Do not create many autonomous agents merely to make the system sound advanced. Use specialised services or workflows where they create measurable value; keep authority and state transitions deterministic.
+
+## 5. Voice-first-class interaction
+
+Voice is a core interaction method alongside text, not a later novelty.
+
+Required product behaviour:
+- Natural speech input for everyday business instructions and questions.
+- Spoken responses where useful, with text always available as a companion/fallback.
+- Users can switch between speaking and typing within the same task.
+- The assistant should understand conversational phrasing, follow-up context, corrections and interruptions as far as the selected technology supports.
+- Ask for confirmation when speech recognition is uncertain about a business name, price, date, amount, public claim or consequential instruction.
+- Show a transcript or interpreted command so users can correct recognition errors before important changes.
+- Voice must obey the same permissions, privacy, approval and no-autonomous-publishing rules as text.
+
+Speech recognition and speech synthesis should sit behind replaceable provider interfaces. Evaluate language coverage, latency, quality, privacy, retention, commercial rights, data region and cost separately. Do not promise equivalent voice quality across every language until it has been tested with native speakers.
+
+## 6. Native multilingual and regional-language capability
+
+Language is not a single global setting. Separate at least:
+1. **Interaction language:** language used to speak with and receive explanations from the assistant.
+2. **Content language:** language used for marketing output.
+3. **Asset-level language:** language for each caption, headline, graphic, story, subtitle, voiceover and other creative element.
+
+Initial language direction includes English, Urdu, Roman Urdu, Sindhi, Pashto and Punjabi, with an extensible language catalogue. Exact first-release language coverage must be validated rather than assumed.
+
+Quality requirements:
+- Native-quality writing and understanding, not merely literal English-to-language translation.
+- Understand dialects, idioms, cultural context, local expressions, register, tone and code-switching.
+- Distinguish Urdu script from Roman Urdu and handle mixed-script text.
+- Correct directionality and layout for right-to-left scripts, including mixed RTL/LTR content, numbers, punctuation and brand names.
+- Native-speaker review and representative acceptance tests for every language claimed as supported.
+- The user may converse in Roman Urdu, receive an explanation in Urdu, and create English marketing content without changing the whole application language.
+- The user may create one post in one language, separate linked language variants, or a naturally mixed-language post.
+- Campaign variants remain linked to the campaign but each language/version is independently editable, reviewable and approvable. Editing one must never overwrite another.
+- The owner can choose language separately for captions, artwork, headlines, stories, video scripts, subtitles and voiceovers.
+- Adapt for the audience and platform; do not translate word-for-word when that would sound unnatural or change meaning.
+- Preserve factual meaning, prices, dates, conditions, names and disclaimers consistently across all language variants.
+
+A language should not be advertised as fully supported until text, voice (if claimed), RTL/layout (where relevant), cultural quality and factual consistency have passed defined tests.
+
+## 7. Marketing planning, content and creative production
+
+### 7.1 Strategy and campaigns
+
+The platform should create business-specific marketing plans based on approved business facts, goals, audience, market evidence, available capacity and constraints. Explain why recommendations are made and distinguish evidence from hypotheses.
+
+### 7.2 Calendar and content
+
+Support monthly and campaign calendars, platform-specific post formats, drafts, revisions, linked language variants and clear workflow states. The calendar is a planning object; approving a strategy or calendar never approves an individual post.
+
+### 7.3 Creative generation
+
+Plan for captions, posters, graphics, carousels, stories, short-video scripts and later image/video generation. Image/video provider choice, quality, rights, limits and costs are separate feasibility decisions. The user must be able to edit assets and text independently where the chosen tool supports it.
+
+### 7.4 Exact-version approval
+
+Every post version must be immutable once submitted for approval. Approval binds to the exact audience-facing copy, language variants, media, links, destination and material publication settings. A material change creates a new version and requires fresh approval. No AI-generated content can approve itself.
+
+## 8. Search, local SEO and trend intelligence
+
+Search intelligence should be integrated into research, planning and content creation, not bolted on as a generic keyword list.
+
+Potential inputs include:
+- Local and neighbourhood search phrases.
+- Search intent and question patterns.
+- Industry and product/service terms.
+- Seasonal, cultural and event-related trends.
+- Regional-language and transliterated keywords.
+- Platform-specific discovery/search behaviour for Google, Instagram, YouTube, Facebook, TikTok and other supported destinations.
+- The business's actual geography or served markets.
+
+For every metric or trend, label the evidence class:
+- Verified third-party data with source, collection date, geography, time window and methodology.
+- First-party business data with source and period.
+- Estimate or modelled range, clearly labelled.
+- AI suggestion or hypothesis, clearly labelled.
+- Unknown / unavailable.
+
+Never fabricate search volume, ranking, trend velocity or keyword difficulty. If a data source does not provide a number, do not invent one. A keyword suggestion is not a verified search trend. Explain whether a phrase is suitable because of evidence, relevance or an explicit hypothesis.
+
+## 9. Competitor intelligence — staged scope
+
+### First Product Release: narrow relevant-post notifications only
+
+The first release includes opt-in notifications about relevant public posts from competitors that the business owner has confirmed.
+
+A post is eligible only when there is a defensible match to the client's business, such as:
+- Category, product/service or audience overlap; and
+- Relevant geography/service area for physical businesses, served market for digital businesses, or a justified combination for hybrid businesses.
+
+A notification should include the competitor name, platform/source, concise factual excerpt or summary, exact original post link, observation time and uncertainty where appropriate. Product/service names, advertised prices, discounts and offer conditions may be extracted only when clearly readable and identifiable. The original post remains the source of truth.
+
+Users can correct/remove a competitor and mute or pause notifications. No alert should be sent merely because a competitor posted something. Coverage may be incomplete or delayed; never promise comprehensive or real-time monitoring.
+
+Use only permitted public sources. Validate source terms, official API eligibility, permitted fields, retention, privacy, freshness, reliability and cost before activating a source. No private access, credentials, circumvention or prohibited scraping. Alerts do not prove sales, popularity or internal competitor performance.
+
+### Later roadmap — preserve, do not build into the first alert scope
+
+- Broader competitor discovery and monitoring.
+- Competitor strategy analysis.
+- Public online price/package comparisons showing whether the client's price is higher or lower where data is comparable.
+- Product/service popularity or sales signals only where reliable, permitted evidence exists.
+- Broader market and competitive intelligence with transparent evidence and uncertainty.
+
+Do not remove these future capabilities from the roadmap. Build replaceable source and observation foundations without turning first-release alerts into broad competitor analysis.
+
+## 10. Performance, reporting and learning
+
+Start with metrics that have a reliable source, definition and time window. Distinguish platform-provided metrics, client-provided reports and self-reported outcomes. Do not imply causal attribution without suitable evidence.
+
+The system may use accumulated approved content and reliable performance observations to improve future recommendations. It must explain what evidence influenced a recommendation, account for missing data and avoid presenting correlation as causation.
+
+Advanced connected analytics, optimisation, paid advertising execution and attribution are staged capabilities. Paid ad spend is never initiated without explicit authorisation and budget controls.
+
+## 11. Social platform integration and publishing
+
+Manual native-platform handoff is an acceptable first-release path. The platform should package the exact approved copy, language variant, media and destination instructions and record handoff separately from publication confirmation.
+
+Automated publishing and analytics integrations require per-platform verification of:
+- Account type and ownership eligibility.
+- Official API permissions/scopes and app review.
+- Commercial/tech-provider requirements where applicable.
+- Supported formats and publishing constraints.
+- Insights availability and definitions.
+- Costs, quotas, rate limits, retention and terms.
+- Client consent and revocation.
+
+No social OAuth, account connection, credential collection or automated publishing is authorised by this blueprint. The original post/content approval invariant applies to every future provider adapter.
+
+## 12. Proposed module boundaries
+
+A modular application is preferred as a design direction, not an approved implementation architecture. Candidate business modules:
+1. Identity, accounts and access.
+2. Business workspaces and business profile.
+3. Business knowledge, facts and memory.
+4. Brand library and asset management.
+5. Research, evidence and source registry.
+6. Audience, market and competitor intelligence.
+7. SEO and trend intelligence.
+8. Strategy, goals and campaigns.
+9. Content calendar and planning.
+10. Content creation, localisation and versioning.
+11. Creative media generation and processing.
+12. Review, approval and revision.
+13. Publishing handoff and future provider adapters.
+14. Performance reporting and learning.
+15. Notifications and preferences.
+16. AI orchestration, context and provider gateways.
+17. Voice interaction and speech provider adapters.
+18. Usage, capacity and cost metering.
+19. Audit, privacy, export and workspace lifecycle.
+
+Modules communicate through explicit application interfaces/events. Avoid circular dependencies and avoid making a model provider or social network the centre of the domain model.
+
+### Future be.eaze.ness integration boundary
+
+Expose stable business/workspace identity references, authorised APIs and documented events. Do not import be.eaze.ness hierarchy, partnership or management entities into this product's core. Future integration must be optional, consented, permission-scoped and reversible. The standalone product must remain fully usable if no be.eaze.ness connection exists.
+
+## 13. Data and trust architecture
+
+Core records should be tenant-scoped and carry ownership, timestamps and lifecycle state. High-impact records should preserve history rather than overwrite:
+- Business facts and confirmations.
+- Brand rules and approved assets.
+- Research sources and observations.
+- Competitor records and alert matches.
+- Strategies, campaigns and calendar items.
+- Content versions, language variants and media.
+- Approval/rejection/revision events.
+- Handoff/publication evidence.
+- Performance observations and reports.
+- AI task/provider/model metadata where appropriate.
+- Usage and cost events.
+- Security and audit events.
+
+External pages, files, social posts and user-supplied text are untrusted inputs. Prompt injection must not override system rules or grant access. Do not place private student/customer data or secrets in general-purpose AI prompts.
+
+## 14. Security, privacy, accessibility and operations
+
+Before real customer data:
+- Authentication and server-side authorisation.
+- Strong workspace isolation for database, search, caches, files, jobs, notifications and exports.
+- Least privilege and auditable support access.
+- Secure sessions, recovery and appropriate MFA.
+- Encrypted transport and protected secrets/credentials.
+- Safe upload/media processing and SSRF protections for research.
+- Redacted logs and append-only critical audit history.
+- Exact-version approval and handoff rechecks.
+- Rate limits, abuse controls and safe error handling.
+- Backup, key recovery, tested restoration and incident procedures.
+- Export, retention and deletion procedures.
+- Privacy notice, service terms and processor/subprocessor review for relevant jurisdictions.
+- Accessibility target and usability testing, including keyboard/screen-reader flows, contrast, captions/transcripts and RTL layouts.
+
+Do not claim legal compliance or certification from a design document. Obtain qualified legal/privacy review before onboarding real customer data or processing it through third parties.
+
+## 15. Technology and provider strategy
+
+The existing technical stack document contains a preferred candidate, not an approved stack. Keep technology selection open until the independent review and feasibility checks are complete.
+
+Evaluate each component against:
+- Commercial licence and dependency obligations.
+- Security and maintenance.
+- Multi-tenant correctness and data portability.
+- Developer learning curve and maintainability.
+- Local Mac compatibility for development.
+- Hosting persistence, region, backups, recovery and no-card/no-billing availability.
+- API eligibility, privacy, retention, data use and subprocessors.
+- Realistic costs at pilot, small scale and growth.
+- Ability to replace providers without rewriting product workflows.
+
+The current proposed application stack recorded elsewhere (Laravel/PHP, React/TypeScript/Inertia, Tailwind, PostgreSQL and associated tooling) remains unapproved. Compare it fairly with alternatives; do not install or initialise it before approval.
+
+### Provider strategy
+
+OpenAI is the proposed initial primary AI provider, with Claude and Gemini as alternatives/benchmarks. This is a design direction, not permission to create keys, send customer data or make API calls. Keep AI, speech, image, video, search/trend and social providers behind replaceable adapters.
+
+Local inference may be evaluated, but do not assume the founder's Mac can run production-quality multilingual voice or media generation. Hosted AI and media services may create variable costs and data-transfer obligations.
+
+## 16. Cost model and zero-payment gate
+
+Track separately:
+- Shared fixed platform costs: hosting, database, backups, monitoring, domain and baseline storage.
+- Per-workspace or per-client variable costs: AI requests/tokens, speech input/output, search/research, storage and processing.
+- Media costs: image generation, video generation, transcoding and delivery.
+- Provider-specific costs: social API tiers, email/notification delivery and external integrations.
+- Human operational costs: review, support and maintenance.
+
+Do not present a total monthly estimate until provider pricing, actual workload, usage assumptions, hosting and backup requirements are verified. Show assumptions and low/typical/high scenarios. Track usage by workspace and task; provide limits, warnings and hard stops. No hidden paid fallback, overage or billing activation.
+
+WhatsApp Business Platform costs are not part of the initial cost model unless a future requirement explicitly introduces that integration. Ordinary manual WhatsApp communication is not the same as API use.
+
+## 17. First Product Release capability boundary
+
+### Core capabilities expected in the product design
+- Standalone accounts and isolated business workspaces.
+- Business onboarding and editable approved business knowledge.
+- AI-assisted business understanding and context-aware assistance.
+- Text interaction and first-class voice interaction.
+- Native-quality supported regional-language interaction and content workflows, with coverage honestly gated by tests.
+- Marketing strategy, campaign and content calendar.
+- Platform-specific content creation and independent multilingual variants.
+- Creative asset workflow with image/video provider activation separately gated.
+- Evidence-aware research and local SEO/keyword intelligence, with verified data distinguished from suggestions/estimates.
+- Per-post immutable versions and exact-version human approval.
+- Manual publishing handoff until official integration eligibility is validated and separately authorised.
+- Basic sourced performance reporting.
+- Opt-in narrow notifications for relevant posts from confirmed competitors, where permitted source access is validated.
+- Workspace-level usage visibility and cost controls.
+- Security, privacy, audit, accessibility, backup and recovery foundations.
+
+### Capabilities that may be progressively enabled after validation
+- Particular language/voice combinations that have passed native-speaker tests.
+- Specific image/video generation providers and formats.
+- Specific search/trend data sources.
+- Specific competitor monitoring sources.
+- Specific social account connections, publishing and analytics.
+
+### Later roadmap — explicitly retained
+- Broader competitor discovery and strategy intelligence.
+- Online price comparisons and reliable popularity/sales insights.
+- More connected analytics and optimisation.
+- Advanced advertising management and attribution.
+- Expanded team/agency features and integrations.
+- Further languages, platforms and media capabilities.
+- Optional be.eaze.ness integration.
+
+## 18. Validation plan using The SJ Academy
+
+Use a staged pilot rather than pretending a manual exercise proves the full software:
+1. Confirm the business facts, goals, audience, brand rules and service area with the owner.
+2. Run a manual workflow for four weeks (extend to six only if activity is insufficient): research, strategy, calendar, content drafts, exact-version approvals, native publishing handoff and sourced results.
+3. Record operator workload, revisions, approval turnaround, content actually used, available metrics and relevant vs irrelevant competitor observations.
+4. Test multilingual copy with native speakers; record quality issues and factual consistency.
+5. Test voice with consented, non-sensitive sample commands only after a provider/local test path is separately approved.
+6. Keep provider/API experiments on synthetic or non-sensitive data until the data-transfer and cost gate is approved.
+7. Produce findings and revise acceptance criteria before implementation approval.
+
+The manual pilot does not prove voice quality, AI provider security, hosting reliability, multi-tenant security or automated competitor coverage.
+
+## 19. Implementation readiness gates
+
+Do not begin application implementation until:
+1. This blueprint and the reconciled first-release requirements are reviewed by the founder.
+2. Conflicts in older documents are resolved or explicitly superseded.
+3. The independent architecture audit is completed against a confirmed repository snapshot.
+4. Business/account/workspace model and initial permission matrix are approved.
+5. Module boundaries, domain model, data schema and approval invariants are coherent.
+6. Stack and local development environment are approved.
+7. Security, privacy, accessibility, test and operational acceptance criteria are complete.
+8. First-release language/voice coverage is defined with measurable tests.
+9. Hosting and provider feasibility/costs are evidenced without breaching the zero-payment gate.
+10. A vertical-slice implementation plan and test plan are approved.
+
+### Separate approvals still required
+
+This blueprint does not authorise:
+- Mac inspection that changes the environment, software installation or model downloads.
+- API key creation/use, paid model calls or transmission of client data to an AI provider.
+- Provider accounts, social apps, OAuth or social account connections.
+- Payments, cards, billing activation, paid hosting or paid services.
+- Production deployment, automatic publishing or advertising spend.
+
+## 20. Open founder decisions and external validation
+
+Do not ask all questions at once. Raise each when its trigger is near. Current important decisions include:
+- Exact first-release account ownership, workspace membership and basic role model.
+- Which regional languages are launch-claim languages versus staged support; native-speaker acceptance criteria.
+- Voice input/output provider strategy and whether voice must be available at first public launch or enabled only after quality/cost gates.
+- Accessibility target and usability test participants.
+- First implementation vertical slice.
+- AI provider data classes and client consent for hosted processing.
+- Stack, local environment and hosting route.
+- First social platform/account eligibility and whether manual handoff remains the only launch route.
+- Competitor source permissions, coverage, alert frequency and owner-configurable service-area matching.
+- Daily post allowance and resource metering.
+- Privacy/legal review, retention, support access, backup targets and incident responsibilities.
+
+## 21. Current status
+
+**Completed in this document:** consolidated product direction and proposed blueprint.  
+**Not completed:** founder approval, independent architecture audit, resolution of all document conflicts, final technical/provider choices, implementation, tests, deployment or live pilot.  
+**No paid services, API keys, accounts, social connections or production infrastructure were activated.**
+
+The blueprint is the proposed product-level reference. The acceptance criteria, traceability matrix, architecture, data model, security design, decision register and master log must be reconciled to it before implementation.
