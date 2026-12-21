@@ -14,7 +14,7 @@ The older single-operator / one-client / no-AI MVP boundary below is historical 
 The following capability areas are part of the First Product Release product design and must have testable criteria before implementation:
 - AI-assisted business understanding and context-aware assistance, with deterministic application controls retaining authority.
 - Text and first-class voice interaction, with recognition uncertainty surfaced and consequential instructions confirmed.
-- Native regional-language interaction/content quality; language coverage is only claimed after native-speaker testing. Interaction language, content language and asset-level language are independently configurable.
+- Region-aware language discovery and selection: suggest locally relevant languages from business location and served markets, let the owner confirm/customise the list, and independently configure interaction, content and asset-level languages. Do not hard-code a permanent language list; claim each text/voice capability only after native-speaker testing.
 - Linked but independently editable and approvable multilingual campaign/post variants; changes to one variant do not overwrite another.
 - Evidence-aware SEO, local/neighbourhood keyword and trend intelligence; verified data, estimates, AI suggestions and unknowns are clearly distinguished. No fabricated search volumes.
 - Relevant-post notifications only for confirmed competitors, with category/service/audience and served-market relevance, source link, observation time, factual excerpt and uncertainty. No broad competitor analysis in this release.
@@ -346,7 +346,7 @@ Automated social publishing has its own later gate and is not part of this MVP r
 - Whether only the client owner can approve posts initially (recommended safe default), or selected contributors may also approve.
 - Whether operator and client may both record publication confirmation, with provenance shown (recommended), or client confirmation is mandatory.
 - Whether downloadable reports are needed in the first release (recommended: defer until access/export controls are designed).
-- Whether English-only launch is acceptable while preparing for later Urdu/RTL support (recommended: confirm language scope before UI implementation).
+- How region-aware language suggestions, owner confirmation and per-capability language availability are presented; do not assume an English-only or fixed-language launch. Define measurable native-speaker tests for each language/capability enabled.
 - Which no-cost invitation/notification route is acceptable after privacy and reliability checks.
 
 ## 7. Current implementation status
