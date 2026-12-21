@@ -235,3 +235,29 @@ The standalone scope, one initial The SJ Academy workspace, strict server-side i
 
 
 Additional conflict resolved during the same fourth pass: `docs/FOUNDER_DECISION_REGISTER.md` still marked customer-owned accounts and first-release membership as pending, and `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` still listed customer accounts as a First Product Release requirement. FDR-046 and FDR-050 are now explicitly future-state; REQ-060 now traces the operator-first first-release boundary and defers customer identity/multi-workspace access. These updates are part of the same semantic reconciliation.
+
+
+## 10. Stage 2 — technical and safety documentation review (21 December 2026)
+
+### Scope reviewed
+Security/privacy architecture; threat-control-test traceability; data classification and retention; AI provider/data approval gate; proposed technical architecture and stack guide; workflow state transitions; approval invalidation/final gate; deployment/release runbook; operational service objectives; social API readiness; accessibility/usability acceptance.
+
+### Corrections made
+- First-release operator MFA is now explicit before real client data. Client invitation and multi-user MFA requirements are future-state.
+- Threat-control rows use operator workspace assignment/scope for the first release; membership, partner and invitation controls are marked future-state.
+- Accessibility acceptance is aligned to the operator-facing application and external client approval evidence capture; in-product client review is future-state.
+- Stack/architecture documents explicitly defer client accounts and memberships; stack/version choices remain unapproved.
+- AI provider document retains privacy/terms gates but defers financial pricing comparisons, budgets, cost-per-output and financial usage tracking. No provider/API/local model installation or data transfer is authorised.
+- Social API readiness document defers financial pricing review and retains manual handoff as the current safe path.
+- FDR-054 records the unresolved external approval evidence standard.
+
+### Findings and gates
+1. Application code, database migrations, authentication, AI gateway, integrations and runtime tests remain unimplemented.
+2. Real client data must remain blocked until operator authentication/MFA, workspace isolation, exact-version approval, secure storage, key recovery, backup/restore, deletion and incident controls are implemented and evidenced.
+3. Data classifications and retention periods are provisional; founder and legal review is required before real client data.
+4. AI/voice/media/search providers remain disabled. Manual workflows must remain usable without them.
+5. Social API eligibility and competitor-source coverage require fresh validation; unavailable or non-compliant sources must be disabled, not simulated.
+6. WCAG 2.2 AA remains a proposed target, not a conformance claim; manual assistive-technology and task-based tests are outstanding.
+7. Stack and dependency versions require current compatibility/security review and explicit founder approval before installation or implementation.
+
+**Limitations:** This is a document-level technical/safety review. It is not a penetration test, legal opinion, provider eligibility decision, implementation review or runtime verification.
