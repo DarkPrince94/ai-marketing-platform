@@ -1,6 +1,6 @@
 # First Release Scope and Document Authority
 
-**Status:** Founder-directed working baseline — 21 December 2026  
+**Status:** Founder-directed working baseline — updated 24 December 2026  
 **Applies to:** All product, architecture, requirements, database, security, interface, testing and handover documents in this repository.
 
 ## 1. Authority rule
@@ -68,10 +68,12 @@ The first release is a focused operator workflow for one pilot workspace:
 5. Draft content and creative workflow to the extent safely available without unapproved providers.
 6. Exact-version review, explicit client approval evidence and revision history.
 7. Manual publishing handoff.
-8. Basic sourced reporting where reliable data is available.
-9. Narrow notifications only for relevant public posts from owner-confirmed competitors, and only where permitted source access is actually validated. If no compliant source is available, show the capability as unavailable rather than scraping or guessing.
+8. Basic sourced performance reporting where reliable data is available, with source, definition and period identified.
+9. Manual, dated competitor research recorded by the operator where permitted and relevant.
 
-No broad competitor strategy analysis, price comparisons, popularity/sales inference, automated optimisation, automated publishing, paid advertising execution or general-purpose CRM/student-information functionality in this release.
+The First Product Release does **not** include automated competitor discovery, watchlists, monitoring or notifications; competitor strategy analysis; price comparisons; popularity/sales inference; connected or advanced analytics; attribution; automated optimisation; customer-facing daily post quotas; automated publishing; paid advertising execution; or general-purpose CRM/student-information functionality.
+
+Competitor notifications and expanded competitor intelligence are retained for a later phase. Before that phase is designed for implementation, its sources, data model, permissions, workflow states, screens and threat controls must be specified and validated. General workspace isolation, evidence provenance and basic reporting remain mandatory first-release foundations.
 
 ## 8. Security and data protection remain mandatory
 
