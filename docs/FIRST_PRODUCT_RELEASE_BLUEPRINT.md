@@ -208,21 +208,25 @@ Never fabricate search volume, ranking, trend velocity or keyword difficulty. If
 
 ## 9. Competitor intelligence — staged scope
 
-### First Product Release: narrow relevant-post notifications only
+### First Product Release: manual research only
 
-The first release includes opt-in notifications about relevant public posts from competitors that the business owner has confirmed.
+The operator may record dated, permitted public competitor research where it is relevant to The SJ Academy's confirmed business context. Record the source, capture date, factual observation and uncertainty. This is a manual research activity, not automated competitor monitoring.
 
-A post is eligible only when there is a defensible match to the client's business, such as:
+### Later phase: relevant-post notifications and expanded monitoring
+
+The broader product direction includes opt-in notifications about relevant public posts from competitors that the business owner has confirmed. This capability is explicitly deferred beyond the First Product Release. Do not build competitor watchlists, monitoring jobs, alert delivery, feature-specific permissions, workflow states or notification screens into the first-release implementation.
+
+A post may qualify in a later phase only when there is a defensible match to the client's business, such as:
 - Category, product/service or audience overlap; and
 - Relevant geography/service area for physical businesses, served market for digital businesses, or a justified combination for hybrid businesses.
 
-A notification should include the competitor name, platform/source, concise factual excerpt or summary, exact original post link, observation time and uncertainty where appropriate. Product/service names, advertised prices, discounts and offer conditions may be extracted only when clearly readable and identifiable. The original post remains the source of truth.
+A future notification should include the competitor name, platform/source, concise factual excerpt or summary, exact original post link, observation time and uncertainty where appropriate. Product/service names, advertised prices, discounts and offer conditions may be extracted only when clearly readable and identifiable. The original post remains the source of truth.
 
-Users can correct/remove a competitor and mute or pause notifications. No alert should be sent merely because a competitor posted something. Coverage may be incomplete or delayed; never promise comprehensive or real-time monitoring.
+Future users should be able to correct/remove a competitor and mute or pause notifications. No alert should be sent merely because a competitor posted something. Coverage may be incomplete or delayed; never promise comprehensive or real-time monitoring.
 
-Use only permitted public sources. Validate source terms, official API eligibility, permitted fields, retention, privacy, freshness and reliability before activating a source. No private access, credentials, circumvention or prohibited scraping. Alerts do not prove sales, popularity or internal competitor performance.
+Use only permitted public sources. Before any later activation, validate source terms, official API eligibility, permitted fields, retention, privacy, freshness and reliability. No private access, credentials, circumvention or prohibited scraping. Alerts do not prove sales, popularity or internal competitor performance.
 
-### Later roadmap — preserve, do not build into the first alert scope
+### Later roadmap — preserve, do not build into the first release
 
 - Broader competitor discovery and monitoring.
 - Competitor strategy analysis.
@@ -230,11 +234,11 @@ Use only permitted public sources. Validate source terms, official API eligibili
 - Product/service popularity or sales signals only where reliable, permitted evidence exists.
 - Broader market and competitive intelligence with transparent evidence and uncertainty.
 
-Do not remove these future capabilities from the roadmap. Build replaceable source and observation foundations without turning first-release alerts into broad competitor analysis.
+Do not remove these future capabilities from the roadmap. Design and implement source, watchlist, observation, alert and notification foundations only in a separately approved later phase.
 
 ## 10. Performance, reporting and learning
 
-Start with metrics that have a reliable source, definition and time window. Distinguish platform-provided metrics, client-provided reports and self-reported outcomes. Do not imply causal attribution without suitable evidence.
+The First Product Release includes basic sourced performance reporting only. Record metrics only when a reliable source, definition and time window are available; distinguish platform-provided data, client-provided reports and self-reported outcomes. Connected analytics, advanced measurement and attribution are later-phase capabilities. Do not imply causal attribution without suitable evidence.
 
 The system may use accumulated approved content and reliable performance observations to improve future recommendations. It must explain what evidence influenced a recommendation, account for missing data and avoid presenting correlation as causation.
 
@@ -360,10 +364,10 @@ Detailed cost evaluation, provider price comparisons, hosting budgets, per-clien
 ## 17. First Product Release capability boundary
 
 ### Core capabilities expected in the product design
-- Standalone accounts and isolated business workspaces.
+- Standalone operator access and an isolated business workspace.
 - Business onboarding and editable approved business knowledge.
-- AI-assisted business understanding and context-aware assistance.
-- Text interaction and first-class voice interaction.
+- AI-assisted business understanding and context-aware assistance, subject to separate provider/data gates.
+- Text interaction and first-class voice interaction, with coverage honestly gated by tests and provider approval.
 - Native-quality supported regional-language interaction and content workflows, with coverage honestly gated by tests.
 - Marketing strategy, campaign and content calendar.
 - Platform-specific content creation and independent multilingual variants.
@@ -371,23 +375,25 @@ Detailed cost evaluation, provider price comparisons, hosting budgets, per-clien
 - Evidence-aware research and local SEO/keyword intelligence, with verified data distinguished from suggestions/estimates.
 - Per-post immutable versions and exact-version human approval.
 - Manual publishing handoff until official integration eligibility is validated and separately authorised.
-- Basic sourced performance reporting.
-- Opt-in narrow notifications for relevant posts from confirmed competitors, where permitted source access is validated.
-- Basic technical usage/capacity safeguards where needed; no cost dashboard or financial metering in this phase.
+- Basic sourced performance reporting only.
+- Manual, dated competitor research recorded by the operator; no automated competitor notifications or monitoring in this release.
+- Basic internal technical usage/capacity safeguards; no customer-facing daily quota, cost dashboard or financial metering in this phase.
 - Security, privacy, audit, accessibility, backup and recovery foundations.
 
-### Capabilities that may be progressively enabled after validation
+### Capabilities that may be progressively enabled after validation in later phases
 - Particular language/voice combinations that have passed native-speaker tests.
 - Specific image/video generation providers and formats.
 - Specific search/trend data sources.
-- Specific competitor monitoring sources.
-- Specific social account connections, publishing and analytics.
+- Competitor notification and monitoring sources, after separate scope and source validation.
+- Specific social account connections, publishing and connected analytics.
 
 ### Later roadmap — explicitly retained
+- Automated competitor watchlists, relevant-post notifications and monitoring, subject to permitted and reliable source validation.
 - Broader competitor discovery and strategy intelligence.
 - Online price comparisons and reliable popularity/sales insights.
-- More connected analytics and optimisation.
-- Advanced advertising management and attribution.
+- Connected/advanced analytics, attribution and evidence-led optimisation.
+- Customer-facing daily post allowances after actual operating capacity is measured.
+- Advanced advertising management and attribution, separately authorised.
 - Expanded team/agency features and integrations.
 - Further languages, platforms and media capabilities.
 - Optional be.eaze.ness integration.
@@ -397,7 +403,7 @@ Detailed cost evaluation, provider price comparisons, hosting budgets, per-clien
 Use a staged pilot rather than pretending a manual exercise proves the full software:
 1. Confirm the business facts, goals, audience, brand rules and service area with the owner.
 2. Run a manual workflow for four weeks (extend to six only if activity is insufficient): research, strategy, calendar, content drafts, exact-version approvals, native publishing handoff and sourced results.
-3. Record operator workload, revisions, approval turnaround, content actually used, available metrics and relevant vs irrelevant competitor observations.
+3. Record operator workload, revisions, approval turnaround, content actually used, available basic metrics and the usefulness of manual competitor research. Do not treat this pilot as validation of automated competitor alerts.
 4. Test multilingual copy with native speakers; record quality issues and factual consistency.
 5. Test voice with consented, non-sensitive sample commands only after a provider/local test path is separately approved.
 6. Keep any separately authorised provider/API experiments on synthetic or non-sensitive data until the privacy, terms and data-transfer gate is approved. Do not undertake cost planning in this phase.
@@ -444,7 +450,7 @@ Current unresolved items include:
 - Stack, local environment and hosting route; all remain unapproved.
 - Social platform/account eligibility and the point at which any integration may be separately authorised.
 - Competitor source permissions, coverage, relevance thresholds and alert frequency.
-- Daily post allowance and resource/capacity rules; do not invent numerical limits.
+- Future customer-facing daily post allowance and resource/quota rules; these are not first-release requirements and no numerical limits may be invented.
 - Privacy/legal review, retention, support access, backup/recovery targets and incident responsibilities.
 
 ## 21. Current status
