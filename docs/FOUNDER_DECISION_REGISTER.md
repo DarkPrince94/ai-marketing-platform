@@ -186,3 +186,12 @@ The following decisions were identified while consolidating the blueprint. They 
 **Recommendation:** Name the authorised client approver in the workspace record; preserve the exact review candidate/version/hash; record the approver's identity, explicit decision, timestamp, confirmation channel and a proportionate evidence reference; treat ambiguous, missing or contradictory confirmation as unapproved. Do not rely on screenshots alone where a stronger traceable record is available. Keep private client messages and unnecessary personal data out of routine marketing storage.
 
 **Status:** Open design decision; must be resolved before implementation of the approval-recording workflow or acceptance of real client content.
+
+
+## FDR-055 — First Product Release performance and competitor boundary
+
+**Decision:** The First Product Release includes basic sourced performance reporting only, with source, definition and period identified, plus manual, dated competitor research recorded by the operator where permitted. Automated competitor notifications and monitoring are deferred to a later phase. Connected/advanced analytics, attribution, automated optimisation, customer-facing daily post quotas and paid advertising are also deferred. The broader product vision is retained.
+
+**Rationale:** Keep the first release focused on the core business-understanding, strategy, content, exact-version approval and manual-handoff workflow. Do not introduce feature-specific watchlists, monitoring jobs, alert delivery, permission rules, state transitions, screens or threat controls until the later feature is separately scoped and its sources are validated. General workspace isolation and provenance remain mandatory for first-release records.
+
+**Status:** Founder-approved in conversation on 24 December 2026. Documentation decision only; no implementation, provider activation, payment, account connection or deployment is authorised.
