@@ -1812,6 +1812,7 @@ This stage remains a documentation review, not an independent penetration test, 
 - `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — release boundary and AC-PM01–AC-PM07 phase labels.
 - `docs/ARCHITECTURE_OPTIONS_AND_MVP.md` — removed customer-facing daily quota from first-release scope; retained internal capacity safeguards.
 - `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` — updated phase assignments while preserving later product requirements.
+- `docs/CLAUDE_ARCHITECTURE_REVIEW_BRIEF.md` — updated the audit baseline so Claude does not treat competitor notifications as a first-release requirement.
 - `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — aligned competitor notifications and quota requirements to later phases.
 - `docs/FOUNDER_DECISION_REGISTER.md` — added FDR-055 as the decision record.
 
