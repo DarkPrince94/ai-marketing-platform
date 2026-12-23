@@ -36,10 +36,10 @@ The product is a standalone AI Marketing Platform, independent of be.eaze.ness. 
 - Client review takes place externally. The operator records the named client's explicit approval evidence against the exact immutable content version.
 - Material edits create a new version and invalidate prior approval.
 - Manual publishing handoff only. Handoff must never be represented as automatic publication.
-- Competitor functionality is limited to notifications about relevant public posts from confirmed competitors, and only where source access is permitted and validated. No guaranteed complete or real-time coverage.
+- First-release competitor functionality is limited to manual, dated research recorded by the operator; automated competitor notifications and monitoring are deferred to a later phase. Any later monitoring must be source-permitted, validated and honest about coverage.
 - The no-AI/manual fallback must remain usable if gated AI, voice, media or research providers are unavailable.
 
-**Not first-release requirements:** client/customer logins or portals, invitations, memberships, teams, client-managed roles, partner hierarchy, delegated management, multi-workspace switching, consolidated multi-business dashboards, automated social publishing, paid-ad execution, broad competitor strategy, price benchmarking, popularity/sales inference, subscriptions, billing or monetisation. Treat these as future-state or separately authorised work.
+**Not first-release requirements:** client/customer logins or portals, invitations, memberships, teams, client-managed roles, partner hierarchy, delegated management, multi-workspace switching, consolidated multi-business dashboards, automated competitor notifications/monitoring, connected or advanced analytics, attribution, automated optimisation, customer-facing daily post quotas, automated social publishing, paid-ad execution, broad competitor strategy, price benchmarking, popularity/sales inference, subscriptions, billing or monetisation. The first release retains basic sourced performance reporting and manual, dated competitor research. Treat the excluded capabilities as later-phase or separately authorised work.
 
 ## 4. No-cost hardlock
 
