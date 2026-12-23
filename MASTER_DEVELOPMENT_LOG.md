@@ -1794,3 +1794,27 @@ This stage remains a documentation review, not an independent penetration test, 
 **Additional no-cost/open-decision cleanup:** Removed the remaining references that could imply current cost-planning work or first-release client-owner/member decisions: pilot validation now refers to privacy/terms/data-transfer approval rather than a cost gate; acceptance criteria now defer financial estimates, remove the obsolete owner-vs-contributor approval question and invitation-route decision, use payment/contract status rather than provider price records, and state the no-payment hosting gate. These are documentation clarifications only.
 
 **Final fetch-back result:** The updated Claude brief, blueprint, acceptance criteria, architecture audit, founder decision register and this log were re-fetched from the working branch. The current branch target, read-only audit boundary, operator-first approval/handoff criteria, no-cost planning constraint, historical audit label and FDR-008 supersession were confirmed. The controlling authority and `START_HERE.md` were also re-fetched; both remain consistent. The branch's draft PR is still open and unmerged. This is documentation persistence and targeted consistency verification, not proof that every sentence in the entire repository is contradiction-free.
+
+## 2026-12-24 — First Product Release performance and competitor scope decision
+
+**Status:** Founder decision accepted and recorded; documentation updates executed on `docs/reconcile-first-release-scope-2026-12-21`. This is a product-scope/documentation change only.
+
+**Founder-approved boundary:**
+- First Product Release retains basic sourced performance reporting only. Metrics must identify their source, definition where known, period and capture time; unavailable values remain unavailable.
+- Manual, dated competitor research may be recorded by the operator where permitted.
+- Automated competitor notifications and monitoring are deferred to a later phase.
+- Connected/advanced analytics, attribution, automated optimisation, customer-facing daily post quotas and paid advertising are deferred.
+- The broader competitor-intelligence and performance-marketing vision remains on the roadmap.
+
+**Documents updated:**
+- `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` — controlling First Product Release boundary.
+- `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md` — competitor and performance phases, pilot measures and future quota language.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — release boundary and AC-PM01–AC-PM07 phase labels.
+- `docs/ARCHITECTURE_OPTIONS_AND_MVP.md` — removed customer-facing daily quota from first-release scope; retained internal capacity safeguards.
+- `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` — updated phase assignments while preserving later product requirements.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — aligned competitor notifications and quota requirements to later phases.
+- `docs/FOUNDER_DECISION_REGISTER.md` — added FDR-055 as the decision record.
+
+**Design consequence:** Claude's H-1 finding no longer requires first-release watchlist/alert schema, feature-specific permissions, state transitions, screens or threat tests. Those design artefacts must be completed before a later competitor-monitoring phase is approved. General workspace isolation, evidence provenance and basic reporting remain first-release foundations.
+
+**Not authorised:** No application code, database schema/migrations, provider, API, social account, AI model, hosting, payment, production deployment or real-client-data transfer was activated or implemented. The existing draft PR remains unmerged; `main` is not intentionally changed by this documentation update.
