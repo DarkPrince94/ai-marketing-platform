@@ -20,7 +20,7 @@ The following capability areas are part of the First Product Release product des
 - Region-aware language discovery and selection: suggest locally relevant languages from business location and served markets, let the owner confirm/customise the list, and independently configure interaction, content and asset-level languages. Do not hard-code a permanent language list; claim each text/voice capability only after native-speaker testing.
 - Linked but independently editable and approvable multilingual campaign/post variants; changes to one variant do not overwrite another.
 - Evidence-aware SEO, local/neighbourhood keyword and trend intelligence; verified data, estimates, AI suggestions and unknowns are clearly distinguished. No fabricated search volumes.
-- Relevant-post notifications only for confirmed competitors, with category/service/audience and served-market relevance, source link, observation time, factual excerpt and uncertainty. No broad competitor analysis in this release.
+- Basic sourced performance reporting with clear provenance; manual competitor research may be recorded, but automated competitor notifications and monitoring are deferred.
 - Business-model support for physical, digital and hybrid businesses.
 
 AI/provider activation, client-data transfer, voice/media/search services, social OAuth, automated publishing, paid services and production deployment remain subject to separate privacy, eligibility and founder-approval gates; detailed cost planning is deferred, and no paid dependency is allowed. Exact-version human approval remains mandatory.
@@ -33,8 +33,8 @@ The first-client MVP supports one isolated workspace for The SJ Academy, with a 
 
 The complete product vision is larger than the first release. Acceptance criteria elsewhere in this file may describe later phases; an ID existing here does **not** automatically make it an MVP launch requirement. The phase assigned below is authoritative until the founder changes it.
 
-- **First Product Release:** one operator and one isolated The SJ Academy workspace; confirmed business knowledge; permitted manual market/competitor research; strategy and calendar; content drafts; externally obtained exact-version client approval recorded by the operator; manual publishing handoff; basic sourced reporting; basic technical capacity/abuse safeguards; and narrowly scoped notifications about relevant posts from confirmed competitors where permitted public-source access is validated. No client accounts or memberships.
-- **Next phases:** richer performance analytics, evidence-led optimisation recommendations, automated quota/provider-limit discovery, and expanded competitor intelligence (such as broader monitoring, strategic analysis and comparisons) after public-source and platform capability checks.
+- **First Product Release:** one operator and one isolated The SJ Academy workspace; confirmed business knowledge; permitted manual market/competitor research; strategy and calendar; content drafts; externally obtained exact-version client approval recorded by the operator; manual publishing handoff; basic sourced performance reporting; and basic technical capacity/abuse safeguards. No client accounts or memberships, automated competitor notifications, connected analytics or advanced optimisation.
+- **Next phases:** relevant-post notifications and automated competitor monitoring after source/legal/technical validation; connected performance analytics; advanced measurement and attribution; evidence-led optimisation recommendations; and customer-facing quota/provider-limit features after actual capacity and provider limits are verified.
 - **Later / separately authorised:** paid advertising execution and automated social publishing. These require separate founder approval, provider eligibility and any required budget/cost gate.
 
 The first release must remain usable if gated AI, voice, creative-generation or external research providers are unavailable. Manual research and operator-authored content are the baseline; no unapproved provider is assumed to work.
@@ -57,7 +57,7 @@ Excluded:
 - Paid AI/model inference or any service requiring payment/billing activation.
 - Billing, subscriptions, public API/MCP, webhooks and complex role builder.
 - Advanced analytics or unsupported attribution.
-- Broad or comprehensive automated competitor monitoring, competitor strategy analysis, price comparisons and popularity/sales inference; automated optimisation and paid advertising execution. The limited relevant-post notifications defined in AC-PM06 are included in the First Product Release. Manual competitor research and basic metric recording remain in scope.
+- Automated competitor discovery, watchlists, monitoring and notifications; competitor strategy analysis; price comparisons; popularity/sales inference; connected/advanced analytics; attribution; automated optimisation; customer-facing daily quota UI; and paid advertising execution. These are later-phase capabilities. Manual competitor research and basic sourced metric recording remain in scope.
 
 
 ## 2. Acceptance criteria by journey
@@ -562,9 +562,9 @@ See `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md`. These are proposed controls; no de
 
 These criteria preserve the complete product direction. Their phase labels prevent later capabilities from silently expanding the first release.
 
-**AC-PM01 — Complete marketing cycle is represented (MVP foundation; later automation deferred)**
-- The MVP connects business learning, manual research, strategy, calendar, content, exact-version approval, manual handoff and basic sourced reporting as one traceable workflow.
-- Later phases may add automated measurement and optimisation. Calendar approval never substitutes for individual post approval; any execution rechecks the exact approved version and authority.
+**AC-PM01 — Core marketing workflow is traceable (First Product Release; advanced measurement/automation later)**
+- The First Product Release connects business learning, permitted manual research, strategy, calendar, content, exact-version approval, manual handoff and basic sourced performance reporting as one traceable workflow.
+- Automated competitor monitoring, connected/advanced measurement and optimisation are later-phase capabilities. Calendar approval never substitutes for individual post approval; any execution rechecks the exact approved version and authority.
 
 **AC-PM02 — Daily post allowance is transparent (future customer-facing quota feature; not first release)**
 - In a future customer-facing release, a client may see a configured daily product allowance, used/remaining count and scheduled reservations where applicable.
@@ -586,26 +586,29 @@ These criteria preserve the complete product direction. Their phase labels preve
 - No ad account connection, paid campaign, boost, spend, bid or budget change occurs without explicit authority and a defined budget cap.
 - Organic workflows remain usable without paid advertising. This criterion does not authorise any paid activity.
 
-**AC-PM06 — Competitor activity notifications are narrowly relevant; expanded intelligence is later (First Product Release + later phases)**
-- First Product Release: allow the business owner/operator to maintain a confirmed competitor list. Notify the client only when a permitted, accessible public post from one of those competitors is relevant to the client's own confirmed business category, products/services, audience or service area. Do not notify for every competitor post or unrelated activity.
+**AC-PM06 — Competitor notifications and monitoring are deferred and source-gated (later phase; not First Product Release)**
+- No automated competitor watchlist, monitoring job, alert or notification is included in the First Product Release. The first release may record manual, dated competitor research only.
+- In a separately approved later phase, allow the business owner/operator to maintain a confirmed competitor list. Notify the client only when a permitted, accessible public post from one of those competitors is relevant to the client's own confirmed business category, products/services, audience or service area. Do not notify for every competitor post or unrelated activity.
 - Each notification is concise and factual: competitor name, platform/source, link to the exact original post, observation time, and a short excerpt/summary of the relevant activity. Where clearly readable, extract relevant product/service names, advertised prices, discounts or offer conditions. Label uncertain, incomplete or ambiguous extraction; never guess missing details. The original post remains the source of truth.
 - Apply category/service overlap and geographic or served-market relevance so unrelated businesses are filtered out. The owner can correct or remove a competitor and mute/pause notifications.
-- This initial capability is an activity alert, not a competitor-analysis product: no strategy assessment, price benchmarking, product popularity/sales inference, recommendations or lengthy reports are required in the First Product Release.
+- This later capability is an activity alert, not a competitor-analysis product: no strategy assessment, price benchmarking, product popularity/sales inference, recommendations or lengthy reports are required as part of the initial notification feature.
 - Later workflow may expand discovery: confirm business category/location; let the owner define the radius or service area; discover candidate competitors through permitted sources; show source and relevance; require owner review before adding candidates to the monitored list; then monitor selected public websites/profiles through source-specific permitted methods.
 - Only information viewable by an ordinary member of the public without another person's login, private-group membership, credentials or restriction bypass may be considered. Public visibility does not itself grant permission to scrape, store, index, copy or reuse content; source terms, API rules, privacy requirements and applicable law still apply.
 - Later monitoring may detect permitted public posts/site changes, stated products/services, promotions/discounts/offers and publicly visible engagement counters. Catalogue matches must point to a client-confirmed catalogue item; promotion classifications must show evidence and uncertainty.
 - Every observation/alert links to its public source and records capture time, last-checked time, relevance, confidence and source coverage. Owners can correct, exclude, pause or remove competitors and mute/dismiss alerts.
 - Public engagement counters must never be represented as private reach, impressions, leads, sales, revenue or ad results. No complete-coverage or real-time guarantee; inaccessible sources and missed coverage must be disclosed.
 - No private account/group access, hidden analytics, credential use, prohibited scraping, circumvention, automatic copying, following, messaging, engagement or publishing.
-- Automated monitoring remains later-phase and is blocked until each connector's permitted access, terms, data retention, reliability, eligibility and cost have been reviewed and explicitly approved.
+- Automated monitoring remains blocked until each connector's permitted access, terms, data retention, reliability, eligibility and legal/privacy basis have been reviewed and separately approved.
 - Competitor analysis distinguishes physical, digital and hybrid businesses. Physical businesses may prioritise proximity/service-area overlap; digital businesses prioritise served markets, service/product overlap, package scope and publicly disclosed pricing; hybrid businesses use both where relevant.
 - For digital businesses, public price comparisons preserve currency, billing basis, tier/package inclusions and capture date. Quote-only, hidden, inaccessible or undisclosed prices are marked unavailable; the system does not estimate non-public prices or submit quote requests.
 - Pricing is high-priority for digital comparisons but not the only ranking factor. Comparison dimensions and any category-specific weights must be explained, evidence-linked and uncertainty-aware; non-comparable offers must not be ranked as equivalent.
 - Geography for digital businesses reflects actual served markets and relevant market conditions (such as language, currency, time zone, regulation or fulfilment), not default physical-distance ranking.
 
+
+
 **AC-PM07 — Business learning and competitor data remain private (MVP foundation; feature-specific tests by phase)**
-- Business facts, evidence, drafts and research are workspace-isolated in the MVP.
-- Later performance history, watchlists, notes and alerts must remain workspace-isolated and cannot be exposed to another client.
+- Business facts, evidence, drafts, manual research and basic performance records are workspace-isolated in the First Product Release.
+- Later performance history, automated watchlists, notes, alerts and notifications must remain workspace-isolated and cannot be exposed to another client. Feature-specific isolation tests are required before those later capabilities are enabled.
 - No private account/group access or prohibited scraping/circumvention is used.
 
 See `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` for the complete product requirements. These are proposed criteria; no implementation or runtime tests have been performed.
