@@ -54,7 +54,7 @@ The first useful slice should prove the full client-facing marketing workflow wi
 8. **Revision and approval:** comments, change history and immutable content versions. Strategy/calendar approval is separate from each post's approval. Any material change to copy, media, destination or scheduled time invalidates the prior post approval.
 9. **Manual publishing handoff:** after approval, provide the final approved asset/copy and a clear handoff/checklist for the authorised client/operator to publish through the platform's native tools. Record who marked it published and the supplied link/evidence. This is not API publishing and must not be represented as automated.
 10. **Basic reporting:** record planned, approved, handed-off and client-reported published status; add measured performance only when a reliable source and capture method exist.
-11. **Simple daily posting allowance:** show a configurable daily product allowance and used/remaining count for posters, images, carousels and videos; count each destination publication separately and show scheduled reservations. Set the actual number only after operating capacity is validated; do not pretend to know external platform quotas when publishing is manual.
+11. **No customer-facing daily quota in the First Product Release:** use only basic internal capacity and abuse safeguards. Defer a visible daily allowance, used/remaining count and scheduled reservations until actual operating capacity is measured; never imply knowledge of external platform quotas when publishing is manual.
 
 ### Pilot before software implementation
 
@@ -78,10 +78,10 @@ At the end, produce a short pilot findings note: workflows validated, features u
 - Automated Facebook/Instagram OAuth and publishing until Meta app access, business verification, exact scopes, App Review/Advanced Access and account eligibility are verified.
 - Additional social networks, public REST/MCP, webhooks, RSS/repurpose, recurring posts and autonomous agents.
 - Billing, subscriptions, wallet, white-labeling, agency hierarchies and self-service signup.
-- Automated competitor monitoring and alerts; retain manual, dated competitor research in the MVP.
+- Automated competitor watchlists, monitoring and notifications; retain manual, dated competitor research in the First Product Release.
 - Advanced analytics, connected-account attribution and automated optimisation/learning loops.
 - Paid advertising account connections, campaign activation and spend; these require separate founder approval and a defined budget cap.
-- Automatic discovery of provider limits and resource quotas; the MVP uses a transparent internal allowance only, with later verified limits shown separately.
+- Customer-facing daily post allowances and automatic discovery of provider limits/resource quotas; use basic internal capacity and abuse safeguards only until actual operating capacity and provider limits are verified.
 - Complex multi-stage approvals, live collaboration and broad automation.
 
 ### AI generation and the zero-cost rule
