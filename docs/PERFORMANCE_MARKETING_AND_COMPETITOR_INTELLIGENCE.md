@@ -1,6 +1,8 @@
 # Performance Marketing, Learning and Local Competitor Intelligence
 
-**Status:** Product requirements/design proposal captured from founder direction on 21 December 2026. Not approved for implementation; no competitor monitoring, ad account, provider, AI model or publishing connection is active.
+**Status:** Product requirements/design proposal captured from founder direction on 21 December 2026; phase boundary updated by founder decision on 24 December 2026. Not approved for implementation; no competitor monitoring, ad account, provider, AI model or publishing connection is active.
+
+**Current release boundary:** First Product Release includes basic sourced performance reporting and manual, dated competitor research only. Automated competitor notifications/monitoring, connected or advanced analytics, attribution, optimisation, customer-facing daily post quotas and paid advertising are deferred to later phases. This document preserves the broader product direction; it does not make those later capabilities first-release requirements.
 
 ## 1. Product outcome
 
@@ -167,13 +169,13 @@ No numbers should be promised until hosting, provider quotas, operational capaci
 
 This document describes the **complete product direction**, not a commitment to deliver every capability in the first-client MVP. Use the phase assignments in `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` and `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` as the current delivery boundary.
 
-- **First Product Release:** business-specific confirmed knowledge; manual market and competitor research; strategy and calendar; content drafts; exact-version post approval; manual native-platform handoff; basic performance records with provenance; a simple configurable internal daily post allowance with used/remaining count and scheduled reservations; and limited opt-in notifications for relevant public posts from confirmed competitors, with a concise grounded excerpt and link to the original post, subject to permitted/reliable source access and business-relevance matching.
-- **Next phases:** connected performance data where official access is available; evidence-led optimisation recommendations; more detailed processing/resource quotas; broader automated competitor discovery and monitoring, strategic analysis, online price comparisons and other competitive intelligence.
+- **First Product Release:** business-specific confirmed knowledge; manual market and competitor research; strategy and calendar; content drafts; exact-version post approval; manual native-platform handoff; and basic performance records with provenance. No automated competitor notifications, connected analytics, optimisation engine or customer-facing daily quota.
+- **Next phases:** relevant-post notifications and automated competitor monitoring for confirmed competitors, subject to permitted/reliable source access and business-relevance matching; connected performance data where official access is available; advanced analytics and attribution; evidence-led optimisation recommendations; and customer-facing processing/resource quotas after capacity is measured.
 - **Later and separately authorised:** paid advertising account connections, campaign activation and spend; automated social publishing and scheduling.
 
-The MVP's daily allowance is an internal product planning limit. Do not claim it represents a social platform's own limit when there is no account connection. Do not choose or promise a numeric allowance until actual hosting and processing capacity is measured. Show platform/account and processing limits separately only when they are supported by current evidence.
+The First Product Release has no customer-facing daily post allowance. Use basic internal capacity and abuse safeguards only. If a later phase introduces visible allowances, do not promise a numeric limit until actual hosting and processing capacity is measured; show platform/account and processing limits separately only when supported by current evidence.
 
-Manual competitor research remains useful in the First Product Release. Its limited competitor-post notifications are only a relevant-activity alert for confirmed competitors, not broad monitoring or analysis; each source's access method, terms, reliability, freshness and legal constraints must be reviewed before activation. Expanded competitor intelligence remains later-phase. Paid performance may be designed and measured from authorised client-supplied evidence later, but no paid campaign action is authorised by this document.
+Manual competitor research remains in the First Product Release. Automated competitor-post notifications are deferred to a later phase; they must not be promised, designed as a launch dependency or activated until each source's access method, terms, reliability, freshness and legal constraints are reviewed. Expanded competitor intelligence remains later-phase. Basic sourced performance records are in the first release; connected/advanced analytics, attribution and optimisation are later-phase. No paid campaign action is authorised by this document.
 
 These phase labels are delivery guidance, not a rejection of the wider product vision. Changes require an explicit founder decision and matching updates to acceptance criteria and traceability.
 
