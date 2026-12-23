@@ -5,6 +5,9 @@
 **Scope:** First-client MVP for The SJ Academy, with a path to multiple isolated client workspaces  
 **Framework/database:** Intentionally unspecified
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. First release: one minimally authenticated platform operator, one initial The SJ Academy workspace, strict server-enforced workspace isolation, external client review with exact-version approval evidence recorded by the operator, and manual publishing handoff. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models below are future-state references unless expressly marked First Product Release. This note controls conflicting wording in this file.
+
 ## 1. Design principles
 
 1. **Workspace-first:** Every client-owned record belongs to one isolated workspace. The initial product uses one authenticated operator; client approval is recorded from a named external approver. No client membership or role system is required.
@@ -161,20 +164,19 @@ See `docs/APPROVAL_INVALIDATION_AND_FINAL_GATE_RULES.md` for the complete materi
 
 ## 6. Permissions — minimum first release
 
-| Action | Client owner | Client contributor | Marketing operator |
-|---|---:|---:|---:|
-| View workspace content | Yes | Yes, if granted | Only assigned workspace |
-| Edit business profile / brand knowledge | Yes | If granted | Propose edits; client confirmation for verified facts |
-| Create research / strategy / calendar | Yes | If granted | Yes |
-| Approve strategy/calendar | Yes | Only if explicitly granted | No, unless separately authorised by client |
-| Draft/edit content | Yes | If granted | Yes |
-| Approve individual post | Yes | Only if explicitly granted | No, unless separately authorised by client |
-| Create publishing handoff | Yes | Only if explicitly granted | Only if explicitly authorised |
-| Manage memberships | Yes | No | No by default |
-| Export workspace data | Yes | No by default | Only with explicit support authorisation |
-| Permanently delete workspace | Explicit owner confirmation and separate process | No | No |
+The first release has one authenticated platform operator and no client application accounts or membership system.
 
-These are proposed defaults. A future permission model may be more granular, but avoid a complex custom role builder in the MVP.
+| Action | Platform operator | Named external client approver |
+|---|---|---|
+| Access the initial workspace | Yes, within assigned workspace scope | No application access |
+| Maintain business profile and evidence | Yes; mark client-confirmed facts only with evidence | Confirms facts through an agreed external channel |
+| Prepare research, strategy, calendar and drafts | Yes | Reviews externally and provides feedback |
+| Approve exact content version | No self-approval | Makes the decision externally; operator records evidence |
+| Create manual publishing handoff | Yes, only after recorded exact-version approval | No application action |
+| Record publication outcome | Yes, with source/actor clearly labelled | May provide external confirmation |
+| Access another workspace | No, unless separately provisioned and authorised in a future release | No |
+
+Client roles, memberships, invitations and delegated permissions are future-state only. This model does not weaken workspace isolation, auditability or approval integrity.
 
 ## 7. Research and AI evidence rules
 
@@ -255,4 +257,4 @@ Keep workspace_id/data ownership and strict cross-workspace isolation from day o
 
 ## First Product Release blueprint reconciliation — 21 December 2026
 
-The controlling product-level reference is `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`. Reconcile this domain model with standalone customer accounts and business workspaces, AI-maintained business knowledge with provenance, speech/text interaction preferences, separate interaction/content/asset language settings, independently versioned multilingual content variants, evidence-labelled SEO/trend observations, and narrow confirmed-competitor post alerts. The workspace/business model must support physical, digital and hybrid businesses. Every language variant and material media/copy change must retain its own version and approval state. AI does not own permissions or workflow transitions. This note records required design reconciliation; it does not claim the domain model/schema is complete or approved.
+The controlling product-level reference is `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md`. The first-release domain model uses one minimally authenticated platform operator and one initial The SJ Academy workspace, with strict server-enforced workspace scoping. Client review occurs externally; the operator records explicit approval evidence against the exact immutable content version. Customer accounts, client memberships, invitations, multi-workspace switching and team roles are future-state only. Preserve business facts/provenance, relevant business context, independently versioned multilingual content where safely available, evidence-labelled SEO/trend observations and narrow confirmed-competitor post alerts where permitted source access is validated. The model must support physical, digital and hybrid businesses over time. AI does not own permissions or workflow transitions. This remains a proposal, not an approved schema or implementation.

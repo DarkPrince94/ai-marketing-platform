@@ -2,7 +2,7 @@
 
 **Status:** Documentation review completed; proposals remain unapproved.  
 **Audit date:** 21 December 2026  
-**Repository:** `DarkPrince94/ai-marketing-platform` (`main`)  
+**Historical baseline:** `main` (21 December 2026); this original audit predates the operator-first reconciliation branch.  
 **Purpose:** Check whether the current product, domain, module, data, permission, security, user-journey and MVP documents describe one coherent proposed system.
 
 ## 1. Scope reviewed
@@ -197,3 +197,86 @@ Current authoritative scope is `docs/PRODUCT_FIRST_SCOPE_AND_SEPARATION_DECISION
 - mandatory workspace isolation, operator security, auditability, provenance and exact-version approval remain.
 
 The older hierarchy/partnership material is retained only for the separate wider be.eaze.ness ecosystem. The architecture consistency audit must be rerun against the corrected scope before the independent Claude audit is authorised. No implementation or runtime verification is implied.
+
+
+## 8. Third consistency pass — operator-first release boundary (21 December 2026)
+
+The initial audit identified conflicting standalone-customer-account and operator-only descriptions. The founder asked for repository-wide consistency and accepted the operator-first reconciliation direction. The controlling interpretation is now `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md`.
+
+Resolved first-release model:
+- One minimally authenticated platform operator.
+- One initial The SJ Academy workspace; enforce workspace scoping everywhere from the start.
+- No customer/client login, portal, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated multi-business dashboard in the first release.
+- Client review occurs externally; the operator records explicit approval evidence against the exact immutable content version.
+- Manual publishing handoff; automated publishing remains separately gated.
+- AI, voice, regional-language, creative and research-provider capabilities are product direction but remain disabled unless individual provider/privacy/quality/zero-payment and founder approval gates pass.
+- No-cost planning remains in force; no cost estimates or pricing work until requested.
+
+Broader customer identity, membership, role, hierarchy, multi-workspace and dashboard designs are future-state references only. They must not be used as first-release implementation requirements. The operator-first decision does not reduce authentication, workspace isolation, least privilege, auditability, provenance, privacy, backup/recovery or exact-version approval requirements.
+
+This pass is a documentation reconciliation, not an implementation, legal/security review, stack approval or runtime test. All changed files must be fetched back and checked; any residual conflicting section must be corrected before the independent whole-package review.
+
+
+## 9. Fourth consistency pass — semantic operator-first reconciliation (21 December 2026)
+
+A deeper review of PR #1 found that the initial authority banners did not remove several contradictory first-release descriptions in the body of supporting documents. In particular, the blueprint still described self-service customer registration and workspace membership as first-release baseline; acceptance criteria and schema subsets still included client invitations/memberships; and the screen map still described in-product client onboarding, approvals and reports.
+
+Corrections made on the reconciliation branch:
+- `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`: replaced the conflicting proposed first-release customer-account baseline with the operator-first release baseline; broader account/workspace membership model is future-state.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`: corrected controlling release statement and workspace-access acceptance criteria; customer-facing daily allowance is future-state, not MVP.
+- `docs/DOMAIN_MODEL_AND_WORKFLOW.md`: replaced the first-release client-role permission table with the single-operator/external-approver model; clarified the domain reconciliation.
+- `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md`: corrected the proposed MVP table subset to exclude client membership and invitation tables; clarified no financial cost metering in this phase.
+- `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`: corrected initial workspace setup, onboarding, external review/approval, reporting and future team journeys.
+- `docs/ROLE_AND_PERMISSION_MATRIX.md`: labelled multi-user defaults and open questions as future-state only.
+
+The standalone scope, one initial The SJ Academy workspace, strict server-side isolation, exact-version external approval evidence, manual handoff, gated AI/provider capability and no-cost planning constraint remain unchanged. This pass changes documentation only. It does not approve a stack, schema, implementation, provider, payment, deployment or legal position.
+
+**Verification status:** The changed files were fetched back from the branch after updates. Remaining references to memberships, invitations, client roles and multiple workspaces are retained only as clearly identified future-state design, or as controls explicitly excluded from the first release. This is semantic document review, not runtime/security/legal verification. PR remains unmerged.
+
+
+Additional conflict resolved during the same fourth pass: `docs/FOUNDER_DECISION_REGISTER.md` still marked customer-owned accounts and first-release membership as pending, and `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` still listed customer accounts as a First Product Release requirement. FDR-046 and FDR-050 are now explicitly future-state; REQ-060 now traces the operator-first first-release boundary and defers customer identity/multi-workspace access. These updates are part of the same semantic reconciliation.
+
+
+## 10. Stage 2 — technical and safety documentation review (21 December 2026)
+
+### Scope reviewed
+Security/privacy architecture; threat-control-test traceability; data classification and retention; AI provider/data approval gate; proposed technical architecture and stack guide; workflow state transitions; approval invalidation/final gate; deployment/release runbook; operational service objectives; social API readiness; accessibility/usability acceptance.
+
+### Corrections made
+- First-release operator MFA is now explicit before real client data. Client invitation and multi-user MFA requirements are future-state.
+- Threat-control rows use operator workspace assignment/scope for the first release; membership, partner and invitation controls are marked future-state.
+- Accessibility acceptance is aligned to the operator-facing application and external client approval evidence capture; in-product client review is future-state.
+- Stack/architecture documents explicitly defer client accounts and memberships; stack/version choices remain unapproved.
+- AI provider document retains privacy/terms gates but defers financial pricing comparisons, budgets, cost-per-output and financial usage tracking. No provider/API/local model installation or data transfer is authorised.
+- Social API readiness document defers financial pricing review and retains manual handoff as the current safe path.
+- FDR-054 records the unresolved external approval evidence standard.
+
+### Findings and gates
+1. Application code, database migrations, authentication, AI gateway, integrations and runtime tests remain unimplemented.
+2. Real client data must remain blocked until operator authentication/MFA, workspace isolation, exact-version approval, secure storage, key recovery, backup/restore, deletion and incident controls are implemented and evidenced.
+3. Data classifications and retention periods are provisional; founder and legal review is required before real client data.
+4. AI/voice/media/search providers remain disabled. Manual workflows must remain usable without them.
+5. Social API eligibility and competitor-source coverage require fresh validation; unavailable or non-compliant sources must be disabled, not simulated.
+6. WCAG 2.2 AA remains a proposed target, not a conformance claim; manual assistive-technology and task-based tests are outstanding.
+7. Stack and dependency versions require current compatibility/security review and explicit founder approval before installation or implementation.
+
+**Limitations:** This is a document-level technical/safety review. It is not a penetration test, legal opinion, provider eligibility decision, implementation review or runtime verification.
+
+
+## 8. Final historical-status clarification and pre-Claude cleanup — 21 December 2026
+
+The original findings and conclusions in Sections 1–5 are a **historical audit snapshot** of the earlier multi-user/workspace design. They must not be read as the current first-release baseline. In particular, statements that the first release requires client-owner membership, user memberships across workspaces, workspace switching, partner roles or consolidated dashboards are superseded for the First Product Release.
+
+The current controlling baseline is `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` on branch `docs/reconcile-first-release-scope-2026-12-21`:
+- one minimally authenticated platform operator;
+- one initial The SJ Academy workspace;
+- strict server-enforced workspace isolation;
+- external client review and operator-recorded exact-version approval evidence;
+- manual publishing handoff;
+- no client accounts, portals, invitations, memberships, teams or multi-workspace dashboard in the first release.
+
+Historical multi-user and partnership design remains useful only as future-state reference. The current Claude audit brief must target the reconciliation branch and apply the controlling authority, not the old `main` snapshot.
+
+**Final cleanup performed:** updated the Claude audit brief, blueprint readiness/open-decision sections, first-release approval acceptance criteria and this audit's historical-status label. The master log records the exact changes and limitations.
+
+**Status:** Documentation corrections only. No code, schema, runtime behaviour, legal compliance, provider eligibility or security control was implemented or tested. The branch remains unmerged; `main` is unchanged.

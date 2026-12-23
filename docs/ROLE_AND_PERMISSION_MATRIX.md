@@ -4,6 +4,9 @@
 **Date:** 21 December 2026  
 **Applies to:** Possible future multi-user/team-management layer only. Not a current MVP specification.
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. First release: one minimally authenticated platform operator, one initial The SJ Academy workspace, strict server-enforced workspace isolation, external client review with exact-version approval evidence recorded by the operator, and manual publishing handoff. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models below are future-state references unless expressly marked First Product Release. This note controls conflicting wording in this file.
+
 ## 1. Permission principles
 
 - Permissions are checked server-side on every protected operation. Hiding a control in the interface is not security.
@@ -104,7 +107,7 @@ Legend: **Yes** = allowed by default; **Limited** = only within assigned workspa
 - Workspace closure is a separate process from member removal.
 - Platform admin may suspend access for a documented security/operational reason, but must not silently purge client data.
 
-## 5. First-release safe defaults
+## 5. Future multi-user safe defaults (not part of the first release)
 
 Recommended initial configuration:
 1. Client owner is the only post approver.
@@ -128,7 +131,7 @@ Recommended initial configuration:
 - Audit records are append-only to normal users. Any privileged correction must itself be recorded.
 - Test direct URL/API access and stale sessions, not just the interface.
 
-## 7. Open questions
+## 7. Open questions for a future multi-user release
 
 - Confirm owner-only post approval for first release (recommended).
 - Confirm whether client owner may delegate approval to named contributors later.

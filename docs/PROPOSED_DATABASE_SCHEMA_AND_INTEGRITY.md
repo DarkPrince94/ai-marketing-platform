@@ -5,6 +5,9 @@
 **Scope:** First-client standalone product; future client identity/team layer is separable and deferred  
 **Related:** Domain model, product-first scope decision, client data lifecycle, security architecture, proposed technical architecture.
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. First release: one minimally authenticated platform operator, one initial The SJ Academy workspace, strict server-enforced workspace isolation, external client review with exact-version approval evidence recorded by the operator, and manual publishing handoff. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models below are future-state references unless expressly marked First Product Release. This note controls conflicting wording in this file.
+
 ## 1. Design goals
 
 The database is the authoritative record for business workflows. It must support:
@@ -422,15 +425,16 @@ Avoid collecting student/customer personal information for The SJ Academy's mark
 
 ## 15. Proposed MVP subset
 
-Build only the tables required for the first verified vertical slice:
-1. `users`, framework auth/session tables, `workspaces`, `workspace_memberships`, `workspace_invitations`.
-2. `business_profiles`, `business_facts`, `research_sources`, `research_observations`.
-3. `media_assets`, basic brand guidelines/links.
-4. `strategies`, `campaigns`, `calendar_items`.
-5. `content_items`, `content_versions`, `content_version_assets`, `content_feedback`.
-6. `approval_decisions`, `publishing_handoffs`, `audit_events`.
-7. `performance_observations` only when manual reporting is implemented.
-8. `export_requests` when export workflow is implemented.
+Build only the tables required for the first verified operator-first vertical slice:
+1. `users` and the selected framework's authentication/session records for the minimally authenticated platform operator.
+2. `workspaces` for the single initial The SJ Academy workspace, plus a minimal operator-to-workspace access/scope record if required by the selected architecture. This is not a client membership or invitation system.
+3. `business_profiles`, `business_facts`, `research_sources`, `research_observations`.
+4. `media_assets`, basic brand guidelines/links.
+5. `strategies`, `campaigns`, `calendar_items`.
+6. `content_items`, `content_versions`, `content_version_assets`, `content_feedback`.
+7. `approval_decisions`, `publishing_handoffs`, `audit_events`; approval evidence records the external approver and confirmation reference against the exact version/hash.
+8. `performance_observations` only when manual reporting is implemented.
+9. `export_requests` only when a justified operator-controlled export workflow is implemented.
 
 Do not create unused future tables just because they appear in this conceptual design. Do not implement social account/token tables in the first MVP.
 
@@ -534,4 +538,4 @@ The earlier multi-business/partnership compatibility section is retained as hist
 
 ## First Product Release blueprint reconciliation — 21 December 2026
 
-Reconcile this proposed schema with `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md` before migrations are approved. In particular, verify that the schema can represent standalone user accounts, business workspaces and explicit memberships/authority; provenance-aware business facts and corrections; AI task/context metadata without storing unnecessary prompts or secrets; speech/language preferences; independently versioned multilingual content variants and per-version approvals; SEO/trend observations with evidence class, source, geography, period and freshness; competitor alert match reasons and original post links; business model and served-market distinctions; and per-workspace usage/cost metering. Preserve tenant isolation across relational records, search, files, queues, caches and notifications. This is a reconciliation checklist, not an approved schema or claim of implementation.
+Before migrations are approved, verify that the schema can represent the operator-first release: one authenticated operator, one The SJ Academy workspace, server-enforced workspace scope, provenance-aware business facts/corrections, exact-version approval evidence for external client decisions, manual handoffs, and audit history. Preserve expansion paths for future customer accounts, memberships and multiple workspaces without treating them as MVP tables. AI task/context metadata, speech/language preferences, multilingual variants, SEO/trend observations and competitor-alert evidence are proposed design areas and remain subject to their own scope/provider gates. Do not add financial cost metering to this phase. Preserve tenant isolation across relational records, search, files, queues, caches and notifications. This is a reconciliation checklist, not an approved schema or claim of implementation.

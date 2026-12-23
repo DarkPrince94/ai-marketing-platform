@@ -1715,3 +1715,107 @@ Initial documentation files were created on the default branch and fetched back 
 - **Product planning adjustment:** Remove detailed cost-model planning from the current First Product Release blueprint. Keep only technical usage/capacity safeguards where required for stability and abuse prevention; do not add a financial cost dashboard or cost metering to current release scope.
 - **Documents updated:** `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`, `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `START_HERE.md`.
 - **Status:** Documentation update fetched back from `main`; the no-cost scope and deferred cost-planning wording were verified in the blueprint, acceptance criteria and project entry guide. This confirms document persistence and key wording only. No paid services, provider accounts, API keys or billing activated.
+
+
+## 2026-12-21 — First-release scope reconciliation
+
+**Status:** Executed on branch `docs/reconcile-first-release-scope-2026-12-21`; pending review/merge. The founder asked that the repository be made consistent after the initial audit and accepted the operator-first reconciliation direction.
+
+The controlling first-release boundary is now recorded in `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md`. It resolves conflicting descriptions as follows: one minimally authenticated platform operator; one initial The SJ Academy workspace; strict server-enforced workspace isolation; external client review with exact-version approval evidence recorded by the operator; manual publishing handoff. Customer/client accounts and portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching and consolidated dashboards are deferred. AI, voice, regional-language and external-provider capabilities remain design goals but are not treated as enabled until their individual quality, privacy, zero-payment and founder-approval gates pass.
+
+No-cost planning remains in force. No costs/pricing work, paid service, provider activation, payment, deployment or application implementation is authorised by this documentation change. Existing proposed architecture, stack, security and operational controls remain unapproved/unimplemented until separately reviewed and accepted.
+
+The new controlling file `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` was added. Files reconciled in this change: `START_HERE.md`, `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`, `docs/PRODUCT_FIRST_SCOPE_AND_SEPARATION_DECISION.md`, `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `docs/ARCHITECTURE_OPTIONS_AND_MVP.md`, `docs/PROPOSED_TECHNICAL_ARCHITECTURE.md`, `docs/PROPOSED_APPLICATION_MODULE_BOUNDARIES.md`, `docs/DOMAIN_MODEL_AND_WORKFLOW.md`, `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md`, `docs/ROLE_AND_PERMISSION_MATRIX.md`, `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`, `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md`, `docs/FOUNDER_DECISION_REGISTER.md`, `docs/ARCHITECTURE_CONSISTENCY_AUDIT.md`, and this log.
+
+Verification required after writes: fetch every changed file from the working branch, confirm the scope authority marker and key boundary statements, inspect the resulting diff/PR, and report any remaining contradictions. Fetch-back confirms persistence and marker presence; it does not prove semantic completeness, implementation, runtime behaviour or security.
+
+
+## 2026-12-21 — Second semantic consistency pass
+
+**Status:** Executed on `docs/reconcile-first-release-scope-2026-12-21`; pending review/merge. A deeper read of the PR found that authority banners alone did not resolve all contradictory first-release wording. The blueprint, acceptance criteria, domain model, proposed schema and screen journeys still contained older customer-account, client-membership, invitation and in-product client-portal assumptions.
+
+Those contradictions have now been corrected in the affected documents. The First Product Release remains one minimally authenticated operator and one initial The SJ Academy workspace, with strict server-enforced workspace isolation; client review occurs externally and exact-version approval evidence is recorded by the operator; publishing handoff is manual. Client accounts/portals, invitations, memberships, teams, multi-workspace switching and customer-facing quota views are future-state only. The proposed MVP schema subset no longer calls for client membership or invitation tables. Financial cost metering remains out of scope.
+
+Files updated in this pass: `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`, `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md`, `docs/DOMAIN_MODEL_AND_WORKFLOW.md`, `docs/PROPOSED_DATABASE_SCHEMA_AND_INTEGRITY.md`, `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`, and `docs/ROLE_AND_PERMISSION_MATRIX.md`.
+
+Verification required: fetch each changed file from the branch, inspect the controlling sections and search for remaining first-release references to client accounts/memberships/invitations/multi-workspace access. Fetch-back verifies persistence and the reviewed wording only; no implementation, runtime, security, legal, provider, payment or deployment work is implied.
+
+Additional files corrected in this semantic pass: `docs/FOUNDER_DECISION_REGISTER.md` (FDR-046 and FDR-050 moved to future-state) and `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` (REQ-060 aligned with the operator-first release). The full changed-file set remains the 16 files listed in the PR.
+
+
+## 2026-12-21 — Stage 2 technical and safety documentation review
+
+**Status:** Read-only design review plus documentation corrections on `docs/reconcile-first-release-scope-2026-12-21`; pending founder review/merge. No implementation or provider activity authorised.
+
+The review covered security/privacy architecture, threat-control-test traceability, data classification/retention, AI provider/data gate, technical architecture and stack proposal, workflow/approval rules, deployment/operations, social API readiness and accessibility acceptance.
+
+Corrections made:
+- Security baseline now explicitly requires MFA for the first-release platform operator before real client data; client invitations and client-role MFA are future-state.
+- Threat tests now use operator workspace assignment/scope rather than client membership as the first-release authority; invitation replay, partner roles and multi-workspace dashboard tests are future-state.
+- Accessibility acceptance now tests the operator-facing application and external approval evidence capture; client portal/reviewer UI is future-state.
+- Stack and architecture notes now explicitly interpret the proposal under the operator-first boundary; all stack choices remain unapproved.
+- AI provider document now retains privacy/terms gates but defers provider comparisons, pricing research, financial usage tracking, budgets and cost-per-output work until the founder asks. No provider, API, local runtime, model download or client-data transfer is authorised.
+- Social API readiness documentation no longer includes provider pricing comparisons in the current phase; no integration or OAuth is approved.
+- `docs/FOUNDER_DECISION_REGISTER.md` now includes FDR-054 for the external client approval evidence standard. This must be resolved before the approval-recording workflow is implemented.
+
+Technical review findings and release gates:
+1. No application implementation or runtime evidence exists. Security controls and tests remain proposals.
+2. Real client data stays blocked until operator authentication/MFA, workspace isolation, approval integrity, secure storage, backup/key recovery, restore, deletion and incident controls are implemented and evidenced.
+3. Data classification/retention periods remain provisional and require founder/legal review before real data.
+4. AI/voice/media/search providers remain disabled; the no-AI/manual baseline must remain usable.
+5. Social API eligibility and competitor-source availability must be revalidated; unavailable or non-compliant sources must disable the feature rather than simulate coverage.
+6. WCAG 2.2 AA is a proposed target, not a conformance claim; manual assistive-technology and usability tests remain outstanding.
+7. Proposed stack/version choices require a fresh compatibility/security check and explicit founder approval before installation or coding.
+
+This stage remains a documentation review, not an independent penetration test, legal opinion, provider eligibility decision or runtime verification. PR remains draft and unmerged; `main` remains unchanged.
+
+
+## 2026-12-21 — Final pre-Claude documentation cleanup
+
+**Status:** Executed on `docs/reconcile-first-release-scope-2026-12-21`; fetch-back verification completed: all targeted documents were re-fetched from this branch and key scope/approval/no-cost markers were checked. This is documentation reconciliation only.
+
+**Reason:** A focused final review found stale current-instruction wording in the old Claude audit brief, the blueprint's implementation gates/open decisions, several approval acceptance criteria, and the original architecture audit's historical conclusions.
+
+**Files corrected:**
+- `docs/CLAUDE_ARCHITECTURE_REVIEW_BRIEF.md` — replaced the outdated brief with a single whole-repository, read-only audit assignment targeting this reconciliation branch; removed conflicting multi-client first-release assumptions; stated the no-cost hardlock and current operator-first scope.
+- `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md` — removed the stale first-release membership decision, aligned readiness gates to the operator/external-approval model, and made no-cost planning explicit without adding cost estimates.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — clarified external approval evidence and exact-version review; removed first-release client membership/permission checks from approval criteria; retained client UI/roles as future-state.
+- `docs/ARCHITECTURE_CONSISTENCY_AUDIT.md` — labelled the original multi-user conclusions as historical and superseded for first release.
+- `docs/FOUNDER_DECISION_REGISTER.md` — marked FDR-008 superseded by the operator/external-approver baseline and linked its evidence standard to FDR-054.
+- `MASTER_DEVELOPMENT_LOG.md` — this record.
+
+**Unchanged:** `START_HERE.md` already points to the controlling authority and correct reading order; no change was necessary. The controlling scope authority remains unchanged.
+
+**Verification boundary:** After writes, fetch all six changed files back from the named branch, verify key markers and inspect the final diff/PR. This verifies saved documentation only. It is not a complete semantic audit of every sentence in every repository file, a code review, runtime/security test, legal review or provider eligibility check. Claude's independent whole-repository audit remains necessary. No implementation, provider activation, payment, account connection, merge or deployment is authorised.
+
+
+**Final verification follow-up:** A fetch-back phrase check exposed two remaining first-release handoff criteria that still referred to client membership. Updated AC-H01 and AC-H05 in `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` to check the operator's current authority and workspace assignment/scope, while explicitly reserving client membership/role checks for future-state multi-user access. This additional correction is part of the same final cleanup.
+
+**Additional no-cost/open-decision cleanup:** Removed the remaining references that could imply current cost-planning work or first-release client-owner/member decisions: pilot validation now refers to privacy/terms/data-transfer approval rather than a cost gate; acceptance criteria now defer financial estimates, remove the obsolete owner-vs-contributor approval question and invitation-route decision, use payment/contract status rather than provider price records, and state the no-payment hosting gate. These are documentation clarifications only.
+
+**Final fetch-back result:** The updated Claude brief, blueprint, acceptance criteria, architecture audit, founder decision register and this log were re-fetched from the working branch. The current branch target, read-only audit boundary, operator-first approval/handoff criteria, no-cost planning constraint, historical audit label and FDR-008 supersession were confirmed. The controlling authority and `START_HERE.md` were also re-fetched; both remain consistent. The branch's draft PR is still open and unmerged. This is documentation persistence and targeted consistency verification, not proof that every sentence in the entire repository is contradiction-free.
+
+## 2026-12-24 — First Product Release performance and competitor scope decision
+
+**Status:** Founder decision accepted and recorded; documentation updates executed on `docs/reconcile-first-release-scope-2026-12-21`. This is a product-scope/documentation change only.
+
+**Founder-approved boundary:**
+- First Product Release retains basic sourced performance reporting only. Metrics must identify their source, definition where known, period and capture time; unavailable values remain unavailable.
+- Manual, dated competitor research may be recorded by the operator where permitted.
+- Automated competitor notifications and monitoring are deferred to a later phase.
+- Connected/advanced analytics, attribution, automated optimisation, customer-facing daily post quotas and paid advertising are deferred.
+- The broader competitor-intelligence and performance-marketing vision remains on the roadmap.
+
+**Documents updated:**
+- `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` — controlling First Product Release boundary.
+- `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md` — competitor and performance phases, pilot measures and future quota language.
+- `docs/FIRST_MVP_ACCEPTANCE_CRITERIA.md` — release boundary and AC-PM01–AC-PM07 phase labels.
+- `docs/ARCHITECTURE_OPTIONS_AND_MVP.md` — removed customer-facing daily quota from first-release scope; retained internal capacity safeguards.
+- `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` — updated phase assignments while preserving later product requirements.
+- `docs/CLAUDE_ARCHITECTURE_REVIEW_BRIEF.md` — updated the audit baseline so Claude does not treat competitor notifications as a first-release requirement.
+- `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md` — aligned competitor notifications and quota requirements to later phases.
+- `docs/FOUNDER_DECISION_REGISTER.md` — added FDR-055 as the decision record.
+
+**Design consequence:** Claude's H-1 finding no longer requires first-release watchlist/alert schema, feature-specific permissions, state transitions, screens or threat tests. Those design artefacts must be completed before a later competitor-monitoring phase is approved. General workspace isolation, evidence provenance and basic reporting remain first-release foundations.
+
+**Not authorised:** No application code, database schema/migrations, provider, API, social account, AI model, hosting, payment, production deployment or real-client-data transfer was activated or implemented. The existing draft PR remains unmerged; `main` is not intentionally changed by this documentation update.

@@ -5,6 +5,9 @@
 **Product:** Standalone AI Marketing Platform (independent product; no be.eaze.ness hierarchy dependency)  
 **First client:** The SJ Academy
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. First release: one minimally authenticated platform operator, one initial The SJ Academy workspace, strict server-enforced workspace isolation, external client review with exact-version approval evidence recorded by the operator, and manual publishing handoff. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models below are future-state references unless expressly marked First Product Release. This note controls conflicting wording in this file.
+
 ## 1. Decision context
 
 The platform must support isolated business workspaces, client-owned brand and social data, evidence-backed research, strategy and content planning, individual post approvals, revision history, controlled publishing and reporting. The current hard rule is no paid services, payment details, billing activation or unapproved account connections. Client content must never publish without explicit approval of the exact version being published.
@@ -51,7 +54,7 @@ The first useful slice should prove the full client-facing marketing workflow wi
 8. **Revision and approval:** comments, change history and immutable content versions. Strategy/calendar approval is separate from each post's approval. Any material change to copy, media, destination or scheduled time invalidates the prior post approval.
 9. **Manual publishing handoff:** after approval, provide the final approved asset/copy and a clear handoff/checklist for the authorised client/operator to publish through the platform's native tools. Record who marked it published and the supplied link/evidence. This is not API publishing and must not be represented as automated.
 10. **Basic reporting:** record planned, approved, handed-off and client-reported published status; add measured performance only when a reliable source and capture method exist.
-11. **Simple daily posting allowance:** show a configurable daily product allowance and used/remaining count for posters, images, carousels and videos; count each destination publication separately and show scheduled reservations. Set the actual number only after operating capacity is validated; do not pretend to know external platform quotas when publishing is manual.
+11. **No customer-facing daily quota in the First Product Release:** use only basic internal capacity and abuse safeguards. Defer a visible daily allowance, used/remaining count and scheduled reservations until actual operating capacity is measured; never imply knowledge of external platform quotas when publishing is manual.
 
 ### Pilot before software implementation
 
@@ -75,10 +78,10 @@ At the end, produce a short pilot findings note: workflows validated, features u
 - Automated Facebook/Instagram OAuth and publishing until Meta app access, business verification, exact scopes, App Review/Advanced Access and account eligibility are verified.
 - Additional social networks, public REST/MCP, webhooks, RSS/repurpose, recurring posts and autonomous agents.
 - Billing, subscriptions, wallet, white-labeling, agency hierarchies and self-service signup.
-- Automated competitor monitoring and alerts; retain manual, dated competitor research in the MVP.
+- Automated competitor watchlists, monitoring and notifications; retain manual, dated competitor research in the First Product Release.
 - Advanced analytics, connected-account attribution and automated optimisation/learning loops.
 - Paid advertising account connections, campaign activation and spend; these require separate founder approval and a defined budget cap.
-- Automatic discovery of provider limits and resource quotas; the MVP uses a transparent internal allowance only, with later verified limits shown separately.
+- Customer-facing daily post allowances and automatic discovery of provider limits/resource quotas; use basic internal capacity and abuse safeguards only until actual operating capacity and provider limits are verified.
 - Complex multi-stage approvals, live collaboration and broad automation.
 
 ### AI generation and the zero-cost rule
@@ -147,4 +150,4 @@ The standalone AI Marketing Platform is built before adding client users and man
 
 ## First Product Release blueprint reconciliation — 21 December 2026
 
-The controlling product-level design is now `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`. This dated note supersedes conflicting earlier single-operator, one-workspace and no-integrated-AI descriptions. The product is a standalone customer product with its own accounts and isolated business workspaces; exact initial membership/role complexity remains pending founder approval. Core product direction includes AI business understanding, text and first-class voice interaction, tested native regional-language capabilities, evidence-aware local SEO/trend intelligence, multilingual content variants, exact-version human approval, manual publishing handoff unless integrations are separately validated/authorised, and narrowly scoped relevant-post alerts for confirmed competitors. Physical, digital and hybrid businesses must be supported. Broader competitor strategy analysis, online price comparisons and reliable popularity/sales insights remain later roadmap capabilities. No implementation, provider activation, paid usage, social OAuth, production hosting or deployment is authorised by this reconciliation.
+The controlling scope is `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md`. The first release is operator-first: one minimally authenticated platform operator, one initial The SJ Academy workspace, strict server-enforced workspace isolation, external client review with exact-version approval evidence recorded by the operator, and manual publishing handoff. Client accounts, invitations, memberships, teams and multi-workspace switching are future-state only. The broader product direction remains a standalone AI marketing product supporting physical, digital and hybrid businesses, business understanding, text/voice interaction, region-aware languages, evidence-aware local SEO, multilingual content and relevant competitor alerts. These capabilities are enabled only to the extent permitted by the no-cost, privacy, quality and explicit founder-approval gates; no provider is activated by this document. Broader competitor strategy analysis, online price comparisons and reliable popularity/sales insights remain later roadmap capabilities. No implementation, provider activation, external account connection, payment or deployment is authorised by this reconciliation.

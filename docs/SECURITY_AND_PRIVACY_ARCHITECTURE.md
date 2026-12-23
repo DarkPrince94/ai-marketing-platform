@@ -67,8 +67,8 @@ The first MVP does not connect social accounts, but its architecture must not qu
 ### User identity
 - Use minimal authenticated product-operator access for the first release. Do not implement client identities or workspace membership records until a separate future user-management layer is approved.
 - Never treat a user's email address, display name or client-side workspace selection as proof of permission.
-- Require verified email before enabling account recovery or invitations that rely on email.
-- Invitations must be random, single-use, time-limited, stored as a verifier/hash where practical, and bound to one workspace and intended email/identity.
+- Require verified email before enabling account recovery.
+- Client invitations are not part of the first release. If a future multi-user release introduces invitations, they must be random, single-use, time-limited, stored as a verifier/hash where practical, and bound to one workspace and intended email/identity.
 - Do not expose whether arbitrary email addresses have accounts through login or recovery responses.
 
 ### Passwords
@@ -83,8 +83,8 @@ If passwords are selected:
 Do not invent a custom password-hashing or authentication protocol.
 
 ### Multi-factor authentication
-- Require MFA for platform-owner/admin accounts before any real client data is accepted.
-- Strongly recommend MFA for client owners and operators; plan to require it for privileged roles.
+- Require MFA for the first-release platform operator before any real client data is accepted.
+- Future client-owner, team and privileged multi-user roles must have their own MFA policy before those accounts are enabled.
 - Prefer phishing-resistant passkeys/WebAuthn when supported by a maintained identity implementation.
 - TOTP can be a fallback; recovery codes must be single-use and stored safely.
 - Do not rely on SMS as the only MFA method.
@@ -103,7 +103,7 @@ Preferred initial design: server-managed sessions with opaque, cryptographically
 - Rotate the session after login, MFA completion, privilege change and other authentication-boundary events.
 - Enforce idle and absolute expiry; exact durations must be selected and documented before launch.
 - Provide “log out all sessions” and per-session revocation.
-- Revoke sessions on password reset, account recovery, MFA reset, account compromise and membership/privilege removal where applicable.
+- Revoke sessions on password reset, account recovery, MFA reset, account compromise and operator workspace-assignment/privilege revocation.
 - Recheck authenticated operator access and workspace ownership on every protected request. Session claims are not a permanent authorisation grant.
 - Protect cookie-authenticated state-changing requests against CSRF using framework-supported CSRF protection and appropriate origin/fetch-metadata checks.
 - SameSite cookies are defence in depth, not a complete CSRF solution.
@@ -340,7 +340,7 @@ If any critical item cannot be delivered safely within the approved zero-payment
 - Log storage, monitoring and incident alert route.
 - Upload scanning/re-encoding capability and allowed file formats.
 - Legal privacy notice, service terms, processor agreements and incident notification obligations.
-- Security testing tools and independent penetration-test budget/timing.
+- Security testing tools and independent penetration-test scope/timing, subject to later feasibility review.
 
 ## 17. Current implementation status
 

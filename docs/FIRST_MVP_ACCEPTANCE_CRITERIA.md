@@ -5,11 +5,14 @@
 **Controlling product document:** `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`.
 **Related documents:** `docs/ARCHITECTURE_OPTIONS_AND_MVP.md`, `docs/DOMAIN_MODEL_AND_WORKFLOW.md`, `docs/SCREEN_MAP_AND_USER_JOURNEYS.md`
 
-This document defines observable outcomes that must be true before the first-client MVP can be called usable. It is framework-neutral and does not imply that any feature has been built or tested.
+This document defines observable outcomes for the First Product Release and later phases. It is framework-neutral and does not imply that any feature has been built or tested. Historical MVP terminology is retained only where needed to explain older records.
+
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. The first release is operator-first: one minimally authenticated platform operator and one initial The SJ Academy workspace. No client logins/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. Client approval is collected externally and recorded against the exact content version. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models described below are future-state references unless expressly marked First Product Release. This note controls any conflicting wording in this file.  
 
 ## Controlling First Product Release direction — 21 December 2026
 
-The older single-operator / one-client / no-AI MVP boundary below is historical and is superseded where it conflicts with `docs/FIRST_PRODUCT_RELEASE_BLUEPRINT.md`. The First Product Release is a standalone customer-usable product with its own accounts and isolated business workspaces. The exact initial membership/role model remains a founder decision, but an operator-only architecture is not acceptable as the product's long-term foundation.
+The operator-first scope in `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` controls this document. The first release is a usable standalone operator product for one initial The SJ Academy workspace. Future customer accounts, client memberships, invitations, team roles and multi-workspace access are deferred; they are not first-release acceptance requirements.
 
 The following capability areas are part of the First Product Release product design and must have testable criteria before implementation:
 - AI-assisted business understanding and context-aware assistance, with deterministic application controls retaining authority.
@@ -17,7 +20,7 @@ The following capability areas are part of the First Product Release product des
 - Region-aware language discovery and selection: suggest locally relevant languages from business location and served markets, let the owner confirm/customise the list, and independently configure interaction, content and asset-level languages. Do not hard-code a permanent language list; claim each text/voice capability only after native-speaker testing.
 - Linked but independently editable and approvable multilingual campaign/post variants; changes to one variant do not overwrite another.
 - Evidence-aware SEO, local/neighbourhood keyword and trend intelligence; verified data, estimates, AI suggestions and unknowns are clearly distinguished. No fabricated search volumes.
-- Relevant-post notifications only for confirmed competitors, with category/service/audience and served-market relevance, source link, observation time, factual excerpt and uncertainty. No broad competitor analysis in this release.
+- Basic sourced performance reporting with clear provenance; manual competitor research may be recorded, but automated competitor notifications and monitoring are deferred.
 - Business-model support for physical, digital and hybrid businesses.
 
 AI/provider activation, client-data transfer, voice/media/search services, social OAuth, automated publishing, paid services and production deployment remain subject to separate privacy, eligibility and founder-approval gates; detailed cost planning is deferred, and no paid dependency is allowed. Exact-version human approval remains mandatory.
@@ -30,15 +33,15 @@ The first-client MVP supports one isolated workspace for The SJ Academy, with a 
 
 The complete product vision is larger than the first release. Acceptance criteria elsewhere in this file may describe later phases; an ID existing here does **not** automatically make it an MVP launch requirement. The phase assigned below is authoritative until the founder changes it.
 
-- **First Product Release:** one workspace, confirmed business knowledge, manually researched market/competitors, strategy and calendar, content drafts, exact-version review/approval, manual publishing handoff, basic sourced reporting, a simple visible daily product allowance, and narrowly scoped notifications about relevant posts from confirmed competitors where permitted public-source access is available.
-- **Next phases:** richer performance analytics, evidence-led optimisation recommendations, automated quota/provider-limit discovery, and expanded competitor intelligence (such as broader monitoring, strategic analysis and comparisons) after public-source and platform capability checks.
+- **First Product Release:** one operator and one isolated The SJ Academy workspace; confirmed business knowledge; permitted manual market/competitor research; strategy and calendar; content drafts; externally obtained exact-version client approval recorded by the operator; manual publishing handoff; basic sourced performance reporting; and basic technical capacity/abuse safeguards. No client accounts or memberships, automated competitor notifications, connected analytics or advanced optimisation.
+- **Next phases:** relevant-post notifications and automated competitor monitoring after source/legal/technical validation; connected performance analytics; advanced measurement and attribution; evidence-led optimisation recommendations; and customer-facing quota/provider-limit features after actual capacity and provider limits are verified.
 - **Later / separately authorised:** paid advertising execution and automated social publishing. These require separate founder approval, provider eligibility and any required budget/cost gate.
 
-The first MVP does not need AI automation to prove the workflow. Manual research and operator-authored content must remain usable.
+The first release must remain usable if gated AI, voice, creative-generation or external research providers are unavailable. Manual research and operator-authored content are the baseline; no unapproved provider is assumed to work.
 
 Included:
-- Platform owner creates a workspace and invites its client owner.
-- Client supplies and confirms business information.
+- The authenticated platform operator creates and manages the initial isolated The SJ Academy workspace.
+- The operator collects and records business information; the named client approver confirms material facts externally, and the operator records the source and confirmation evidence.
 - Operator records dated public research and evidence.
 - Operator maintains a basic brand library.
 - Operator proposes strategy and calendar for separate client decisions.
@@ -54,22 +57,23 @@ Excluded:
 - Paid AI/model inference or any service requiring payment/billing activation.
 - Billing, subscriptions, public API/MCP, webhooks and complex role builder.
 - Advanced analytics or unsupported attribution.
-- Broad or comprehensive automated competitor monitoring, competitor strategy analysis, price comparisons and popularity/sales inference; automated optimisation and paid advertising execution. The limited relevant-post notifications defined in AC-PM06 are included in the First Product Release. Manual competitor research and basic metric recording remain in scope.
+- Automated competitor discovery, watchlists, monitoring and notifications; competitor strategy analysis; price comparisons; popularity/sales inference; connected/advanced analytics; attribution; automated optimisation; customer-facing daily quota UI; and paid advertising execution. These are later-phase capabilities. Manual competitor research and basic sourced metric recording remain in scope.
 
 
 ## 2. Acceptance criteria by journey
 
 ### A. Workspace creation and access
 
-**AC-W01 — Create an isolated workspace**
-- Given an authorised platform owner, when they create a workspace with valid minimum details, then a new workspace is created with a unique identity and no client content from another workspace.
-- The initial client owner is invited to that workspace only.
-- The creation event and actor are recorded.
+**AC-W01 — Create the initial isolated workspace**
+- The authenticated platform operator can create or initialise the single The SJ Academy workspace.
+- The workspace receives a unique identity and no data from any other workspace.
+- The creation event and operator are recorded.
 
-**AC-W02 — Workspace membership controls access**
-- A user can access a workspace only with an active membership and appropriate permission.
-- Removing membership prevents subsequent requests from reading or changing that workspace's protected data.
-- A stale browser tab, guessed record ID or direct API request cannot bypass the check.
+**AC-W02 — Operator access is workspace-scoped**
+- The authenticated operator can access only the workspace explicitly assigned to the operator for the current session/task.
+- Every read, write, search, file, export, notification and background task is scoped and checked server-side against that workspace.
+- A stale browser tab, guessed record ID, altered workspace identifier or direct API request cannot bypass the check.
+- Client membership, invitations and client-managed roles are not required for this release.
 
 **AC-W03 — Multiple workspace memberships (future multi-workspace release gate; not required to launch the first SJ Academy workspace)**
 - A user who belongs to two workspaces can switch between them.
@@ -132,9 +136,10 @@ Excluded:
 - A material edit to caption, channel variant, media, destination or planned time creates a new version or otherwise invalidates the old approval.
 - Earlier versions and decisions remain inspectable.
 
-**AC-P02 — Client sees the exact approval candidate**
-- The review screen shows the exact caption, channel, destination, media and planned time/timezone being approved.
-- The reviewer can inspect the attached media itself, not only its filename.
+**AC-P02 — External reviewer receives the exact approval candidate**
+- The operator can provide the exact caption, channel, destination, media and planned time/timezone to the named external client approver using an agreed external communication method.
+- The approver can inspect the actual attached media, not only its filename.
+- The operator records which exact version was sent for review and the evidence/reference for the response. An in-product client review screen is future-state only.
 
 **AC-P03 — Approval binds to immutable content**
 - An approval identifies one immutable content version and a deterministic snapshot/hash.
@@ -145,9 +150,12 @@ Excluded:
 - No post becomes approved through opening, previewing, commenting, editing, bulk selection or a notification click.
 - Approval is recorded with the authorised reviewer and timestamp.
 
-**AC-P05 — Permission is enforced beyond the interface**
-- A contributor without approval permission cannot approve by calling a direct route/API or manipulating client-side controls.
-- Operator accounts cannot approve client posts unless separately and explicitly authorised.
+**AC-P05 — External approval evidence is recorded without client login (First Product Release)**
+- The client approver is an external named contact; no client account, membership, invitation or portal is required.
+- The operator records the approver identity, explicit decision, confirmation method, timestamp and evidence/reference against the exact immutable content version.
+- The operator cannot create, infer or self-grant client approval. Missing, ambiguous or mismatched confirmation leaves the version unapproved.
+- The approval record is attributable and auditable; any later correction or withdrawal is recorded without erasing the original event.
+- Future client accounts and delegated approval permissions are separate future-state capabilities.
 
 **AC-P06 — Request changes creates an actionable review loop**
 - A reviewer can request changes with a comment.
@@ -160,10 +168,12 @@ Excluded:
 - A change to any bound field creates a new version and requires new approval.
 - Internal-only metadata does not invalidate approval unless it becomes audience/provider-visible.
 
-**AC-P08 — Approval and execution are concurrency-safe**
-- Concurrent edits cannot cause approval of a version different from the one shown to the reviewer.
-- Approval withdrawal, version supersession, membership/permission revocation or workspace suspension blocks later handoff.
-- A stale queued job cannot rely on an earlier approval/permission check.
+**AC-P08 — Approval and handoff are concurrency-safe**
+- The operator records approval only for the exact immutable version and material context presented to the external client.
+- Concurrent edits cannot cause approval of a version different from the one confirmed by the client.
+- Approval withdrawal, version supersession, operator authority revocation or workspace suspension blocks later handoff.
+- A stale queued job cannot rely on an earlier approval or authority check.
+- Client membership and permission revocation checks are future-state only and are not first-release prerequisites.
 
 **AC-P09 — Approval decisions remain immutable**
 - Withdrawal/correction is recorded as a new decision/event; the original approval remains in history.
@@ -172,8 +182,9 @@ Excluded:
 ### F. Manual publishing handoff
 
 **AC-H01 — Only an approved exact version can be handed off**
-- Handoff rechecks membership, permission, workspace ownership, version integrity and approval.
+- Handoff rechecks the operator's current authority, workspace assignment/scope, resource ownership, version integrity and exact-version approval.
 - A draft, rejected version, changed version or cross-workspace destination is blocked.
+- Client membership checks are future-state only and are not a first-release prerequisite.
 
 **AC-H02 — Handoff is not represented as publication**
 - Completing handoff records that approved material was passed to a person.
@@ -189,9 +200,9 @@ Excluded:
 - No automated publishing or scheduling operation is available.
 
 **AC-H05 — Final handoff gate rechecks current authority**
-- Handoff checks current workspace membership, exact action permission, workspace/resource consistency, immutable version/hash, current approval, destination and workflow state.
-- Revoked authority, withdrawn approval, changed destination or material snapshot mismatch blocks handoff.
-- Handoff requests are idempotent and create attributable audit evidence.
+- Handoff checks current operator authority, operator-to-workspace assignment/scope, workspace/resource consistency, immutable version/hash, current external approval evidence, destination and workflow state.
+- Revoked operator authority, withdrawn approval, changed destination or material snapshot mismatch blocks handoff.
+- Handoff requests are idempotent and create attributable audit evidence. Client membership/role checks belong to future-state multi-user access.
 
 ### G. Workflow transitions and concurrency
 
@@ -333,21 +344,21 @@ The MVP must not be declared ready for real client data until all applicable gat
 3. **Approval gate:** exact-version approval and handoff checks pass, including direct-route negative tests.
 4. **Evidence gate:** claims retain provenance and unsupported business facts cannot be presented as verified.
 5. **Data gate:** export, retention, deletion, backup and recovery behaviour are documented and tested.
-6. **Accessibility gate:** core client review tasks pass keyboard and mobile checks.
+6. **Accessibility gate:** operator-facing workflows and external approval-evidence capture have task-based keyboard, mobile and assistive-technology acceptance criteria.
 7. **Operations gate:** runtime components, secrets, logs, monitoring and restore/recovery are understood.
-8. **Cost gate:** the current development and planning scope uses no paid dependencies; no payment card, billing activation or paid fallback is allowed. Detailed cost estimates and financial planning are deferred.
+8. **No-cost gate:** the current development/planning scope uses no paid dependencies; no payment card, billing activation or paid fallback is allowed. Detailed cost estimates and financial planning remain deferred.
 9. **Licence gate:** all selected dependencies and any reused source are reviewed for commercial use and copyleft obligations.
-10. **Client gate:** The SJ Academy confirms business facts, brand assets, approver identities and the manual handoff process.
+10. **Client gate:** The SJ Academy confirms business facts, brand assets, the named external approver and the manual review/handoff process.
 
 Automated social publishing has its own later gate and is not part of this MVP release.
 
 ## 6. Decisions still requiring user approval
 
-- Whether only the client owner can approve posts initially (recommended safe default), or selected contributors may also approve.
-- Whether operator and client may both record publication confirmation, with provenance shown (recommended), or client confirmation is mandatory.
+- The external client approval evidence and confirmation method before the approval-recording workflow is implemented (see FDR-054).
+- Whether the client, operator or both may record publication confirmation, with actor and source provenance shown.
 - Whether downloadable reports are needed in the first release (recommended: defer until access/export controls are designed).
-- How region-aware language suggestions, owner confirmation and per-capability language availability are presented; do not assume an English-only or fixed-language launch. Define measurable native-speaker tests for each language/capability enabled.
-- Which no-cost invitation/notification route is acceptable after privacy and reliability checks.
+- How region-aware language suggestions, owner confirmation and per-capability language availability are presented; define measurable native-speaker tests for each language/capability enabled.
+- Future client invitations/notifications are not first-release decisions and remain deferred.
 
 ## 7. Current implementation status
 
@@ -433,7 +444,7 @@ See `docs/AI_PROVIDER_DATA_AND_COST_APPROVAL_GATE.md`. These are proposed accept
 ### Social-provider readiness and future publishing gate
 
 **AC-SOC01 — Provider capabilities are explicit and dated**
-- Every provider/account-type capability has an official source, check date, API version, scope, review/access status, media limits, rate limit and cost record.
+- Every provider/account-type capability has an official source, check date, API version, scope, review/access status, media limits, rate limit and payment/contract-requirement status. Do not add financial estimates or provider price comparisons in the current phase.
 - Unknown or stale capability is unavailable; one platform's support is never inferred for another.
 
 **AC-SOC02 — Granted permissions are verified**
@@ -537,7 +548,7 @@ See `docs/ACCESSIBILITY_AND_USABILITY_ACCEPTANCE_PLAN.md`. Criteria are proposed
 - Application rollback is not assumed to reverse data migrations; database restore is treated as disaster recovery, with deletion/hold reconciliation.
 
 **AC-DEP07 — Operational prerequisites are proven**
-- Hosting meets the approved cost, persistence, privacy, backup, key-recovery, restore, monitoring and support requirements before real client data is accepted.
+- Any proposed hosting route must satisfy the no-payment, persistence, privacy, backup, key-recovery, restore, monitoring and support gates before real client data is accepted. No hosting route is approved by this criterion.
 - RPO/RTO are claimed only after timed restore evidence.
 
 **AC-DEP08 — Release evidence is complete**
@@ -551,12 +562,12 @@ See `docs/DEPLOYMENT_AND_RELEASE_RUNBOOK.md`. These are proposed controls; no de
 
 These criteria preserve the complete product direction. Their phase labels prevent later capabilities from silently expanding the first release.
 
-**AC-PM01 — Complete marketing cycle is represented (MVP foundation; later automation deferred)**
-- The MVP connects business learning, manual research, strategy, calendar, content, exact-version approval, manual handoff and basic sourced reporting as one traceable workflow.
-- Later phases may add automated measurement and optimisation. Calendar approval never substitutes for individual post approval; any execution rechecks the exact approved version and authority.
+**AC-PM01 — Core marketing workflow is traceable (First Product Release; advanced measurement/automation later)**
+- The First Product Release connects business learning, permitted manual research, strategy, calendar, content, exact-version approval, manual handoff and basic sourced performance reporting as one traceable workflow.
+- Automated competitor monitoring, connected/advanced measurement and optimisation are later-phase capabilities. Calendar approval never substitutes for individual post approval; any execution rechecks the exact approved version and authority.
 
-**AC-PM02 — Daily post allowance is transparent (MVP: simple product allowance)**
-- MVP client sees a configured daily product allowance, used/remaining count and scheduled reservations where applicable.
+**AC-PM02 — Daily post allowance is transparent (future customer-facing quota feature; not first release)**
+- In a future customer-facing release, a client may see a configured daily product allowance, used/remaining count and scheduled reservations where applicable.
 - Posters, static images, carousels and videos follow documented counting rules; cross-posts to separate destinations count separately.
 - Do not set a numeric allowance until the actual operating capacity is validated. In the manual-publishing MVP, do not imply that the product knows live platform/account quotas.
 - Later phases may add separate verified platform/account limits and processing/storage/AI quotas, with source and revalidation date. No hidden overage or paid fallback.
@@ -575,26 +586,29 @@ These criteria preserve the complete product direction. Their phase labels preve
 - No ad account connection, paid campaign, boost, spend, bid or budget change occurs without explicit authority and a defined budget cap.
 - Organic workflows remain usable without paid advertising. This criterion does not authorise any paid activity.
 
-**AC-PM06 — Competitor activity notifications are narrowly relevant; expanded intelligence is later (First Product Release + later phases)**
-- First Product Release: allow the business owner/operator to maintain a confirmed competitor list. Notify the client only when a permitted, accessible public post from one of those competitors is relevant to the client's own confirmed business category, products/services, audience or service area. Do not notify for every competitor post or unrelated activity.
+**AC-PM06 — Competitor notifications and monitoring are deferred and source-gated (later phase; not First Product Release)**
+- No automated competitor watchlist, monitoring job, alert or notification is included in the First Product Release. The first release may record manual, dated competitor research only.
+- In a separately approved later phase, allow the business owner/operator to maintain a confirmed competitor list. Notify the client only when a permitted, accessible public post from one of those competitors is relevant to the client's own confirmed business category, products/services, audience or service area. Do not notify for every competitor post or unrelated activity.
 - Each notification is concise and factual: competitor name, platform/source, link to the exact original post, observation time, and a short excerpt/summary of the relevant activity. Where clearly readable, extract relevant product/service names, advertised prices, discounts or offer conditions. Label uncertain, incomplete or ambiguous extraction; never guess missing details. The original post remains the source of truth.
 - Apply category/service overlap and geographic or served-market relevance so unrelated businesses are filtered out. The owner can correct or remove a competitor and mute/pause notifications.
-- This initial capability is an activity alert, not a competitor-analysis product: no strategy assessment, price benchmarking, product popularity/sales inference, recommendations or lengthy reports are required in the First Product Release.
+- This later capability is an activity alert, not a competitor-analysis product: no strategy assessment, price benchmarking, product popularity/sales inference, recommendations or lengthy reports are required as part of the initial notification feature.
 - Later workflow may expand discovery: confirm business category/location; let the owner define the radius or service area; discover candidate competitors through permitted sources; show source and relevance; require owner review before adding candidates to the monitored list; then monitor selected public websites/profiles through source-specific permitted methods.
 - Only information viewable by an ordinary member of the public without another person's login, private-group membership, credentials or restriction bypass may be considered. Public visibility does not itself grant permission to scrape, store, index, copy or reuse content; source terms, API rules, privacy requirements and applicable law still apply.
 - Later monitoring may detect permitted public posts/site changes, stated products/services, promotions/discounts/offers and publicly visible engagement counters. Catalogue matches must point to a client-confirmed catalogue item; promotion classifications must show evidence and uncertainty.
 - Every observation/alert links to its public source and records capture time, last-checked time, relevance, confidence and source coverage. Owners can correct, exclude, pause or remove competitors and mute/dismiss alerts.
 - Public engagement counters must never be represented as private reach, impressions, leads, sales, revenue or ad results. No complete-coverage or real-time guarantee; inaccessible sources and missed coverage must be disclosed.
 - No private account/group access, hidden analytics, credential use, prohibited scraping, circumvention, automatic copying, following, messaging, engagement or publishing.
-- Automated monitoring remains later-phase and is blocked until each connector's permitted access, terms, data retention, reliability, eligibility and cost have been reviewed and explicitly approved.
+- Automated monitoring remains blocked until each connector's permitted access, terms, data retention, reliability, eligibility and legal/privacy basis have been reviewed and separately approved.
 - Competitor analysis distinguishes physical, digital and hybrid businesses. Physical businesses may prioritise proximity/service-area overlap; digital businesses prioritise served markets, service/product overlap, package scope and publicly disclosed pricing; hybrid businesses use both where relevant.
 - For digital businesses, public price comparisons preserve currency, billing basis, tier/package inclusions and capture date. Quote-only, hidden, inaccessible or undisclosed prices are marked unavailable; the system does not estimate non-public prices or submit quote requests.
 - Pricing is high-priority for digital comparisons but not the only ranking factor. Comparison dimensions and any category-specific weights must be explained, evidence-linked and uncertainty-aware; non-comparable offers must not be ranked as equivalent.
 - Geography for digital businesses reflects actual served markets and relevant market conditions (such as language, currency, time zone, regulation or fulfilment), not default physical-distance ranking.
 
+
+
 **AC-PM07 — Business learning and competitor data remain private (MVP foundation; feature-specific tests by phase)**
-- Business facts, evidence, drafts and research are workspace-isolated in the MVP.
-- Later performance history, watchlists, notes and alerts must remain workspace-isolated and cannot be exposed to another client.
+- Business facts, evidence, drafts, manual research and basic performance records are workspace-isolated in the First Product Release.
+- Later performance history, automated watchlists, notes, alerts and notifications must remain workspace-isolated and cannot be exposed to another client. Feature-specific isolation tests are required before those later capabilities are enabled.
 - No private account/group access or prohibited scraping/circumvention is used.
 
 See `docs/PERFORMANCE_MARKETING_AND_COMPETITOR_INTELLIGENCE.md` for the complete product requirements. These are proposed criteria; no implementation or runtime tests have been performed.

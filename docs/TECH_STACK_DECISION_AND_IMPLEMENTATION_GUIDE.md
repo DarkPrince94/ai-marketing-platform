@@ -2,10 +2,12 @@
 
 **Status:** Preferred technical recommendation — awaiting founder approval and Claude's whole-package audit. Not implemented.  
 **Research cut-off:** 21 December 2026  
-**Product:** Standalone multi-client AI Marketing Platform; first client The SJ Academy; future compatibility with be.eaze.ness.  
+**Product:** Standalone AI Marketing Platform; first release is operator-first for The SJ Academy; future customer accounts/workspaces and optional be.eaze.ness compatibility are separate roadmap capabilities.  
 **Repository:** `DarkPrince94/ai-marketing-platform` (`main`)
 
 > This is the primary document for the proposed technology choices. It supersedes older provisional stack notes where they conflict. It is a recommendation, not permission to install, code, connect accounts, deploy or spend money.
+
+> **First-release scope:** This stack is being evaluated for one minimally authenticated platform operator and one initial The SJ Academy workspace. Client accounts, invitations, memberships, team roles and multi-workspace switching are future-state only. The stack and modular-monolith recommendation remain unapproved; verify current supported versions, security advisories and compatibility before any separately authorised implementation.
 
 ## 1. Executive decision
 
@@ -39,9 +41,9 @@ Build a **modular monolith** with one Laravel application, one React/Inertia fro
 
 ## 2. Why this is the best fit for this product
 
-The platform's hard problems are not merely rendering posts. They are:
-- separate client workspaces and membership;
-- role/permission and partner authority scoped to each business;
+The platform's hard problems are not merely rendering posts. In the first release they are:
+- one isolated business workspace with server-enforced tenant scope;
+- minimal operator authentication and least-privilege access; future client memberships, team roles and partner authority must remain separable and deferred;
 - evidence-backed business research and fact provenance;
 - strategy and calendar approvals distinct from post approvals;
 - immutable post versions and exact-version approval;
@@ -297,7 +299,6 @@ All links below were checked for this review date; versions, permissions, terms 
 - YouTube videos.insert: https://developers.google.com/youtube/data/reference/rest/v3/videos/insert
 - YouTube Data API revision history: https://developers.google.com/youtube/data/revision_history
 - Pinterest Create Pin: https://developer.pinterest.com/docs/api/v5/pins-create/
-- X API pricing: https://docs.x.com/x-api/getting-started/pricing
 - Canva developer APIs: https://www.canva.com/help/canva-api/
 
 ## 16. Status

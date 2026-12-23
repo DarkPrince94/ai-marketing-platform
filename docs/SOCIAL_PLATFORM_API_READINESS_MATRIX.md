@@ -8,13 +8,13 @@
 
 | Platform | Official API / product | Known capability relevant to this platform | Key requirements and restrictions | Zero-payment status | Current decision |
 |---|---|---|---|---|---|
-| Facebook Pages | Meta Graph API Page Feed | Read and publish Page feed content, subject to API support | Page role/task authority, Page access token, permissions and app review/access requirements | API pricing not treated as free guarantee; app and infrastructure costs remain | Later candidate |
+| Facebook Pages | Meta Graph API Page Feed | Read and publish Page feed content, subject to API support | Page role/task authority, Page access token, permissions and app review/access requirements | Payment/billing conditions have not been evaluated in this phase | Later candidate; no account or calls approved |
 | Instagram professional accounts | Instagram API with Instagram Login | Instagram publishing and related business capabilities | Separate Instagram Login route; Facebook Page not universally required; exact permission strings/capabilities must be rechecked in live app configuration | No inference that every account/content type is eligible | First likely Meta integration candidate after gates |
 | TikTok | Content Posting API | Direct Post and upload-to-draft flows for video/photo | Registered app, product enabled, scopes, creator consent, verified media domain for URL transfer, Direct Post audit. Unaudited apps face private-only posting and user caps. Intended use must satisfy TikTok's content-sharing guidelines; internal-only utility use is not acceptable | API may not charge per request, but audit/eligibility and infrastructure remain blockers | Manual/draft handoff until audit and eligibility |
 | LinkedIn | Posts API / Community Management API | Organic and sponsored posts with different supported content types | Organization role and `w_organization_social`; Development tier is limited; Standard tier requires vetting. Current documentation says registered legal organisation and commercial use for Community Management APIs | Access is not guaranteed by registration | Later candidate; business/legal eligibility gate |
 | YouTube | YouTube Data API | Upload video and metadata using `videos.insert` | Dedicated upload quota bucket; explicit privacy status is essential. API revision history says unverified API projects are no longer automatically restricted to private uploads as of Nov 2, 2026; omission may default to public | Quota is not the same as a paid API; project verification and quota policies still apply | Later candidate; explicit privacy safeguard mandatory |
 | Pinterest | Pinterest API v5 | Create image/video Pins and boards | Connected app, OAuth and scopes including `boards:read`, `boards:write`, `pins:read`, `pins:write`; API rate limits apply | Current access/terms must be verified; no paid assumption | Later candidate |
-| X | X API | Create posts and read account/post data | Pay-per-use credits; per-endpoint prices and limits change | **Blocked by zero-payment rule** for now | Preserve adapter slot; do not call or connect |
+| X | X API | Create posts and read account/post data | Current eligibility, permissions and operational limits require revalidation before any future integration | Payment/billing review is deferred; no API use is authorised in the current phase | Preserve adapter slot; manual handoff only |
 
 ## 2. Important current findings
 
@@ -93,7 +93,6 @@ If an API is unavailable, unapproved, paid, rate-limited, unsupported for a cont
 - YouTube revision history: https://developers.google.com/youtube/data/revision_history
 - Pinterest Create Pin: https://developer.pinterest.com/docs/api/v5/pins-create/
 - Pinterest organic content guide: https://developers.pinterest.com/docs/work-with-organic-content-and-users/create-boards-and-pins/
-- X API pricing: https://docs.x.com/x-api/getting-started/pricing
 
 **Status:** Evidence snapshot only. Revalidate all requirements immediately before provider implementation and before every material release.
 
@@ -138,7 +137,7 @@ This addendum records current official documentation surfaced during the final r
 
 ### X
 
-- Current official pricing is credit-based pay-per-use with per-resource read and per-request write charges. This is incompatible with the current $0 hardlock for API use. Manual native-platform publishing remains possible.
+- Payment/billing conditions have not been assessed in this phase. Do not connect or call the X API; manual native-platform publishing remains outside the product.
 
 ## 7. Provider eligibility and release checklist
 
@@ -150,7 +149,7 @@ For every provider/account type/capability, the implementation record must conta
 5. Supported media/content formats, dimensions/duration/size and channel-specific restrictions.
 6. Draft, direct-publish, scheduling, deletion/edit and status-reconciliation capabilities, each independently verified.
 7. Analytics/read permissions and data limitations, separately from publishing permissions.
-8. Rate limits, quotas, pricing/credits, free-tier and billing requirements.
+8. Rate limits and quotas; any payment/billing review is deferred to a later founder-requested phase.
 9. Token expiry, refresh, revocation, disconnect and user-removal behaviour.
 10. Provider data-use, retention, webhook and deletion requirements.
 11. Error taxonomy, uncertain-outcome recovery, idempotency and retry policy.

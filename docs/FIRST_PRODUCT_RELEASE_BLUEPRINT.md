@@ -6,6 +6,9 @@
 **First pilot business:** The SJ Academy  
 **Authority:** This blueprint consolidates the founder's recorded product direction and identifies proposals/open decisions. It does not authorise code, installation, provider activation, account connections, payments, hosting or deployment.
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. The first release is operator-first: one minimally authenticated platform operator and one initial The SJ Academy workspace. No client logins/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. Client approval is collected externally and recorded against the exact content version. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models described below are future-state references unless expressly marked First Product Release. This note controls any conflicting wording in this file.  
+
 ## 1. Purpose and controlling product direction
 
 Build a complete, independently usable and sellable AI marketing workplace for businesses. It must make marketing understandable and manageable for owners without requiring marketing or technical expertise. The experience should be simple; the underlying system should be capable.
@@ -33,16 +36,16 @@ The product is standalone. It has its own identity, user authentication, busines
 
 The product should support multiple independent customers and businesses from its foundations. Each business has an isolated workspace. One customer account may eventually manage more than one business, and a business may later have multiple authorised members.
 
-**Proposed first-release account baseline:**
-- A person can register/sign in to the standalone product.
-- An authenticated user can create and manage an authorised business workspace.
-- Each workspace has an owner and a clear authority boundary.
-- Workspace data, files, AI context, research, notifications, approvals, reports and usage are tenant-scoped.
-- The initial release may keep team/role administration deliberately simple, but it must not be architected as a private operator-only tool that would need rebuilding to become a customer product.
-- A limited, audited support/operator role may exist for operating the service; it must not imply routine unrestricted access to client content.
-- Invitations, delegated roles and larger teams can be staged, but account ownership, workspace ownership, access revocation and tenant isolation must be designed from day one.
+**First Product Release operating baseline (controlling):**
+- One minimally authenticated platform operator signs in to the standalone product.
+- The operator works in one initial The SJ Academy business workspace.
+- No client login, client portal, invitation, client membership, team seat, client-managed role or multi-workspace switcher is included.
+- The workspace is a strict server-enforced data boundary for every record, file, search, export, notification and background task.
+- The named client approver remains an external person. The operator records explicit approval evidence against the exact immutable content version only after receiving the client's confirmation.
+- The data model may preserve clean expansion paths, but future customer accounts, multiple workspaces and team access are not first-release dependencies or launch features.
+- Platform/operator access does not grant unrestricted access beyond the operator's assigned workspace and duties.
 
-This proposed baseline supersedes older descriptions of the First Product Release as a single operator-only workspace with no client login. The exact first-release member/role matrix remains a founder decision before identity implementation.
+This operator-first baseline supersedes the broader customer-account and membership proposals elsewhere in this blueprint for the First Product Release. Those broader models are future-state only and require a separate founder-approved scope.
 
 ### 2.2 Supported business models
 
@@ -205,21 +208,25 @@ Never fabricate search volume, ranking, trend velocity or keyword difficulty. If
 
 ## 9. Competitor intelligence — staged scope
 
-### First Product Release: narrow relevant-post notifications only
+### First Product Release: manual research only
 
-The first release includes opt-in notifications about relevant public posts from competitors that the business owner has confirmed.
+The operator may record dated, permitted public competitor research where it is relevant to The SJ Academy's confirmed business context. Record the source, capture date, factual observation and uncertainty. This is a manual research activity, not automated competitor monitoring.
 
-A post is eligible only when there is a defensible match to the client's business, such as:
+### Later phase: relevant-post notifications and expanded monitoring
+
+The broader product direction includes opt-in notifications about relevant public posts from competitors that the business owner has confirmed. This capability is explicitly deferred beyond the First Product Release. Do not build competitor watchlists, monitoring jobs, alert delivery, feature-specific permissions, workflow states or notification screens into the first-release implementation.
+
+A post may qualify in a later phase only when there is a defensible match to the client's business, such as:
 - Category, product/service or audience overlap; and
 - Relevant geography/service area for physical businesses, served market for digital businesses, or a justified combination for hybrid businesses.
 
-A notification should include the competitor name, platform/source, concise factual excerpt or summary, exact original post link, observation time and uncertainty where appropriate. Product/service names, advertised prices, discounts and offer conditions may be extracted only when clearly readable and identifiable. The original post remains the source of truth.
+A future notification should include the competitor name, platform/source, concise factual excerpt or summary, exact original post link, observation time and uncertainty where appropriate. Product/service names, advertised prices, discounts and offer conditions may be extracted only when clearly readable and identifiable. The original post remains the source of truth.
 
-Users can correct/remove a competitor and mute or pause notifications. No alert should be sent merely because a competitor posted something. Coverage may be incomplete or delayed; never promise comprehensive or real-time monitoring.
+Future users should be able to correct/remove a competitor and mute or pause notifications. No alert should be sent merely because a competitor posted something. Coverage may be incomplete or delayed; never promise comprehensive or real-time monitoring.
 
-Use only permitted public sources. Validate source terms, official API eligibility, permitted fields, retention, privacy, freshness and reliability before activating a source. No private access, credentials, circumvention or prohibited scraping. Alerts do not prove sales, popularity or internal competitor performance.
+Use only permitted public sources. Before any later activation, validate source terms, official API eligibility, permitted fields, retention, privacy, freshness and reliability. No private access, credentials, circumvention or prohibited scraping. Alerts do not prove sales, popularity or internal competitor performance.
 
-### Later roadmap — preserve, do not build into the first alert scope
+### Later roadmap — preserve, do not build into the first release
 
 - Broader competitor discovery and monitoring.
 - Competitor strategy analysis.
@@ -227,11 +234,11 @@ Use only permitted public sources. Validate source terms, official API eligibili
 - Product/service popularity or sales signals only where reliable, permitted evidence exists.
 - Broader market and competitive intelligence with transparent evidence and uncertainty.
 
-Do not remove these future capabilities from the roadmap. Build replaceable source and observation foundations without turning first-release alerts into broad competitor analysis.
+Do not remove these future capabilities from the roadmap. Design and implement source, watchlist, observation, alert and notification foundations only in a separately approved later phase.
 
 ## 10. Performance, reporting and learning
 
-Start with metrics that have a reliable source, definition and time window. Distinguish platform-provided metrics, client-provided reports and self-reported outcomes. Do not imply causal attribution without suitable evidence.
+The First Product Release includes basic sourced performance reporting only. Record metrics only when a reliable source, definition and time window are available; distinguish platform-provided data, client-provided reports and self-reported outcomes. Connected analytics, advanced measurement and attribution are later-phase capabilities. Do not imply causal attribution without suitable evidence.
 
 The system may use accumulated approved content and reliable performance observations to improve future recommendations. It must explain what evidence influenced a recommendation, account for missing data and avoid presenting correlation as causation.
 
@@ -357,10 +364,10 @@ Detailed cost evaluation, provider price comparisons, hosting budgets, per-clien
 ## 17. First Product Release capability boundary
 
 ### Core capabilities expected in the product design
-- Standalone accounts and isolated business workspaces.
+- Standalone operator access and an isolated business workspace.
 - Business onboarding and editable approved business knowledge.
-- AI-assisted business understanding and context-aware assistance.
-- Text interaction and first-class voice interaction.
+- AI-assisted business understanding and context-aware assistance, subject to separate provider/data gates.
+- Text interaction and first-class voice interaction, with coverage honestly gated by tests and provider approval.
 - Native-quality supported regional-language interaction and content workflows, with coverage honestly gated by tests.
 - Marketing strategy, campaign and content calendar.
 - Platform-specific content creation and independent multilingual variants.
@@ -368,23 +375,25 @@ Detailed cost evaluation, provider price comparisons, hosting budgets, per-clien
 - Evidence-aware research and local SEO/keyword intelligence, with verified data distinguished from suggestions/estimates.
 - Per-post immutable versions and exact-version human approval.
 - Manual publishing handoff until official integration eligibility is validated and separately authorised.
-- Basic sourced performance reporting.
-- Opt-in narrow notifications for relevant posts from confirmed competitors, where permitted source access is validated.
-- Basic technical usage/capacity safeguards where needed; no cost dashboard or financial metering in this phase.
+- Basic sourced performance reporting only.
+- Manual, dated competitor research recorded by the operator; no automated competitor notifications or monitoring in this release.
+- Basic internal technical usage/capacity safeguards; no customer-facing daily quota, cost dashboard or financial metering in this phase.
 - Security, privacy, audit, accessibility, backup and recovery foundations.
 
-### Capabilities that may be progressively enabled after validation
+### Capabilities that may be progressively enabled after validation in later phases
 - Particular language/voice combinations that have passed native-speaker tests.
 - Specific image/video generation providers and formats.
 - Specific search/trend data sources.
-- Specific competitor monitoring sources.
-- Specific social account connections, publishing and analytics.
+- Competitor notification and monitoring sources, after separate scope and source validation.
+- Specific social account connections, publishing and connected analytics.
 
 ### Later roadmap — explicitly retained
+- Automated competitor watchlists, relevant-post notifications and monitoring, subject to permitted and reliable source validation.
 - Broader competitor discovery and strategy intelligence.
 - Online price comparisons and reliable popularity/sales insights.
-- More connected analytics and optimisation.
-- Advanced advertising management and attribution.
+- Connected/advanced analytics, attribution and evidence-led optimisation.
+- Customer-facing daily post allowances after actual operating capacity is measured.
+- Advanced advertising management and attribution, separately authorised.
 - Expanded team/agency features and integrations.
 - Further languages, platforms and media capabilities.
 - Optional be.eaze.ness integration.
@@ -394,10 +403,10 @@ Detailed cost evaluation, provider price comparisons, hosting budgets, per-clien
 Use a staged pilot rather than pretending a manual exercise proves the full software:
 1. Confirm the business facts, goals, audience, brand rules and service area with the owner.
 2. Run a manual workflow for four weeks (extend to six only if activity is insufficient): research, strategy, calendar, content drafts, exact-version approvals, native publishing handoff and sourced results.
-3. Record operator workload, revisions, approval turnaround, content actually used, available metrics and relevant vs irrelevant competitor observations.
+3. Record operator workload, revisions, approval turnaround, content actually used, available basic metrics and the usefulness of manual competitor research. Do not treat this pilot as validation of automated competitor alerts.
 4. Test multilingual copy with native speakers; record quality issues and factual consistency.
 5. Test voice with consented, non-sensitive sample commands only after a provider/local test path is separately approved.
-6. Keep provider/API experiments on synthetic or non-sensitive data until the data-transfer and cost gate is approved.
+6. Keep any separately authorised provider/API experiments on synthetic or non-sensitive data until the privacy, terms and data-transfer gate is approved. Do not undertake cost planning in this phase.
 7. Produce findings and revise acceptance criteria before implementation approval.
 
 The manual pilot does not prove voice quality, AI provider security, hosting reliability, multi-tenant security or automated competitor coverage.
@@ -405,16 +414,18 @@ The manual pilot does not prove voice quality, AI provider security, hosting rel
 ## 19. Implementation readiness gates
 
 Do not begin application implementation until:
-1. This blueprint and the reconciled first-release requirements are reviewed by the founder.
-2. Conflicts in older documents are resolved or explicitly superseded.
-3. The independent architecture audit is completed against a confirmed repository snapshot.
-4. Business/account/workspace model and initial permission matrix are approved.
-5. Module boundaries, domain model, data schema and approval invariants are coherent.
-6. Stack and local development environment are approved.
-7. Security, privacy, accessibility, test and operational acceptance criteria are complete.
-8. First-release language/voice coverage is defined with measurable tests.
-9. Hosting and provider feasibility/costs are evidenced without breaching the zero-payment gate.
-10. A vertical-slice implementation plan and test plan are approved.
+1. The founder has reviewed and accepted the First Product Release scope and relevant requirements.
+2. The independent whole-repository audit has been completed against a recorded branch/commit snapshot and its findings reconciled.
+3. The first-release operator/workspace model and external approval-evidence standard are resolved.
+4. Module boundaries, domain model, data schema, versioning and approval invariants are coherent.
+5. The stack and local development environment are explicitly approved before installation or coding.
+6. Security, privacy, accessibility, testing and operational acceptance criteria are complete enough for the chosen implementation slice.
+7. Language and voice capabilities have measurable quality criteria; unsupported capabilities remain disabled.
+8. Provider, hosting, legal, data-transfer and external integration gates are satisfied before any relevant activation or real client-data use.
+9. A vertical-slice implementation plan, test plan and rollback approach are reviewed.
+10. The founder explicitly authorises implementation as a separate step.
+
+No-cost remains the current planning/development constraint. Do not add cost estimates or financial modelling until the founder explicitly asks. If a required capability cannot be delivered safely within the no-cost constraint, defer it or provide a manual alternative; do not assume a paid dependency.
 
 ### Separate approvals still required
 
@@ -427,23 +438,27 @@ This blueprint does not authorise:
 
 ## 20. Open founder decisions and external validation
 
-Do not ask all questions at once. Raise each when its trigger is near. Current important decisions include:
-- Exact first-release account ownership, workspace membership and basic role model.
-- How region-based language suggestions are generated and confirmed by the business owner; which languages/capabilities are validated for each served region, with native-speaker acceptance criteria.
-- Voice input/output provider strategy and whether voice must be available at first public launch or enabled only after quality, privacy and eligibility gates.
-- Accessibility target and usability test participants.
+Do not ask all questions at once. Raise each only when its trigger is near. The first-release operator-first model and external client approval route are already the controlling baseline; do not reopen client membership, invitation or multi-workspace design as a first-release decision.
+
+Current unresolved items include:
+- External approval evidence details and confirmation method (see FDR-054).
+- Region-aware language suggestion and owner-confirmation details, plus native-speaker quality thresholds.
+- Voice input/output strategy and whether validated voice is available at first public launch or enabled later.
+- Accessibility target confirmation and representative usability-test participants.
 - First implementation vertical slice.
-- AI provider data classes and client consent for hosted processing.
-- Stack, local environment and hosting route.
-- First social platform/account eligibility and whether manual handoff remains the only launch route.
-- Competitor source permissions, coverage, alert frequency and owner-configurable service-area matching.
-- Daily post allowance and resource metering.
-- Privacy/legal review, retention, support access, backup targets and incident responsibilities.
+- AI provider data classes, client authorisation and whether any hosted processing can be permitted.
+- Stack, local environment and hosting route; all remain unapproved.
+- Social platform/account eligibility and the point at which any integration may be separately authorised.
+- Competitor source permissions, coverage, relevance thresholds and alert frequency.
+- Future customer-facing daily post allowance and resource/quota rules; these are not first-release requirements and no numerical limits may be invented.
+- Privacy/legal review, retention, support access, backup/recovery targets and incident responsibilities.
 
 ## 21. Current status
 
-**Completed in this document:** consolidated product direction and proposed blueprint.  
-**Not completed:** founder approval, independent architecture audit, resolution of all document conflicts, final technical/provider choices, implementation, tests, deployment or live pilot.  
-**No paid services, API keys, accounts, social connections or production infrastructure were activated.**
+**Completed:** product direction consolidated; operator-first first-release boundary reconciled across the controlling scope and supporting documents; major technical/safety design gaps documented; second semantic consistency pass recorded.
 
-The blueprint is the proposed product-level reference. The acceptance criteria, traceability matrix, architecture, data model, security design, decision register and master log must be reconciled to it before implementation.
+**Still pending:** independent Claude audit, reconciliation of its findings, founder approval of relevant proposals/decisions, final stack and implementation plan, implementation, tests, deployment and live pilot.
+
+**Not implied:** no application implementation, runtime/security test, legal review, provider eligibility approval, API activation, account connection, payment, hosting or deployment has occurred by virtue of this blueprint.
+
+The controlling authority document governs first-release scope. Older multi-user, membership, invitation and client-portal passages elsewhere in this blueprint are future-state only. Historical references must be labelled as such and must not contradict the current operating baseline.

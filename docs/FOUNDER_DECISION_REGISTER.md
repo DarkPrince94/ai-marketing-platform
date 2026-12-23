@@ -4,6 +4,9 @@
 **Prepared:** 21 December 2026  
 **Purpose:** Keep founder choices, technical recommendations, external eligibility checks and deferred decisions visible in one place. Reduce repeated questions and avoid treating silence or a proposed default as approval.
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. First release: one minimally authenticated platform operator, one initial The SJ Academy workspace, strict server-enforced workspace isolation, external client review with exact-version approval evidence recorded by the operator, and manual publishing handoff. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models below are future-state references unless expressly marked First Product Release. This note controls conflicting wording in this file.
+
 ## 1. How to use this register
 
 Each item has:
@@ -36,7 +39,7 @@ As of 21 December 2026, use **First Product Release** for the first substantial 
 
 | ID | Decision required | Recommendation / alternatives and consequence | Trigger | Status |
 |---|---|---|---|---|
-| FDR-008 | Who may approve individual posts in the first release? | Recommendation: client owner only; explicitly delegate later if needed. Alternative: named client contributors may approve, which requires narrower permission grants and additional tests. Strategy/calendar approval never substitutes for post approval. | Before role configuration and approval UI. | Pending |
+| FDR-008 | Who may approve individual posts in the first release? | Superseded by the operator-first model: the named client approver is external; the operator records explicit evidence against the exact immutable version and cannot self-approve. The evidence/confirmation standard is tracked separately in FDR-054. Client memberships and delegated client roles are future-state. | Superseded 21 December 2026; use FDR-054 before implementing approval evidence. | Superseded |
 | FDR-009 | Who may record publication confirmation after manual handoff? | Recommendation: client or assigned operator may record it, but actor/source must be visible and self-reported must not be called independently verified. Alternative: require client-only confirmation, which may delay reporting. | Before publication status workflow. | Pending |
 | FDR-010 | Should downloadable reports be included in the first release? | Recommendation: on-screen basic report first; defer downloads until secure export, authorisation, retention and audit are tested. Adding downloads increases data leakage and support risk. | Before report implementation. | Deferred |
 | FDR-011 | What invitation and notification delivery route is acceptable? | Recommendation: start with in-app notifications; add email only after provider cost, privacy, deliverability and account setup are verified. SMS/WhatsApp or paid delivery must not be assumed free. | Before invitations or external notifications are implemented. | Deferred |
@@ -160,10 +163,35 @@ The following decisions were identified while consolidating the blueprint. They 
 
 | ID | Decision required | Recommendation / alternatives and consequence | Trigger | Status |
 |---|---|---|---|---|
-| FDR-046 | Approve the standalone customer account and business-workspace model for the First Product Release. | Recommendation: customer-owned accounts and isolated business workspaces from day one; keep initial role complexity small, but do not build an operator-only product. Decide workspace ownership, account recovery, basic member roles and support access before identity implementation. | Before identity/workspace schema and UI. | Pending |
+| FDR-046 | Define the future customer-account and multi-workspace model. | Future-state design only: customer-owned accounts, multiple workspaces and membership/role administration may be considered after the operator-first release. | Before a separately scoped multi-user release. | Deferred / future-state; superseded as a first-release requirement by FDR-053 |
 | FDR-047 | Approve region-aware language suggestion rules and native-quality acceptance thresholds. | Recommendation: derive suggestions from business country/region/city, served markets and owner-confirmed audience needs; let owners add/remove/prioritise languages. Never hard-code a permanent list or assume all languages have equal text/voice/media capability. Test each claimed capability with native speakers, including cultural fit, mixed-script/RTL where relevant and factual consistency. | Before language-specific UI/content acceptance is finalised. | Pending |
 | FDR-048 | Confirm voice availability and launch gating. | Recommendation: voice is a core interaction alongside text; enable each language/provider combination only after quality, privacy, latency, accessibility and cost checks. Keep typed interaction fully usable. | Before voice provider selection or first public launch. | Pending / external validation |
 | FDR-049 | Approve the SEO/trend evidence policy and source shortlist. | Recommendation: distinguish verified source data, first-party data, estimates, AI suggestions and unknowns; never fabricate volumes. Source licensing, geography, freshness and cost must be reviewed. | Before search/trend source activation. | Pending / external validation |
-| FDR-050 | Confirm first-release account membership and approval permissions. | Recommendation: workspace owner can approve exact post versions; any additional approver must be explicitly delegated and audited. Decide whether a second member role is needed at launch. | Before identity and approval UI. | Pending |
+| FDR-050 | Define client membership and delegated approval permissions for a future multi-user release. | Future-state only: define client owner/contributor roles and delegated approval after customer accounts and memberships are separately approved. First release uses external client approval recorded by the operator against the exact version. | Before a separately scoped multi-user release. | Deferred / future-state |
 | FDR-051 | Confirm first-release AI data-transfer policy and provider task allowlist. | Recommendation: no client-data transmission until provider terms, retention, region, training use, subprocessors, client authorisation and cost are reviewed and separately approved. | Before hosted AI integration. | Pending |
 | FDR-052 | Confirm the implementation vertical slice after architecture audit. | Recommendation: identity/workspace isolation → business facts/provenance and memory → AI context boundary → content/versioning/exact approval → manual handoff. Build a small coherent end-to-end slice before broad module expansion. | After independent audit and stack approval. | Deferred |
+
+
+## FDR-053 — First Product Release operator-first boundary
+
+**Decision:** First release uses one minimally authenticated platform operator and one initial The SJ Academy workspace. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in this release. Client review is external; the operator records explicit approval evidence against the exact content version. AI/voice/provider activation remains subject to separate privacy, quality, zero-payment and founder-approval gates.
+
+**Status:** Founder-directed reconciliation accepted in conversation on 21 December 2026; recorded for documentation consistency. This does not approve implementation, a technology stack, providers, payments or deployment.
+
+
+## FDR-054 — External client approval evidence standard
+
+**Decision required:** Define the accepted external channels and minimum evidence needed before the operator records client approval against an exact content version.
+
+**Recommendation:** Name the authorised client approver in the workspace record; preserve the exact review candidate/version/hash; record the approver's identity, explicit decision, timestamp, confirmation channel and a proportionate evidence reference; treat ambiguous, missing or contradictory confirmation as unapproved. Do not rely on screenshots alone where a stronger traceable record is available. Keep private client messages and unnecessary personal data out of routine marketing storage.
+
+**Status:** Open design decision; must be resolved before implementation of the approval-recording workflow or acceptance of real client content.
+
+
+## FDR-055 — First Product Release performance and competitor boundary
+
+**Decision:** The First Product Release includes basic sourced performance reporting only, with source, definition and period identified, plus manual, dated competitor research recorded by the operator where permitted. Automated competitor notifications and monitoring are deferred to a later phase. Connected/advanced analytics, attribution, automated optimisation, customer-facing daily post quotas and paid advertising are also deferred. The broader product vision is retained.
+
+**Rationale:** Keep the first release focused on the core business-understanding, strategy, content, exact-version approval and manual-handoff workflow. Do not introduce feature-specific watchlists, monitoring jobs, alert delivery, permission rules, state transitions, screens or threat controls until the later feature is separately scoped and its sources are validated. General workspace isolation and provenance remain mandatory for first-release records.
+
+**Status:** Founder-approved in conversation on 24 December 2026. Documentation decision only; no implementation, provider activation, payment, account connection or deployment is authorised.

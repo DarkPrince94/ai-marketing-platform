@@ -126,7 +126,7 @@ Before any provider receives workspace data, maintain a processor register conta
 - free-tier quotas, inactivity, card/billing requirements and overage risk;
 - client notice/consent/contract status and approval date.
 
-A provider is blocked if its terms, region, data use, retention, deletion or cost cannot be established. Free pricing does not equal permission to process client data.
+A provider is blocked if its terms, region, data use, retention or deletion conditions cannot be established. A free-use offer does not equal permission to process client data.
 
 ## 10. Founder and legal decisions required
 

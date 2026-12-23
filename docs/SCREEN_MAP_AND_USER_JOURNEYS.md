@@ -6,9 +6,12 @@
 
 This document translates the proposed domain model and MVP into user-facing screens and journeys. It does not select a framework, visual design system, database, hosting provider or implementation approach.
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. First release: one minimally authenticated platform operator, one initial The SJ Academy workspace, strict server-enforced workspace isolation, external client review with exact-version approval evidence recorded by the operator, and manual publishing handoff. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models below are future-state references unless expressly marked First Product Release. This note controls conflicting wording in this file.
+
 ## 1. Experience principles
 
-1. **One workspace at a time.** A user can belong to multiple workspaces, but the active workspace must be visible and every data request must be authorised against it. Never rely on a hidden or mutable workspace selector as the security boundary.
+1. **One initial workspace.** The operator works in the The SJ Academy workspace; no multi-workspace switcher or client account is part of this release. Every data request must still be authorised server-side against the workspace scope. Never rely on a hidden or mutable workspace selector as the security boundary.
 2. **Different jobs, different interfaces.** Platform administration, marketing production and client review should not be mixed into one crowded dashboard.
 3. **Evidence before claims.** Business facts and research observations show their source and status. Unknown information stays visibly unknown.
 4. **Approval is explicit and version-specific.** Strategy, calendar and individual content approvals are separate. A calendar approval never approves a post for publication.
@@ -60,7 +63,7 @@ Client-facing navigation:
 - Reports
 - Team and settings (owner only, with a small first-release permission set)
 
-Client pages should use plain language and explain what an action means. The client should not be expected to understand terms such as OAuth, queue worker, provider adapter or evidence schema.
+Any client-facing review material shared outside the product should use plain language and explain the requested decision. The client should not be expected to understand terms such as OAuth, queue worker, provider adapter or evidence schema.
 
 ## 3. Screen inventory
 
@@ -70,7 +73,7 @@ Client pages should use plain language and explain what an action means. The cli
 |---|---|---|---|
 | Platform overview | Show workspace count, onboarding state and operational attention items | Open workspace, inspect issue | Yes, minimal |
 | Workspace list | Find and manage client workspaces | Create, open, suspend with reason | Yes |
-| Create workspace | Establish a tenant and invite its owner | Enter business name, assign initial owner | Yes |
+| Initialise The SJ Academy workspace | Establish the pilot tenant | Enter confirmed business identity and minimum setup details | Yes |
 | Workspace access view | Not required in the MVP | Client memberships and role management are deferred | No |
 | Platform activity | Trace administrative and sensitive actions | Filter and inspect audit events | Minimal audit view |
 | System health | Show whether core services are operating | Inspect status and failures | Defer detailed monitoring |
@@ -203,28 +206,24 @@ Do not imply that the platform itself published the post. Do not mark a post “
 
 ## 5. User journeys
 
-### Journey 1 — Platform owner creates the first client workspace
+### Journey 1 — Operator initialises The SJ Academy workspace
 
-1. Owner opens Platform Overview.
-2. Owner chooses Create Workspace.
-3. Owner enters the business name and the minimum workspace details.
-4. Owner invites the authorised client owner.
-5. System creates an isolated workspace and owner membership.
-6. Owner assigns a marketing operator to that workspace.
-7. Owner sees the workspace onboarding status.
-8. Client receives an invitation and completes sign-in.
+1. The authenticated platform operator opens the product.
+2. The operator initialises the single The SJ Academy workspace.
+3. The system creates the isolated workspace and records the operator's authorised workspace scope.
+4. The operator sees the workspace onboarding status and completes the business profile.
+5. The operator records the named external client approver and the agreed confirmation channel; no client account is created.
 
-**Controls:** No social credentials requested. No cross-workspace content visible. All invitations and membership changes are audited.
+**Controls:** No client invitation, client membership or social credentials are requested. No cross-workspace content is visible. Workspace creation and access are audited.
 
-### Journey 2 — Client completes business onboarding
+### Journey 2 — Operator completes business onboarding with external client confirmation
 
-1. Client opens the invitation and enters the workspace.
-2. Client sees a plain-language introduction and a short business profile checklist.
-3. Client confirms the business name, location, contact details, offerings, audience, goals and restrictions.
-4. Client uploads or supplies approved brand assets where available.
-5. Missing details remain marked as not supplied; the interface does not fill them with guesses.
-6. Operator reviews the information and asks follow-up questions where needed.
-7. Client confirms corrections or additional facts.
+1. Operator opens the The SJ Academy workspace and reviews the business profile checklist.
+2. Operator enters only known business details and marks missing information as unknown/not supplied.
+3. Operator requests confirmation or correction from the named client approver through an agreed external channel.
+4. Client supplies corrections and approved brand assets outside the product.
+5. Operator records the source, confirmation date and evidence/reference for each client-confirmed fact.
+6. Operator asks follow-up questions where required; unconfirmed details remain unverified.
 
 **SJ Academy example:** O Levels and Sindh Board are in scope; A Levels are excluded. English Language, Office and Digital/IT skills are listed. Fees, student numbers, outcomes and testimonials remain unknown unless the client supplies evidence.
 
@@ -254,19 +253,19 @@ Do not imply that the platform itself published the post. Do not mark a post “
 
 **Controls:** Calendar approval authorises the plan only. It does not approve any individual post.
 
-### Journey 5 — Operator drafts a post and client approves it
+### Journey 5 — Operator drafts a post and records external client approval
 
 1. Operator opens a calendar item and creates a draft.
 2. Operator prepares the caption, channel-specific variant and creative asset/brief.
 3. Operator checks factual claims against evidence and brand rules.
-4. Operator saves a new immutable content version.
-5. Operator submits that version for review.
-6. Client opens the post on desktop or mobile and inspects the exact text, media, destination and planned time.
-7. Client approves the version or requests changes with a comment.
-8. If changes are requested, operator creates a new version and resubmits.
-9. If approved, the system stores the decision against the exact version and snapshot hash.
+4. Operator saves a new immutable content version and prepares a review copy showing the exact text, media, destination and planned time.
+5. Operator sends that exact candidate to the named client approver through the agreed external channel.
+6. Client approves that version or requests changes externally.
+7. Operator records the approver identity, decision, timestamp, confirmation method and evidence/reference against the exact version and snapshot hash.
+8. If changes are requested, operator creates a new version and repeats review.
+9. If confirmation is absent or ambiguous, the version remains unapproved.
 
-**Controls:** No approval is inherited by a materially edited version. A client contributor can approve only if explicitly granted that permission.
+**Controls:** No approval is inherited by a materially edited version. The operator cannot self-approve; no client account is required.
 
 ### Journey 6 — Operator performs manual publishing handoff
 
@@ -281,16 +280,16 @@ Do not imply that the platform itself published the post. Do not mark a post “
 
 **Controls:** The platform does not claim it published the post. No OAuth, token storage or automated publishing is part of this MVP.
 
-### Journey 7 — Client reviews progress and reports
+### Journey 7 — Operator prepares a progress update and report
 
-1. Client opens the workspace home.
-2. Client sees pending decisions and recently completed work.
-3. Client opens the report.
+1. Operator opens the workspace overview.
+2. Operator reviews pending decisions and recently completed work.
+3. Operator prepares a report for sharing through an agreed external channel.
 4. Report separates workflow counts, confirmed publication records, performance observations and interpretation.
 5. Each metric identifies its source and measurement period.
 6. If no reliable performance data is available, the report says so and does not fabricate a number.
 
-### Journey 8 — Client team member joins or leaves
+### Future journey — Client team member joins or leaves (not first release)
 
 1. Client owner invites a team member and selects a predefined role.
 2. Invitee accepts and becomes a workspace member.
@@ -299,16 +298,17 @@ Do not imply that the platform itself published the post. Do not mark a post “
 5. Revocation blocks subsequent access and invalidates outstanding actions where required.
 6. The audit trail retains the membership change.
 
-**Controls:** Avoid a complicated custom role builder in the first release. Start with owner and contributor permissions; add operator membership separately.
+**Controls:** Client owner/contributor roles and operator membership are future-state only. The first release uses one authenticated operator and external client review; no client role builder or membership screen is present.
 
 ## 6. First MVP screen set
 
 To keep the first release small, the minimum practical screen set is:
 
-**Platform owner**
-1. Platform overview / workspace list.
-2. Create workspace and invite owner.
-3. Workspace access and basic audit view.
+**Platform operator**
+1. Sign-in.
+2. The SJ Academy workspace overview.
+3. Business profile and evidence.
+4. Basic audit/status view.
 
 **Marketing operator**
 1. Assigned workspace overview.
@@ -322,14 +322,11 @@ To keep the first release small, the minimum practical screen set is:
 9. Manual publishing handoff and confirmation.
 10. Basic reports.
 
-**Client**
-1. Home / attention list.
-2. Business profile confirmation.
-3. Strategy review.
-4. Calendar review.
-5. Post review and decision.
-6. Handoff/published list.
-7. Basic reports.
+**External client review (outside the product)**
+1. Receive review material through an agreed external channel.
+2. Confirm facts or provide feedback.
+3. Approve or request changes to the exact content version.
+4. Operator records the decision, approver identity, timestamp, confirmation method and evidence/reference in the product.
 8. Minimal team settings for the owner.
 
 These are logical screens, not necessarily separate pages. Related views can share a page if that makes the workflow simpler. Do not create a large number of screens just to mirror database entities.
@@ -378,7 +375,7 @@ Notifications should reveal minimal information on lock screens and email previe
 
 ## 10. Open decisions before implementation
 
-1. Confirm whether client contributors may approve posts by default, or whether only the client owner can approve in the first release. Proposed safer default: owner only, with explicit delegation later.
+1. Future-state decision: whether client contributors may approve posts by default, or whether approval remains owner-only with explicit delegation. This is not a first-release decision because client accounts are excluded.
 2. Confirm whether the marketing operator may record publication confirmation, or whether client confirmation is required. Proposed default: either may record it, but the source/actor must be visible and “client-reported” must remain distinct from independently verified.
 3. Confirm whether client-facing reports should include downloadable exports in the first release. Proposed default: on-screen basic report first; export after access and data handling are specified.
 4. During onboarding, suggest locally relevant languages based on the business's country, region/state, city, neighbourhood where useful, served markets and owner-confirmed audience. Let the owner add, remove and prioritise languages. Do not impose a fixed global language list or infer an individual's language from sensitive traits. Show separately which languages are validated for text, speech input, speech output and creative assets; test RTL/mixed-script layouts where relevant.

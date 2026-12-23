@@ -4,6 +4,9 @@
 **Date:** 21 December 2026  
 **Decision context:** Independent SaaS, first workspace The SJ Academy, zero-payment constraint, no real client accounts or credentials.
 
+
+> **First-release scope authority:** Read `docs/FIRST_RELEASE_SCOPE_AND_DOCUMENT_AUTHORITY.md` before interpreting this document. First release: one minimally authenticated platform operator, one initial The SJ Academy workspace, strict server-enforced workspace isolation, external client review with exact-version approval evidence recorded by the operator, and manual publishing handoff. No client accounts/portals, invitations, memberships, teams, partnership hierarchy, multi-workspace switching or consolidated dashboard in the first release. AI/voice/provider capabilities remain gated by privacy, quality, zero-payment and explicit founder approval. Broader models below are future-state references unless expressly marked First Product Release. This note controls conflicting wording in this file.
+
 ## 1. Executive recommendation
 
 Adopt a **modular monolith** for the first product: one deployable application with clear internal business modules, one primary relational database, and a separately runnable background worker using the same codebase.
@@ -231,7 +234,7 @@ A minimal self-hosted deployment may eventually contain:
 - private object storage;
 - backup process and off-host backup destination.
 
-Each process, storage layer and backup has its own cost, availability, security and recovery requirements. A single server is a failure domain; a free tier is not a production SLA. Do not accept real client data until restore, monitoring, key management and deletion procedures are verified. The provisional pilot operating targets and hosting acceptance checklist are in `docs/OPERATIONAL_SERVICE_OBJECTIVES_AND_INCIDENT_BASELINE.md`.
+Each process, storage layer and backup has its own availability, security and recovery requirements. A single server is a failure domain; a free tier is not a production SLA. Do not accept real client data until restore, monitoring, key management and deletion procedures are verified. The provisional pilot operating targets and hosting acceptance checklist are in `docs/OPERATIONAL_SERVICE_OBJECTIVES_AND_INCIDENT_BASELINE.md`.
 
 ## 13. Options comparison
 
